@@ -24,7 +24,7 @@ export function ProgramSection({ program, reversed = false }: ProgramSectionProp
           <div
             className={cn(
               'pointer-events-none absolute size-36 rounded-full border-[18px] border-neon-500/25',
-              reversed ? '-right-5 -top-5' : '-left-5 -top-5',
+              reversed ? '-right-3 -top-5' : '-left-3 -top-5',
             )}
             aria-hidden="true"
           />

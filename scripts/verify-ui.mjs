@@ -386,7 +386,8 @@ check('Masaüstü konsol/şəbəkə xətaları yoxdur', desktopErrors.length ===
 check('Daxili linklər/səhifədaxili anchor-lar qırıq deyil', brokenLinks.size === 0, Array.from(brokenLinks).slice(0, 8).join(' || '));
 
 // ---------------------------------------------------------------------------
-// 2) Responsiv ölçülər: overflow, hero, naviqasiya
+// 2) Fərqli ekran ölçüləri: overflow, hero, naviqasiya
+//    Telefon/planşet brauzerləri 1280px masaüstü düzəni göstərir; 1024px isə dar masaüstü pəncərəsidir.
 // ---------------------------------------------------------------------------
 const viewports = [
   { name: 'laptop', width: 1024, height: 768, dir: 'laptop' },
@@ -399,7 +400,7 @@ for (const viewport of viewports) {
   const context = await browser.newContext({
     ...commonContextOptions,
     viewport: { width: viewport.width, height: viewport.height },
-    isMobile: viewport.width < 768,
+    isMobile: viewport.width < 1024,
     hasTouch: viewport.width < 1024,
   });
   const page = await context.newPage();
@@ -457,27 +458,20 @@ for (const viewport of viewports) {
 
   const hamburger = page.locator('button[aria-label="Naviqasiya menyusunu aç"]');
   const desktopNav = page.locator('nav[aria-label="Əsas naviqasiya"]');
-  if (viewport.width >= 1024) {
-    check(`${viewport.name}: hamburger gizlidir`, !(await hamburger.isVisible()));
-    check(`${viewport.name}: masaüstü naviqasiya görünür`, await desktopNav.isVisible());
-  } else {
-    check(`${viewport.name}: hamburger görünür`, await hamburger.isVisible());
-    check(`${viewport.name}: masaüstü naviqasiya gizlidir`, !(await desktopNav.isVisible()));
-  }
+  check(`${viewport.name}: hamburger gizlidir`, !(await hamburger.isVisible()));
+  check(`${viewport.name}: masaüstü naviqasiya görünür`, await desktopNav.isVisible());
   check(`${viewport.name} konsol xətası yoxdur`, errors.length === 0, errors.slice(0, 2).join(' || '));
 
   await context.close();
 }
 
 // ---------------------------------------------------------------------------
-// 3) Mobil menyu interaksiyası (390px)
+// 3) Dar masaüstü pəncərəsində hamburger menyu interaksiyası (800px)
 // ---------------------------------------------------------------------------
 {
   const context = await browser.newContext({
     ...commonContextOptions,
-    viewport: { width: 390, height: 844 },
-    isMobile: true,
-    hasTouch: true,
+    viewport: { width: 800, height: 844 },
   });
   const page = await context.newPage();
   await loadRoute(page, '/');
@@ -493,7 +487,7 @@ for (const viewport of viewports) {
   );
   check('Menyu açıqda body kilidlənir', (await page.evaluate(() => document.body.style.overflow)) === 'hidden');
   check('Menyu düyməsində aria-expanded=true', (await menuButton.getAttribute('aria-expanded')) === 'true');
-  await page.screenshot({ path: path.join(outputDir, 'mobile', 'menu-open-390.png'), fullPage: false });
+  await page.screenshot({ path: path.join(outputDir, 'laptop', 'menu-open-800.png'), fullPage: false });
   await dialog.getByRole('link', { name: /Kurs haqqında/ }).click();
   await page.waitForURL('**/kurs-haqqinda');
   await page.waitForSelector('main h1');
@@ -509,7 +503,77 @@ for (const viewport of viewports) {
 }
 
 // ---------------------------------------------------------------------------
-// 4) Təlimçi profili modalı, rəy karuseli, proqram anchor-ı
+// 4) Telefon: masaüstü görünüş və minimum yan boşluqlar (390px)
+// ---------------------------------------------------------------------------
+{
+  const context = await browser.newContext({
+    ...commonContextOptions,
+    viewport: { width: 390, height: 844 },
+    screen: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(15000);
+  await loadRoute(page, '/');
+  const info = await page.evaluate(() => {
+    const isVisible = (element) =>
+      Boolean(element && element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden');
+    const container = document.querySelector('header .page-container');
+    const style = getComputedStyle(container);
+    const rect = container.getBoundingClientRect();
+    return {
+      innerWidth: window.innerWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      bodyScrollWidth: document.body.scrollWidth,
+      viewport: document.querySelector('meta[name="viewport"]')?.getAttribute('content') ?? '',
+      compactGutters: document.documentElement.dataset.compactGutters ?? null,
+      paddingLeft: style.paddingLeft,
+      paddingRight: style.paddingRight,
+      contentLeft: rect.left + parseFloat(style.paddingLeft),
+      contentRight: rect.right - parseFloat(style.paddingRight),
+      hamburgerVisible: isVisible(
+        document.querySelector('button[aria-label="Naviqasiya menyusunu aç"]'),
+      ),
+      desktopNavVisible: isVisible(document.querySelector('nav[aria-label="Əsas naviqasiya"]')),
+      registerVisible: isVisible(document.querySelector('header a[href*="#qeydiyyat"]')),
+    };
+  });
+  check(
+    'Telefon: 1280px masaüstü viewport tətbiq olunur',
+    info.innerWidth === 1280 && info.viewport === 'width=1280',
+    `${info.innerWidth}, ${info.viewport}`,
+  );
+  check(
+    'Telefon: masaüstü naviqasiya və qeydiyyat düyməsi görünür',
+    info.desktopNavVisible && info.registerVisible && !info.hamburgerVisible,
+    JSON.stringify({
+      nav: info.desktopNavVisible,
+      register: info.registerVisible,
+      hamburger: info.hamburgerVisible,
+    }),
+  );
+  check(
+    'Telefon: yan boşluqlar 16px-dir',
+    info.compactGutters === 'true' && info.paddingLeft === '16px' && info.paddingRight === '16px',
+    `${info.compactGutters}, ${info.paddingLeft}/${info.paddingRight}`,
+  );
+  check(
+    'Telefon: məzmun sol və sağ kənara yaxındır',
+    info.contentLeft <= 16.5 && 1280 - info.contentRight <= 16.5,
+    `sol=${info.contentLeft}px, sağ=${1280 - info.contentRight}px`,
+  );
+  check(
+    'Telefon: üfüqi sürüşmə yoxdur',
+    info.scrollWidth <= info.innerWidth + 1 && info.bodyScrollWidth <= info.innerWidth + 1,
+    `${info.scrollWidth}, ${info.bodyScrollWidth}/${info.innerWidth}`,
+  );
+  await runAxe(page, 'state-phone-desktop');
+  await context.close();
+}
+
+// ---------------------------------------------------------------------------
+// 5) Təlimçi profili modalı, rəy karuseli, proqram anchor-ı
 // ---------------------------------------------------------------------------
 {
   const page = await desktopContext.newPage();
@@ -1021,7 +1085,7 @@ for (const viewport of viewports) {
 }
 
 // ---------------------------------------------------------------------------
-// 5) Qeydiyyat formu
+// 6) Qeydiyyat formu
 // ---------------------------------------------------------------------------
 {
   const page = await desktopContext.newPage();
@@ -1089,7 +1153,7 @@ for (const viewport of viewports) {
 }
 
 // ---------------------------------------------------------------------------
-// 6) Onlayn imtahan axını
+// 7) Onlayn imtahan axını
 // ---------------------------------------------------------------------------
 {
   const page = await desktopContext.newPage();
@@ -1177,7 +1241,7 @@ for (const viewport of viewports) {
 }
 
 // ---------------------------------------------------------------------------
-// 7) 404 səhifəsi və statik meta faylları
+// 8) 404 səhifəsi və statik meta faylları
 // ---------------------------------------------------------------------------
 {
   const page = await desktopContext.newPage();

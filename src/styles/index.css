@@ -108,6 +108,7 @@ html[data-theme="dark"] {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
     background-color: var(--color-surface);
   }
 
@@ -394,6 +395,11 @@ html[data-theme="dark"] {
 
 .ring-conic {
   background: conic-gradient(var(--color-neon-500) var(--score-angle, 0deg), rgba(255, 255, 255, 0.12) 0deg);
+}
+
+/* Mobil telefonda masaüstü görünüş: 1280px düzən ekrana sığdırılır, yalnız yan boşluqlar kiçilir. */
+html[data-compact-gutters="true"] .page-container {
+  padding-inline: 1rem;
 }
 
 /* --- Motion --- */

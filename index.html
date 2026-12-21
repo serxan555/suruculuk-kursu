@@ -2,7 +2,8 @@
 <html lang="az">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Mobil brauzerlər də masaüstü kompozisiyanı göstərsin: 1280px düzən ekrana sığdırılır. -->
+    <meta name="viewport" content="width=1280" />
     <meta name="theme-color" content="#041D3B" />
     <meta name="color-scheme" content="light dark" />
     <style>
@@ -32,6 +33,14 @@
         document.documentElement.style.colorScheme = mode;
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', mode === 'dark' ? '#0b1322' : '#041d3b');
+        try {
+          // Telefonlarda (planşetlərdən fərqli olaraq) yan boşluqları minimuma endir.
+          if (Math.min(window.screen.width, window.screen.height) < 768) {
+            document.documentElement.dataset.compactGutters = 'true';
+          }
+        } catch (e) {
+          /* screen əlçatan deyil — standart boşluqlar saxlanılır */
+        }
       })();
     </script>
 

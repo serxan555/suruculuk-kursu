@@ -15,7 +15,7 @@ export function PageContainer({
   return (
     <div
       className={cn(
-        'mx-auto w-full px-5 sm:px-8 lg:px-10 2xl:px-12',
+        'page-container mx-auto w-full px-5 sm:px-8 lg:px-10 2xl:px-12',
         size === 'narrow' ? 'max-w-[1040px]' : 'max-w-[1360px]',
         className,
       )}
