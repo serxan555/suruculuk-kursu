@@ -162,6 +162,71 @@
     line-height: 1.2;
     text-transform: uppercase;
   }
+
+  /* --- Rəsmi SS.555 loqosu --- */
+  .site-logo {
+    line-height: 1;
+  }
+
+  .site-logo__mark {
+    display: block;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    line-height: 0;
+  }
+
+  .site-logo__img {
+    display: block;
+    width: auto;
+    height: 56px;
+    max-width: none;
+    object-fit: contain;
+    background: transparent;
+  }
+
+  .site-logo--footer .site-logo__img {
+    height: 64px;
+  }
+
+  .site-logo--footer .site-logo__divider {
+    height: 2.75rem;
+  }
+
+  .site-logo--footer .site-logo__name {
+    font-size: 1.8rem;
+  }
+
+  .site-logo--footer .site-logo__tagline {
+    font-size: 0.62rem;
+  }
+
+  @media (max-width: 1023px) {
+    .site-logo__img {
+      height: 52px;
+    }
+
+    .site-logo--footer .site-logo__img {
+      height: 58px;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .site-logo__img {
+      height: 48px;
+    }
+
+    .site-logo--footer .site-logo__img {
+      height: 56px;
+    }
+
+    .site-logo--footer .site-logo__name {
+      font-size: 1.55rem;
+    }
+  }
 }
 
 /* --- Brand surfaces --- */

@@ -16,7 +16,7 @@ Digər ekran görüntüləri: [Kurs haqqında](docs/screenshots/about-desktop.pn
 - Referans dizayna söykənən tünd gön / ağ / neon yaşıl dizayn sistemi
 - Ağ Ford Fusion, yanıb-sönən farlar və Bakı mənzərəsi olan hero (referans görüntüdən təmizlənmiş foto hissə)
 - Sticky header, aktiv səhifə indikatoru, klaviatura ilə idarə olunan mobil menyu
-- Rəsmi SS.555 loqosu: emblem header-də, tam loqo footer-də, emblem əsaslı favicon-lar isə brauzer tabında və manifestdə
+- Rəsmi SS.555 loqosu: şəffaf vektor (SVG) emblem header və footer-də — ağ plitə, padding və border-radius yoxdur; yazısız emblem isə brauzer tabında, Apple/Android ikonlarında və manifestdə
 - Header naviqasiyasında video referansı əsasında hover/focus effekti: hover olunan bölməyə sürüşən neon “pill”, mətnin decode animasiyası və yumşaq ripple dalğası
 - “Bizi YouTubedən izləyin” bölməsi: rəsmi YouTube kanalından 3 real dərs videosu, “Ətraflı” düyməsi və kanal linki
 - Real əlaqə məlumatları: telefon → WhatsApp, e-poçt, Instagram profili, ünvan → Google Maps; iş saatları bölməsi yoxdur
@@ -183,7 +183,7 @@ Bu layihədə uydurma biznes məlumatı, qiymət, müddət, rəy və ya reytinq 
 | YouTube dərsləri | `src/data/youtube.ts` — kanaldan seçilmiş 3 video; thumbnail-lər `public/images/youtube/` qovluğundadır |
 | Route meta başlıqları və təsvirləri | `src/data/seo.json` |
 | Instagram fallback qalereyası | `src/data/instagram.ts` və `public/images/` |
-| Loqo | Rəsmi SS.555 loqosu: emblem `public/images/brand/ss555-emblem.webp`, tam lockup `public/images/brand/ss555-logo-full.webp`. Header komponenti `src/components/common/Logo.tsx`, footer isə tam loqonu göstərir. Loqo faylı dəyişəndə bu görüntüləri və favicon-ları yeniləyin |
+| Loqo | Rəsmi SS.555 loqosu: şəffaf SVG emblem (`public/images/brand/ss555-emblem.svg` — orijinal rənglər, `ss555-emblem-light.svg` — tünd səthlər üçün ağ/qırmızı variant), 1x/2x PNG fallback-lər. `src/components/common/Logo.tsx` `<picture>` ilə SVG + `srcset` istifadə edir; favicon-lar `public/favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png` fayllarındadır |
 
 ### Instagram feed inteqrasiyası
 
@@ -219,7 +219,7 @@ Endpoint əlçatan olmadıqda və ya konfiqurasiya edilmədikdə qalereya yenə 
 
 ## Yoxlama nəticələri
 
-Son production build üzrə nəticə: **281 / 281 brauzer yoxlaması keçdi** (`/suruculuk-kursu/` alt-yolunda), **25 / 25 unit test keçdi**, 13 səhifə/vəziyyət üzrə axe-core yoxlamasında **0 pozuntu**. Aktual nəticə üçün `verification-output/reports/verification-report.json`, `unit-tests.log` və `verify.log` fayllarına baxın.
+Son production build üzrə nəticə: **284 / 284 brauzer yoxlaması keçdi** (`/suruculuk-kursu/` alt-yolunda), **25 / 25 unit test keçdi**, 13 səhifə/vəziyyət üzrə axe-core yoxlamasında **0 pozuntu**. Aktual nəticə üçün `verification-output/reports/verification-report.json`, `unit-tests.log` və `verify.log` fayllarına baxın.
 
 Yoxlama əhatəsi:
 
@@ -232,6 +232,7 @@ Yoxlama əhatəsi:
 - proqram anchor-larının sticky header altında düzgün açılması;
 - YouTube bölməsi: 3 real dərs kartı, thumbnail-lər, “Ətraflı” düyməsinin kanala yönlənməsi;
 - əlaqə məlumatları: telefon → WhatsApp (`994703030043`), e-poçt, Instagram, ünvan/xəritə → Google Maps və iş saatlarının olmaması;
+- loqo: header/footer-də şəffaf SVG, 48–64px hündürlük, `object-fit: contain`, ağ fon/padding/radius olmaması, 1x/2x `srcset` və bütün favicon linkləri;
 - qeydiyyat formunun boş/yanlış/düzgün halları, prefilled kurs, telefon formatı, WhatsApp linkinin tərkibi, serverə məlumat getməməsi;
 - imtahanın başlaması, cavab seçimi, naviqasiya, erkən bitirmə dialoqu, nəticə hesablanması, filtrlər, yenidən başlama və 100% nəticə ssenarisi;
 - 404 statusu, statik HTML metadata-sı, sitemap və robots.txt.
@@ -316,7 +317,7 @@ npm run preview
 ## Foto və lisenziya qeydləri
 
 - **Hero və Open Graph görüntüsü**: istifadəçi tərəfindən təqdim edilmiş referans dizayn ekran görüntüsündən hazırlanmışdır; mətn hissəsi kənarlaşdırılıb, avtomobil, Bakı mənzərəsi və işıqlar saxlanılıb. Layihə sahibinin bu görüntüdən istifadə hüququna malik olduğu nəzərdə tutulur.
-- **Rəsmi SS.555 loqosu**: layihə sahibi tərəfindən təqdim edilmişdir; header/footer və favicon-larda həmin loqodan hazırlanmış emblem və tam lockup istifadə olunur.
+- **Rəsmi SS.555 loqosu**: layihə sahibi tərəfindən təqdim edilmişdir; yüksək keyfiyyətli emblem vektorlaşdırılıb (vtracer) və header/footer üçün şəffaf SVG, tab və cihaz ikonları üçün yazısız emblem variantları hazırlanıb.
 - **YouTube dərs thumbnailləri**: SS.555-ın rəsmi YouTube kanalından (`@ss555suruculukkurslari`) götürülmüş real video şəkilləridir; videolar `fKL3GGVokjc`, `ctO1G1zDqBk` və `x7BWdeFAusk` ID-ləri ilə bağlanır.
 - **Pexels** (Pexels License — https://www.pexels.com/license/): foto ID-ləri 6817008, 19477337, 29402560, 7718755, 35865324, 36765684, 8199166. Saytda “illüstrativ görüntü” və ya “nümunə vizual” kimi açıq işarələniblər.
 - **Unsplash** (Unsplash License — https://unsplash.com/license): `photo-1762097359744-061e6282c656` (qalereyada illüstrativ kadr).

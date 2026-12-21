@@ -654,6 +654,83 @@ for (const viewport of viewports) {
   await attachErrorListeners(page, errors);
   await loadRoute(page, '/');
 
+  await page.locator('footer .site-logo__img').scrollIntoViewIfNeeded();
+  await page
+    .waitForFunction(
+      () =>
+        ['header', 'footer'].every((scope) => {
+          const image = document.querySelector(`${scope} .site-logo__img`);
+          return Boolean(image && image.complete && image.naturalWidth > 0 && image.currentSrc.endsWith('.svg'));
+        }),
+      null,
+      { timeout: 5000 },
+    )
+    .catch(() => {});
+  const logoReport = await page.evaluate(() => {
+    const read = (scope) => {
+      const image = document.querySelector(`${scope} .site-logo__img`);
+      if (!image) return null;
+      const wrapper = image.closest('.site-logo__mark');
+      const imgStyle = getComputedStyle(image);
+      const wrapStyle = wrapper ? getComputedStyle(wrapper) : null;
+      return {
+        src: image.currentSrc,
+        srcset: image.getAttribute('srcset') || '',
+        height: parseFloat(imgStyle.height),
+        width: parseFloat(imgStyle.width),
+        objectFit: imgStyle.objectFit,
+        imageRendering: imgStyle.imageRendering,
+        wrapperBg: wrapStyle?.backgroundColor,
+        wrapperPadding: wrapStyle?.paddingTop,
+        wrapperRadius: wrapStyle?.borderRadius,
+        svgSource: Boolean(image.closest('picture')?.querySelector('source[type="image/svg+xml"]')),
+        hasWidthAttr: image.hasAttribute('width'),
+        hasHeightAttr: image.hasAttribute('height'),
+      };
+    };
+    return { header: read('header'), footer: read('footer') };
+  });
+  const headerLogoOk =
+    Boolean(logoReport.header) &&
+    logoReport.header.src.endsWith('.svg') &&
+    logoReport.header.height >= 48 &&
+    logoReport.header.height <= 64 &&
+    logoReport.header.width > 0 &&
+    logoReport.header.objectFit === 'contain' &&
+    logoReport.header.imageRendering !== 'pixelated' &&
+    logoReport.header.wrapperBg === 'rgba(0, 0, 0, 0)' &&
+    logoReport.header.wrapperPadding === '0px' &&
+    logoReport.header.wrapperRadius === '0px' &&
+    logoReport.header.srcset.includes('2x') &&
+    logoReport.header.svgSource &&
+    !logoReport.header.hasWidthAttr &&
+    !logoReport.header.hasHeightAttr;
+  check(
+    'Header loqosu: şəffaf SVG, height 48–64px, width auto, object-fit contain, srcset 2x',
+    headerLogoOk,
+    JSON.stringify(logoReport.header),
+  );
+  const footerLogoOk =
+    Boolean(logoReport.footer) &&
+    logoReport.footer.src.endsWith('.svg') &&
+    logoReport.footer.height >= 48 &&
+    logoReport.footer.height <= 64 &&
+    logoReport.footer.width > 0 &&
+    logoReport.footer.objectFit === 'contain' &&
+    logoReport.footer.imageRendering !== 'pixelated' &&
+    logoReport.footer.wrapperBg === 'rgba(0, 0, 0, 0)' &&
+    logoReport.footer.wrapperPadding === '0px' &&
+    logoReport.footer.wrapperRadius === '0px' &&
+    logoReport.footer.srcset.includes('2x') &&
+    logoReport.footer.svgSource &&
+    !logoReport.footer.hasWidthAttr &&
+    !logoReport.footer.hasHeightAttr;
+  check(
+    'Footer loqosu: şəffaf SVG, height 48–64px, width auto, object-fit contain, srcset 2x',
+    footerLogoOk,
+    JSON.stringify(logoReport.footer),
+  );
+
   const youtubeHeading = page.getByRole('heading', { name: /Bizi YouTubedən izləyin/ });
   await youtubeHeading.scrollIntoViewIfNeeded();
   await page
@@ -932,7 +1009,12 @@ for (const viewport of viewports) {
     'Build asset URL-ləri base yolu ilə uyğundur',
     homeHtml.includes(`${basePrefix}/assets/`) &&
       homeHtml.includes(`${basePrefix}/favicon.ico`) &&
-      homeHtml.includes(`${basePrefix}/favicon-32.png`) &&
+      homeHtml.includes(`${basePrefix}/favicon-32x32.png`) &&
+      homeHtml.includes(`${basePrefix}/favicon-16x16.png`) &&
+      homeHtml.includes(`${basePrefix}/favicon.svg`) &&
+      homeHtml.includes(`${basePrefix}/apple-touch-icon.png`) &&
+      homeHtml.includes(`${basePrefix}/android-chrome-192x192.png`) &&
+      homeHtml.includes(`${basePrefix}/android-chrome-512x512.png`) &&
       homeHtml.includes(`${basePrefix}/site.webmanifest`),
     `basePrefix=${basePrefix || '/'}`,
   );
@@ -946,9 +1028,22 @@ for (const viewport of viewports) {
     'Rəsmi loqo əsaslı favicon və manifest ikonları əlçatandır',
     manifestResponse.ok &&
       manifest.icons.every((icon) => !icon.src.endsWith('.svg')) &&
-      manifest.icons.some((icon) => icon.sizes === '32x32' || icon.src.includes('192')),
+      manifest.icons.some((icon) => icon.src === 'android-chrome-192x192.png' && icon.sizes === '192x192') &&
+      manifest.icons.some((icon) => icon.src === 'android-chrome-512x512.png' && icon.sizes === '512x512'),
     manifest.icons.map((icon) => icon.src).join(', '),
   );
+  const iconFiles = [
+    'favicon-32x32.png',
+    'favicon-16x16.png',
+    'apple-touch-icon.png',
+    'android-chrome-192x192.png',
+    'android-chrome-512x512.png',
+    'favicon.svg',
+  ];
+  const iconStatuses = await Promise.all(
+    iconFiles.map(async (file) => (await fetch(`${siteUrl}/${file}`)).status),
+  );
+  check('Bütün favicon faylları 200 cavabı qaytarır', iconStatuses.every((status) => status === 200), iconStatuses.join(', '));
 }
 
 // ---------------------------------------------------------------------------

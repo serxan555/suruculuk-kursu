@@ -5,43 +5,57 @@ interface LogoProps {
   onDark?: boolean;
   className?: string;
   markClassName?: string;
+  variant?: 'header' | 'footer';
 }
 
-/** Rəsmi SS.555 emblemi — ağ plitə üzərində, tünd header-də də oxunaqlı. */
-export function LogoMark({ className }: { className?: string }) {
+/**
+ * Rəsmi SS.555 loqosu.
+ * Emblem şəffaf SVG kimi göstərilir; müasir brauzerlər SVG variantı seçir,
+ * köhnə brauzerlər üçün 1x/2x PNG srcset fallback-i saxlanılır.
+ * Ölçü və obyekt uyğunluğu `site-logo__img` CSS sinfində tənzimlənir.
+ */
+export function Logo({
+  onDark = true,
+  className,
+  markClassName,
+  variant = 'header',
+}: LogoProps) {
+  const emblemName = onDark ? 'ss555-emblem-light' : 'ss555-emblem';
+  const svgSrc = assetPath(`/images/brand/${emblemName}.svg`);
+  const pngSrc = assetPath(`/images/brand/${emblemName}.png`);
+  const pngSrc2x = assetPath(`/images/brand/${emblemName}@2x.png`);
+
   return (
     <span
       className={cn(
-        'inline-flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[0.95rem] bg-white p-[5px] shadow-[0_6px_18px_-8px_rgba(0,0,0,0.55)] ring-1 ring-white/25 sm:size-[54px]',
+        'site-logo inline-flex shrink-0 items-center gap-2.5 sm:gap-3.5',
+        variant === 'footer' && 'site-logo--footer',
         className,
       )}
-      aria-hidden="true"
     >
-      <img
-        src={assetPath('/images/brand/ss555-emblem.webp')}
-        alt=""
-        width={480}
-        height={430}
-        draggable={false}
-        decoding="async"
-        className="size-full object-contain select-none"
-      />
-    </span>
-  );
-}
-
-export function Logo({ onDark = true, className, markClassName }: LogoProps) {
-  return (
-    <span className={cn('inline-flex shrink-0 items-center gap-2.5 sm:gap-3.5', className)}>
-      <LogoMark className={markClassName} />
+      <picture className={cn('site-logo__mark', markClassName)}>
+        <source srcSet={svgSrc} type="image/svg+xml" />
+        <img
+          className="site-logo__img"
+          src={pngSrc}
+          srcSet={`${pngSrc} 1x, ${pngSrc2x} 2x`}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          decoding="async"
+        />
+      </picture>
       <span
-        className={cn('h-9 w-px sm:h-10', onDark ? 'bg-white/25' : 'bg-navy-900/15')}
+        className={cn(
+          'site-logo__divider h-9 w-px sm:h-10',
+          onDark ? 'bg-white/25' : 'bg-navy-900/15',
+        )}
         aria-hidden="true"
       />
-      <span className="flex flex-col leading-none">
+      <span className="site-logo__text flex flex-col leading-none">
         <span
           className={cn(
-            'font-display text-[1.42rem] font-extrabold tracking-[-0.045em] sm:text-[1.55rem]',
+            'site-logo__name font-display text-[1.42rem] font-extrabold tracking-[-0.045em] sm:text-[1.55rem]',
             onDark ? 'text-white' : 'text-navy-950',
           )}
         >
@@ -49,7 +63,7 @@ export function Logo({ onDark = true, className, markClassName }: LogoProps) {
         </span>
         <span
           className={cn(
-            'mt-1.5 whitespace-nowrap text-[0.53rem] font-extrabold uppercase tracking-[0.145em] sm:text-[0.59rem]',
+            'site-logo__tagline mt-1.5 whitespace-nowrap font-sans text-[0.53rem] font-extrabold uppercase tracking-[0.145em] sm:text-[0.59rem]',
             onDark ? 'text-white/75' : 'text-navy-700',
           )}
         >

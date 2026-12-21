@@ -2,8 +2,8 @@ import { Mail, MapPin, Phone, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { footerProgramLinks, mainNav } from '../../config/navigation';
 import { siteConfig } from '../../config/site';
-import { assetPath } from '../../utils/assetPath';
 import { buildWhatsAppUrl, whatsappMessages } from '../../utils/whatsapp';
+import { Logo } from '../common/Logo';
 import { PageContainer } from '../common/PageContainer';
 import { WhatsAppIcon } from '../common/WhatsAppIcon';
 import { InstagramIcon } from '../common/InstagramIcon';
@@ -27,19 +27,8 @@ export function Footer() {
       <PageContainer className="relative z-10 pb-8 pt-16 lg:pb-9 lg:pt-20">
         <div className="grid gap-11 lg:grid-cols-[1.35fr_0.72fr_0.95fr_1.05fr] lg:gap-10 xl:gap-16">
           <div className="max-w-[340px]">
-            <Link
-              to="/"
-              className="inline-flex rounded-[1.5rem] bg-white p-3 shadow-[0_16px_34px_-20px_rgba(0,0,0,0.7)] transition duration-300 hover:-translate-y-0.5 hover:shadow-lift"
-            >
-              <img
-                src={assetPath('/images/brand/ss555-logo-full.webp')}
-                alt="SS.555 DRİVİNG COURSE — ana səhifə"
-                width={512}
-                height={600}
-                loading="lazy"
-                decoding="async"
-                className="h-auto w-[118px] select-none sm:w-[128px]"
-              />
+            <Link to="/" className="inline-flex rounded-2xl">
+              <Logo variant="footer" />
             </Link>
             <p className="mt-6 text-[0.93rem] leading-7 text-navy-100/70">
               Nəzəri hazırlıq, praktiki sürüş və imtahana hazırlıq. Məqsədimiz sadəcə imtahandan
