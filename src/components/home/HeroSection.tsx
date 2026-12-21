@@ -26,14 +26,14 @@ export function HeroSection() {
         alt={t.hero.imageAlt}
         fetchPriority="high"
         decoding="async"
-        className="hero-media-enter image-mask-left pointer-events-none absolute bottom-0 right-0 hidden h-auto w-[62%] max-w-[1080px] select-none lg:block xl:w-[61%]"
+        className="hero-media-enter image-mask-left pointer-events-none absolute bottom-0 -right-16 z-[2] hidden h-auto w-[63%] max-w-[1120px] select-none lg:block xl:-right-24"
       />
       <div
         className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-navy-950 via-navy-950/80 via-38% to-navy-950/0 lg:block"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-44 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent lg:block"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] hidden h-20 bg-gradient-to-t from-navy-950 via-navy-950/50 to-transparent lg:block"
         aria-hidden="true"
       />
 

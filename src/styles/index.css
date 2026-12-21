@@ -402,8 +402,22 @@ html[data-theme="dark"] {
 }
 
 .image-mask-left {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.7) 14%, black 34%);
-  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.7) 14%, black 34%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 5%,
+    rgba(0, 0, 0, 0.55) 8.5%,
+    rgba(0, 0, 0, 0.92) 11.5%,
+    black 13.5%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 5%,
+    rgba(0, 0, 0, 0.55) 8.5%,
+    rgba(0, 0, 0, 0.92) 11.5%,
+    black 13.5%
+  );
 }
 
 .image-mask-top {
