@@ -8,6 +8,7 @@ import { CourseCard } from '../components/home/CourseCard';
 import { FeaturedInstructor } from '../components/home/FeaturedInstructor';
 import { HeroSection } from '../components/home/HeroSection';
 import { InstagramGallery } from '../components/home/InstagramGallery';
+import { PartnersSection } from '../components/home/PartnersSection';
 import { WhyChooseSection } from '../components/home/WhyChooseSection';
 import { YouTubeLessonsSection } from '../components/home/YouTubeLessonsSection';
 import { TestimonialCarousel } from '../components/testimonials/TestimonialCarousel';
@@ -103,6 +104,7 @@ export default function HomePage() {
         </PageContainer>
       </section>
 
+      <PartnersSection />
       <InstagramGallery />
       <YouTubeLessonsSection />
       <CtaBand className="bg-surface pb-20 pt-0 lg:pb-24" />

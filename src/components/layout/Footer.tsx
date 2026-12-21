@@ -84,6 +84,14 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/#partnyorlar"
+                  className="link-underline rounded-sm text-[0.9rem] font-semibold text-navy-100/80 transition hover:text-white"
+                >
+                  Partnyorlar
+                </Link>
+              </li>
             </ul>
           </div>
 

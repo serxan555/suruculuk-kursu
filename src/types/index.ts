@@ -12,6 +12,17 @@ export interface Benefit {
   icon: LucideIcon;
 }
 
+export interface Partner {
+  id: string;
+  name: string;
+  url: string;
+  domain: string;
+  logo: string;
+  logoWidth: number;
+  logoHeight: number;
+  logoClassName: string;
+}
+
 export interface Course {
   slug: string;
   number: string;
