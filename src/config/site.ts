@@ -2,7 +2,7 @@ const env = import.meta.env;
 
 const DEFAULT_WHATSAPP_NUMBER = '994703030043';
 const DEFAULT_PHONE_NUMBER = '+994 70 303 00 43';
-const DEFAULT_INSTAGRAM_URL = 'https://www.instagram.com/suruculuk_dersler_ss.555/';
+const DEFAULT_INSTAGRAM_URL = 'https://www.instagram.com/suruculuk_dersleri_ss.555/';
 const DEFAULT_EMAIL = 'ssemedbeyli@gmail.com';
 const DEFAULT_ADDRESS = 'Nizami mall, 1-ci mərtəbə';
 const DEFAULT_MAP_URL = 'https://maps.app.goo.gl/eez3GM2vAcmz1LoY6';

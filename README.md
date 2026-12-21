@@ -173,7 +173,7 @@ Düymələr: `PrimaryButton` (neon, əsas hərəkət), `SecondaryButton` (`outli
 | `VITE_WHATSAPP_NUMBER` | WhatsApp nömrəsi, yalnız rəqəmlər, beynəlxalq format | `994703030043` |
 | `VITE_PHONE_NUMBER` | Saytda göstərilən telefon nömrəsi; klikləyəndə WhatsApp açılır | `+994 70 303 00 43` |
 | `VITE_EMAIL` | E-poçt ünvanı; `mailto:` linki yaradır | `ssemedbeyli@gmail.com` |
-| `VITE_INSTAGRAM_URL` | Rəsmi Instagram profil linki | `https://www.instagram.com/suruculuk_dersler_ss.555/` |
+| `VITE_INSTAGRAM_URL` | Rəsmi Instagram profil linki | `https://www.instagram.com/suruculuk_dersleri_ss.555/` |
 | `VITE_ADDRESS` | Ünvan mətni | `Nizami mall, 1-ci mərtəbə` |
 | `VITE_MAP_URL` | Ünvan və xəritə kartının yönləndiyi Google Maps linki | `https://maps.app.goo.gl/eez3GM2vAcmz1LoY6` |
 | `VITE_YOUTUBE_URL` | Rəsmi YouTube kanalı linki | `https://www.youtube.com/@ss555suruculukkurslari` |

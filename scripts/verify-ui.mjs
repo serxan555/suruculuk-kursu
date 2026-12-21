@@ -921,7 +921,7 @@ for (const viewport of viewports) {
       text: document.body.innerText,
       whatsapp: hrefs('a[href^="https://wa.me/"]'),
       mail: hrefs('a[href^="mailto:"]'),
-      instagram: hrefs('a[href*="instagram.com/suruculuk_dersler_ss.555"]'),
+      instagram: hrefs('a[href*="instagram.com/suruculuk_dersleri_ss.555"]'),
       maps: hrefs('a[href*="maps.app.goo.gl/eez3GM2vAcmz1LoY6"]'),
     };
   });
@@ -939,9 +939,9 @@ for (const viewport of viewports) {
     'Instagram linki rəsmi profilə yönləndirir',
     contactInfo.instagram.length > 0 &&
       contactInfo.instagram.every((href) =>
-        href.startsWith('https://www.instagram.com/suruculuk_dersler_ss.555/'),
+        href.startsWith('https://www.instagram.com/suruculuk_dersleri_ss.555/'),
       ) &&
-      contactInfo.text.includes('@suruculuk_dersler_ss.555'),
+        contactInfo.text.includes('@suruculuk_dersleri_ss.555'),
   );
   check(
     'Ünvan göstərilir, ünvan və xəritə Google Maps-ə yönləndirir',
