@@ -1,0 +1,47 @@
+import { ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { cn } from '../../utils/cn';
+
+export interface BreadcrumbItem {
+  label: string;
+  to?: string;
+}
+
+interface BreadcrumbProps {
+  items: BreadcrumbItem[];
+  className?: string;
+}
+
+export function Breadcrumb({ items, className }: BreadcrumbProps) {
+  return (
+    <nav aria-label="Naviqasiya yolu" className={className}>
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.8rem] font-semibold">
+        {items.map((item, index) => {
+          const isLast = index === items.length - 1;
+          return (
+            <li key={`${item.label}-${index}`} className="inline-flex items-center gap-1.5">
+              {index > 0 && (
+                <ChevronRight className="size-3.5 text-white/65" aria-hidden="true" />
+              )}
+              {item.to && !isLast ? (
+                <Link
+                  to={item.to}
+                  className="rounded-sm text-white/65 transition hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <span
+                  className={cn(isLast ? 'text-neon-300' : 'text-white/65')}
+                  aria-current={isLast ? 'page' : undefined}
+                >
+                  {item.label}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}

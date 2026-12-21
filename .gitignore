@@ -1,0 +1,12 @@
+node_modules
+dist
+.npm-cache
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+tmp-assets
+verification-output
+release
+.DS_Store
+Thumbs.db

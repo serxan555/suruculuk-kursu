@@ -1,0 +1,37 @@
+[
+  {
+    "path": "/",
+    "title": "SS.555 Sürücülük Dərsləri | Sükan arxasında özünə güvən",
+    "description": "SS.555 Sürücülük Dərslərində nəzəri hazırlıq, praktiki sürüş və imtahana hazırlıq. Peşəkar təlimçilərlə fərdi yanaşma."
+  },
+  {
+    "path": "/kurs-haqqinda",
+    "title": "Kurs haqqında | SS.555 Sürücülük Dərsləri",
+    "description": "SS.555 Sürücülük Dərslərinin missiyası, tədris fəlsəfəsi, fərdi yanaşması və güvənli sürücülük mühiti haqqında məlumat əldə edin."
+  },
+  {
+    "path": "/telim-proqrami",
+    "title": "Sürücülük təlim proqramı | SS.555 Sürücülük Dərsləri",
+    "description": "Nəzəri hazırlıq, praktiki sürücülük və imtahana hazırlıq mərhələləri. SS.555-in addım-addım qurulmuş təlim proqramı ilə tanış olun."
+  },
+  {
+    "path": "/telimciler",
+    "title": "Peşəkar təlimçilərimiz | SS.555 Sürücülük Dərsləri",
+    "description": "SS.555 təlimçiləri: fərdi yanaşma, aydın izah və praktiki təcrübə ilə sürücülük təhsili. Təlimçi profilləri və tədris yanaşması ilə tanış olun."
+  },
+  {
+    "path": "/reyler",
+    "title": "Tələbələrimizin uğur hekayələri | SS.555 Sürücülük Dərsləri",
+    "description": "SS.555 tələbələrinin uğur hekayələri, real rəylər və video təcrübələr. Təsdiqlənmiş tələbə rəyləri ilə tanış olun."
+  },
+  {
+    "path": "/online-imtahan",
+    "title": "Onlayn imtahan – biliklərini yoxla | SS.555 Sürücülük Dərsləri",
+    "description": "Yol hərəkəti qaydaları üzrə nümunə suallarla onlayn bilik yoxlaması. Cavabları, nəticəni və izahları dərhal görün."
+  },
+  {
+    "path": "/elaqe",
+    "title": "Əlaqə və qeydiyyat | SS.555 Sürücülük Dərsləri",
+    "description": "SS.555 sürücülük kursuna qeydiyyat üçün formu doldurun. Müraciətiniz WhatsApp-da hazır mesaj kimi açılır; məlumatlar serverdə saxlanmır."
+  }
+]

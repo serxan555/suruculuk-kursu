@@ -1,0 +1,65 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build for GitHub Pages
+        env:
+          # https://serxan555.github.io/suruculuk-kursu/
+          VITE_SITE_URL: https://serxan555.github.io/suruculuk-kursu
+          VITE_BASE_PATH: /suruculuk-kursu/
+          # İstəyə bağlı: Repository → Settings → Secrets and variables → Actions → Variables
+          VITE_WHATSAPP_NUMBER: ${{ vars.VITE_WHATSAPP_NUMBER }}
+          VITE_PHONE_NUMBER: ${{ vars.VITE_PHONE_NUMBER }}
+          VITE_INSTAGRAM_URL: ${{ vars.VITE_INSTAGRAM_URL }}
+          VITE_GOOGLE_MAPS_EMBED_URL: ${{ vars.VITE_GOOGLE_MAPS_EMBED_URL }}
+          VITE_BUSINESS_HOURS: ${{ vars.VITE_BUSINESS_HOURS }}
+          VITE_ADDRESS: ${{ vars.VITE_ADDRESS }}
+          VITE_INSTAGRAM_FEED_ENDPOINT: ${{ vars.VITE_INSTAGRAM_FEED_ENDPOINT }}
+        run: npm run build
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
