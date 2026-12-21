@@ -55,9 +55,17 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t.footer.instagramAria}
-                  className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-neon-400/50 hover:bg-neon-400/10 hover:text-neon-300"
+                  className="group/instagram relative inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition duration-300 hover:border-transparent"
                 >
-                  <InstagramIcon className="size-5" />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(45deg,#f9ce34_0%,#ee2a7b_48%,#6228d7_100%)] opacity-0 transition-opacity duration-300 group-hover/instagram:opacity-100"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-[1.5px] rounded-full bg-[#1a1733] opacity-0 transition-opacity duration-300 group-hover/instagram:opacity-100"
+                  />
+                  <InstagramIcon className="relative size-5 transition-colors duration-300 group-hover/instagram:text-[#ff8fab]" />
                 </a>
               )}
               {contact.youtubeUrl && (
