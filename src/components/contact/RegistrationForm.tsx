@@ -8,6 +8,7 @@ import {
   type FormEvent,
 } from 'react';
 import { courseOptions, formatOptions } from '../../data/registration';
+import { useI18n } from '../../i18n';
 import type { RegistrationErrors, RegistrationValues } from '../../types';
 import { cn } from '../../utils/cn';
 import { formatAzPhone } from '../../utils/phone';
@@ -52,6 +53,7 @@ function FieldError({
 }
 
 export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) {
+  const { t, locale } = useI18n();
   const prefix = useId().replace(/:/g, '');
   const [values, setValues] = useState<RegistrationValues>(() => ({
     ...EMPTY_REGISTRATION,
@@ -61,14 +63,14 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
 
-  const errors: RegistrationErrors = validateRegistration(values);
+  const errors: RegistrationErrors = validateRegistration(values, locale);
 
   useEffect(() => {
     if (!initialCourse) return;
-    if (courseOptions.some((option) => option.value === initialCourse)) {
+    if (courseOptions[locale].some((option) => option.value === initialCourse)) {
       setValues((previous) => ({ ...previous, course: initialCourse }));
     }
-  }, [initialCourse]);
+  }, [initialCourse, locale]);
 
   const updateField = <K extends FieldName>(field: K, value: RegistrationValues[K]) => {
     setValues((previous) => ({ ...previous, [field]: value }));
@@ -99,7 +101,7 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
       return;
     }
 
-    const message = buildRegistrationMessage(values);
+    const message = buildRegistrationMessage(values, locale);
     const url = buildWhatsAppUrl(message);
     setSubmittedUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -122,28 +124,27 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
         <div
           role="status"
           aria-live="polite"
-          className="mb-7 rounded-2xl border border-neon-600/20 bg-neon-50 p-4 sm:p-5"
+          className="mb-7 rounded-2xl border border-neon-600/20 bg-neon-soft p-4 sm:p-5"
         >
           <div className="flex items-start gap-3.5">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-neon-500 text-navy-950">
               <CircleCheck className="size-[19px]" strokeWidth={2.2} aria-hidden="true" />
             </span>
             <div>
-              <p className="font-display text-[0.96rem] font-extrabold text-navy-950">
-                Müraciətiniz WhatsApp üçün hazırdır.
+              <p className="font-display text-[0.96rem] font-extrabold text-ink">
+                 {t.registration.successTitle}
               </p>
-              <p className="mt-1.5 text-[0.85rem] leading-6 text-navy-800">
-                Açılan pəncərədə mesajı yoxlayın və göndərməni təsdiqləyin. Məlumatlarınız
-                serverdə saxlanmır.
+              <p className="mt-1.5 text-[0.85rem] leading-6 text-ink-soft">
+                 {t.registration.successText}
               </p>
               <a
                 href={submittedUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-2 rounded-sm font-display text-[0.83rem] font-extrabold text-navy-950 underline decoration-navy-900/30 underline-offset-4 transition hover:decoration-navy-900"
+                className="mt-3 inline-flex items-center gap-2 rounded-sm font-display text-[0.83rem] font-extrabold text-ink underline decoration-line-strong underline-offset-4 transition hover:decoration-ink-soft"
               >
                 <WhatsAppIcon className="size-4" />
-                WhatsApp açılmadı? Yenidən cəhd edin
+                 {t.registration.retry}
               </a>
             </div>
           </div>
@@ -154,16 +155,16 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
         <div>
           <label
             htmlFor={fieldId('fullName', prefix)}
-            className="mb-2 flex items-center gap-1 text-[0.83rem] font-extrabold text-navy-950"
+            className="mb-2 flex items-center gap-1 text-[0.83rem] font-extrabold text-ink"
           >
-            Ad, soyad <span className="text-danger" aria-hidden="true">*</span>
+             {t.registration.nameLabel} <span className="text-danger" aria-hidden="true">*</span>
           </label>
           <input
             id={fieldId('fullName', prefix)}
             name="fullName"
             type="text"
             autoComplete="name"
-            placeholder="Məsələn: Aysel Məmmədova"
+            placeholder={t.registration.namePlaceholder}
             value={values.fullName}
             onChange={handleTextChange('fullName')}
             onBlur={() => markTouched('fullName')}
@@ -185,9 +186,9 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
         <div>
           <label
             htmlFor={fieldId('phone', prefix)}
-            className="mb-2 flex items-center gap-1 text-[0.83rem] font-extrabold text-navy-950"
+            className="mb-2 flex items-center gap-1 text-[0.83rem] font-extrabold text-ink"
           >
-            Telefon nömrəsi <span className="text-danger" aria-hidden="true">*</span>
+             {t.registration.phoneLabel} <span className="text-danger" aria-hidden="true">*</span>
           </label>
           <input
             id={fieldId('phone', prefix)}
@@ -210,7 +211,7 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
             className="field"
           />
           <p id={`${fieldId('phone', prefix)}-hint`} className="mt-2 text-[0.75rem] leading-5 text-muted">
-            Azərbaycan nömrəsi: +994 XX XXX XX XX və ya 0XX XXX XX XX.
+             {t.registration.phoneHint}
           </p>
           <FieldError
             id={`${fieldId('phone', prefix)}-error`}
@@ -221,9 +222,9 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
         <div>
           <label
             htmlFor={fieldId('course', prefix)}
-            className="mb-2 flex items-center gap-1 text-[0.83rem] font-extrabold text-navy-950"
+            className="mb-2 flex items-center gap-1 text-[0.83rem] font-extrabold text-ink"
           >
-            Maraqlandığınız kurs <span className="text-danger" aria-hidden="true">*</span>
+             {t.registration.courseLabel} <span className="text-danger" aria-hidden="true">*</span>
           </label>
           <div className="relative">
             <select
@@ -238,12 +239,12 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
               aria-describedby={describedBy(
                 errorFor('course') && `${fieldId('course', prefix)}-error`,
               )}
-              className={cn('field appearance-none pr-11', !values.course && 'text-navy-500')}
+              className={cn('field appearance-none pr-11', !values.course && 'text-subtle')}
             >
               <option value="" disabled>
-                Kursu seçin
+                 {t.registration.coursePlaceholder}
               </option>
-              {courseOptions.map((option) => (
+               {courseOptions[locale].map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
@@ -265,12 +266,12 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
             errorFor('format') && `${fieldId('format', prefix)}-error`,
           )}
         >
-          <legend className="mb-2 flex items-center gap-1 text-[0.83rem] font-extrabold text-navy-950">
-            Üstünlük verdiyiniz dərs formatı{' '}
+          <legend className="mb-2 flex items-center gap-1 text-[0.83rem] font-extrabold text-ink">
+             {t.registration.formatLegend}{' '}
             <span className="text-danger" aria-hidden="true">*</span>
           </legend>
           <div className="grid gap-2.5 sm:grid-cols-2">
-            {formatOptions.map((option) => {
+             {formatOptions[locale].map((option) => {
               const inputId = `${fieldId('format', prefix)}-${option.value}`;
               const selected = values.format === option.value;
               return (
@@ -280,8 +281,8 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
                   className={cn(
                     'group relative flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 text-[0.84rem] font-semibold transition',
                     selected
-                      ? 'border-navy-900 bg-navy-50 text-navy-950 shadow-[inset_0_0_0_1px_var(--color-navy-900)]'
-                      : 'border-navy-900/12 bg-white text-navy-800 hover:border-navy-900/30 hover:bg-surface',
+                      ? 'border-ink-soft bg-tint text-ink shadow-[inset_0_0_0_1px_var(--color-ink-soft)]'
+                      : 'border-line bg-card text-ink-soft hover:border-line-strong hover:bg-hover',
                   )}
                 >
                   <input
@@ -304,7 +305,7 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
                       'flex size-4 shrink-0 items-center justify-center rounded-full border transition',
                       selected
                         ? 'border-neon-500 bg-neon-500 text-navy-950'
-                        : 'border-navy-900/25 bg-white text-transparent',
+                        : 'border-line-strong bg-card text-transparent',
                     )}
                   >
                     <span className="size-1.5 rounded-full bg-current" />
@@ -312,7 +313,7 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
                   <span>{option.label}</span>
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-xl outline-3 outline-offset-2 outline-transparent peer-focus-visible:outline-navy-900"
+                    className="pointer-events-none absolute inset-0 rounded-xl outline-3 outline-offset-2 outline-transparent peer-focus-visible:outline-focus"
                   />
                 </label>
               );
@@ -327,9 +328,9 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
         <div>
           <label
             htmlFor={fieldId('message', prefix)}
-            className="mb-2 flex items-center justify-between gap-3 text-[0.83rem] font-extrabold text-navy-950"
+            className="mb-2 flex items-center justify-between gap-3 text-[0.83rem] font-extrabold text-ink"
           >
-            <span>Əlavə mesaj</span>
+             <span>{t.registration.messageLabel}</span>
             <span className="text-[0.7rem] font-semibold tabular-nums text-muted">
               {values.message.length} / {MESSAGE_MAX_LENGTH}
             </span>
@@ -338,7 +339,7 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
             id={fieldId('message', prefix)}
             name="message"
             rows={4}
-            placeholder="Dərs vaxtı ilə bağlı istəyiniz və ya əlavə sualınız varsa, burada yaza bilərsiniz."
+             placeholder={t.registration.messagePlaceholder}
             value={values.message}
             onChange={handleTextChange('message')}
             onBlur={() => markTouched('message')}
@@ -351,7 +352,7 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
             className="field"
           />
           <p id={`${fieldId('message', prefix)}-hint`} className="mt-2 text-[0.75rem] leading-5 text-muted">
-            Bu sahə məcburi deyil.
+             {t.registration.messageHint}
           </p>
           <FieldError
             id={`${fieldId('message', prefix)}-error`}
@@ -381,13 +382,12 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
             />
             <span
               aria-hidden="true"
-              className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border border-navy-900/25 bg-white text-transparent transition peer-checked:border-navy-950 peer-checked:bg-navy-950 peer-checked:text-neon-400 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-navy-900"
+              className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border border-line-strong bg-card text-transparent transition peer-checked:border-navy-950 peer-checked:bg-navy-950 peer-checked:text-neon-400 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus"
             >
               <Check className="size-3.5" strokeWidth={3} />
             </span>
             <span className="text-[0.81rem] leading-6 text-muted">
-              Məlumatlarımın yalnız bu müraciət üçün WhatsApp mesajında istifadəsinə razıyam.
-              Məlumatlar serverdə saxlanmır.{' '}
+               {t.registration.consent}{' '}
               <span className="text-danger" aria-hidden="true">*</span>
             </span>
           </label>
@@ -406,11 +406,10 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
           icon={<Send className="size-[18px]" strokeWidth={2.1} aria-hidden="true" />}
           iconAfter={false}
         >
-          WhatsApp ilə göndər
+           {t.registration.submit}
         </PrimaryButton>
         <p className="mt-3 text-center text-[0.78rem] leading-6 text-muted">
-          Düyməyə basdıqda WhatsApp açılır və məlumatlarınız hazır mesaj kimi göstərilir.
-          Göndərməni siz təsdiqləyirsiniz.
+           {t.registration.submitHint}
         </p>
       </div>
     </form>

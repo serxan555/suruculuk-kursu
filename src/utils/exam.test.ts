@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { examQuestions } from '../data/examQuestions';
 import { formatExamTime, getExamFeedback, scoreExam } from './exam';
 
-describe('İmtahan nəticəsinin hesablanması', () => {
-  const questions = examQuestions.slice(0, 4);
+describe.each(['az', 'ru'] as const)('İmtahan nəticəsinin hesablanması (%s)', (locale) => {
+  const questions = examQuestions[locale].slice(0, 4);
 
   it('boş cavablar cavabsız kimi hesablanır', () => {
     const result = scoreExam(questions, {});
@@ -33,8 +33,8 @@ describe('İmtahan nəticəsinin hesablanması', () => {
   });
 
   it('demo suallarının hamısında bir doğru cavab və izah var', () => {
-    expect(examQuestions.length).toBeGreaterThanOrEqual(10);
-    for (const question of examQuestions) {
+    expect(examQuestions[locale].length).toBeGreaterThanOrEqual(10);
+    for (const question of examQuestions[locale]) {
       expect(question.options).toHaveLength(4);
       expect(new Set(question.options).size).toBe(4);
       expect(question.correctIndex).toBeGreaterThanOrEqual(0);
@@ -56,5 +56,11 @@ describe('Köməkçi funksiyalar', () => {
     expect(getExamFeedback(100).title).toBe('Əla nəticə!');
     expect(getExamFeedback(60).title).toBe('Yaxşı nəticə!');
     expect(getExamFeedback(20).title).toBe('Təkrar etməyə dəyər.');
+  });
+
+  it('nəticəyə uyğun rusdilli rəy qaytarır', () => {
+    expect(getExamFeedback(100, 'ru').title).toBe('Отличный результат!');
+    expect(getExamFeedback(60, 'ru').title).toBe('Хороший результат!');
+    expect(getExamFeedback(20, 'ru').title).toBe('Стоит повторить.');
   });
 });

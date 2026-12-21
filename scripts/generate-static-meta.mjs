@@ -1,6 +1,6 @@
 /**
- * Production build sonrası hər route üçün ayrıca statik HTML yaradır:
- * unikal title/description, canonical, Open Graph/Twitter meta və sitemap.
+ * Production build sonrası hər dil və route üçün ayrıca statik HTML yaradır:
+ * unikal title/description, canonical, hreflang, Open Graph/Twitter meta, JSON-LD və sitemap.
  * Bu, JavaScript icra etməyən krawlerlərə də düzgün metadata təqdim edir.
  */
 import fs from 'node:fs';
@@ -10,6 +10,12 @@ import { loadEnv } from 'vite';
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
 const indexPath = path.join(distDir, 'index.html');
+const OG_LOCALES = { az: 'az_AZ', ru: 'ru_RU' };
+const BRAND_NAMES = { az: 'SS.555 Sürücülük Dərsləri', ru: 'SS.555 Автошкола' };
+const STRUCTURED_DESCRIPTIONS = {
+  az: 'Nəzəri hazırlıq, praktiki sürücülük və imtahana hazırlıq üzrə sürücü təlimi.',
+  ru: 'Теория, практическое вождение и подготовка к экзамену в автошколе SS.555.',
+};
 
 if (!fs.existsSync(indexPath)) {
   throw new Error('dist/index.html tapılmadı. Əvvəlcə "vite build" işlədin.');
@@ -44,7 +50,7 @@ function routeUrl(routePath) {
 
 function replaceOrThrow(html, pattern, replacement, label) {
   if (!pattern.test(html)) {
-    throw new Error(`index.html-də "${label}" meta elementi tapılmadı.`);
+    throw new Error(`index.html-də "${label}" elementi tapılmadı.`);
   }
   return html.replace(pattern, replacement);
 }
@@ -58,8 +64,34 @@ function setMeta(html, attribute, key, content) {
   return replaceOrThrow(html, pattern, tag, `${attribute}:${key}`);
 }
 
-function renderHtml({ title, description, canonical, robots, image }) {
+function alternatesForPage(page) {
+  const entries = seoRoutes.filter((entry) => entry.page === page);
+  const alternates = entries.map((entry) => ({
+    hreflang: entry.locale,
+    href: routeUrl(entry.path),
+  }));
+  const defaultEntry = entries.find((entry) => entry.locale === 'az');
+  if (defaultEntry) {
+    alternates.push({ hreflang: 'x-default', href: routeUrl(defaultEntry.path) });
+  }
+  return alternates;
+}
+
+function renderHtml({
+  title,
+  description,
+  canonical,
+  robots,
+  image,
+  locale,
+  alternates,
+  structuredDescription,
+}) {
   let html = baseHtml;
+  const lang = locale === 'ru' ? 'ru' : 'az';
+  const alternateLocale = lang === 'ru' ? 'az' : 'ru';
+
+  html = replaceOrThrow(html, /<html\s+lang="[^"]*">/i, `<html lang="${lang}">`, 'html lang');
   html = replaceOrThrow(
     html,
     /<title>[\s\S]*?<\/title>/i,
@@ -72,6 +104,8 @@ function renderHtml({ title, description, canonical, robots, image }) {
   html = setMeta(html, 'property', 'og:description', description);
   html = setMeta(html, 'property', 'og:url', canonical);
   html = setMeta(html, 'property', 'og:image', image);
+  html = setMeta(html, 'property', 'og:locale', OG_LOCALES[lang]);
+  html = setMeta(html, 'property', 'og:locale:alternate', OG_LOCALES[alternateLocale]);
   html = setMeta(html, 'name', 'twitter:title', title);
   html = setMeta(html, 'name', 'twitter:description', description);
   html = setMeta(html, 'name', 'twitter:image', image);
@@ -81,6 +115,38 @@ function renderHtml({ title, description, canonical, robots, image }) {
     `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
     'canonical',
   );
+
+  const alternateTags = alternates
+    .map(
+      (alternate) =>
+        `    <link rel="alternate" hreflang="${escapeHtml(alternate.hreflang)}" href="${escapeHtml(alternate.href)}" data-seo-alternate="true" />`,
+    )
+    .join('\n');
+  html = replaceOrThrow(
+    html,
+    /\s*<!-- i18n:alternates -->\s*/i,
+    alternateTags ? `\n${alternateTags}\n` : '\n',
+    'i18n:alternates',
+  );
+
+  const jsonLdPattern = /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i;
+  const jsonLdMatch = html.match(jsonLdPattern);
+  if (!jsonLdMatch) {
+    throw new Error('index.html-də JSON-LD skripti tapılmadı.');
+  }
+  const structuredData = JSON.parse(jsonLdMatch[1]);
+  structuredData.name = BRAND_NAMES[lang];
+  structuredData.description = structuredDescription;
+  structuredData.url = canonical;
+  structuredData.image = image;
+  structuredData.inLanguage = lang;
+  structuredData.knowsLanguage = lang;
+  structuredData.areaServed = { '@type': 'City', name: lang === 'ru' ? 'Баку' : 'Bakı' };
+  html = html.replace(
+    jsonLdPattern,
+    `<script type="application/ld+json">\n${JSON.stringify(structuredData, null, 2)}\n    </script>`,
+  );
+
   return html;
 }
 
@@ -95,6 +161,9 @@ for (const route of seoRoutes) {
     canonical,
     robots: 'index,follow',
     image,
+    locale: route.locale,
+    alternates: alternatesForPage(route.page),
+    structuredDescription: STRUCTURED_DESCRIPTIONS[route.locale],
   });
 
   if (route.path === '/') {
@@ -114,19 +183,34 @@ const notFoundHtml = renderHtml({
   canonical: `${siteUrl}/`,
   robots: 'noindex,follow',
   image,
+  locale: 'az',
+  alternates: [],
+  structuredDescription: STRUCTURED_DESCRIPTIONS.az,
 });
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
 
 const today = new Date().toISOString().slice(0, 10);
 const sitemapEntries = seoRoutes
-  .map(
-    (route) =>
-      `  <url>\n    <loc>${escapeHtml(routeUrl(route.path))}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>`,
-  )
+  .map((route) => {
+    const alternates = alternatesForPage(route.page)
+      .map(
+        (alternate) =>
+          `    <xhtml:link rel="alternate" hreflang="${escapeHtml(alternate.hreflang)}" href="${escapeHtml(alternate.href)}" />`,
+      )
+      .join('\n');
+    return [
+      '  <url>',
+      `    <loc>${escapeHtml(routeUrl(route.path))}</loc>`,
+      alternates,
+      `    <lastmod>${today}</lastmod>`,
+      '    <changefreq>monthly</changefreq>',
+      '  </url>',
+    ].join('\n');
+  })
   .join('\n');
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
   sitemapEntries,
   '</urlset>',
   '',
@@ -139,5 +223,5 @@ fs.writeFileSync(
 );
 
 console.log(
-  `Statik SEO hazırdır: ${routeCount} route, 404.html, sitemap.xml, robots.txt (${siteUrl})`,
+  `Statik SEO hazırdır: ${routeCount} route (az + ru), 404.html, sitemap.xml, robots.txt (${siteUrl})`,
 );

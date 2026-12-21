@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
+import { useI18n } from '../../i18n';
 import { PageLoader } from '../common/PageLoader';
 import { Footer } from './Footer';
 import { Header } from './Header';
@@ -8,13 +9,14 @@ import { SeoManager } from './SeoManager';
 import { WhatsAppFloatingButton } from './WhatsAppFloatingButton';
 
 export function SiteLayout() {
+  const { t } = useI18n();
   return (
     <div id="top" className="flex min-h-screen flex-col">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-neon-500 focus:px-5 focus:py-3 focus:font-display focus:text-sm focus:font-extrabold focus:text-navy-950"
       >
-        Məzmuna keç
+        {t.common.skipLink}
       </a>
       <ScrollManager />
       <SeoManager />

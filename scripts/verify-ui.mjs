@@ -640,6 +640,78 @@ for (const viewport of viewports) {
     'Klaviatura fokusu da hover effektini işə salır',
     centering(await pillLocator.boundingBox(), await hoverLink.boundingBox()),
   );
+
+  // Primary/Secondary düymələri və xüsusi düymələr də eyni decode effektini alır.
+  await page.mouse.move(720, 480);
+  await page.waitForTimeout(100);
+  const primaryButton = page.getByRole('link', { name: 'Dərsə yazıl', exact: true });
+  const readDecodedText = (locator) => locator.locator('[data-decode-output]').first().innerText();
+  const primaryBoxBefore = await primaryButton.boundingBox();
+  await primaryButton.hover();
+  await page.waitForTimeout(110);
+  const primaryMidText = await readDecodedText(primaryButton);
+  const primaryBoxDuring = await primaryButton.boundingBox();
+  await page.waitForTimeout(650);
+  const primaryFinalText = await readDecodedText(primaryButton);
+  check(
+    'Əsas düymə hover zamanı decode animasiyası ilə açılır',
+    primaryMidText !== 'Dərsə yazıl' && primaryFinalText === 'Dərsə yazıl',
+    `mid="${primaryMidText}" → final="${primaryFinalText}"`,
+  );
+  check(
+    'Decode zamanı əsas düymənin ölçüsü dəyişmir',
+    Boolean(primaryBoxBefore && primaryBoxDuring) &&
+      Math.abs(primaryBoxBefore.width - primaryBoxDuring.width) < 1 &&
+      Math.abs(primaryBoxBefore.height - primaryBoxDuring.height) < 1,
+    `${primaryBoxBefore?.width}x${primaryBoxBefore?.height} → ${primaryBoxDuring?.width}x${primaryBoxDuring?.height}`,
+  );
+
+  const secondaryButton = page.getByRole('link', { name: 'Proqramla tanış ol', exact: true });
+  await secondaryButton.hover();
+  await page.waitForTimeout(110);
+  const secondaryMidText = await readDecodedText(secondaryButton);
+  const primaryResetText = await readDecodedText(primaryButton);
+  await page.waitForTimeout(650);
+  const secondaryFinalText = await readDecodedText(secondaryButton);
+  check(
+    'İkinci dərəcəli düymə hover zamanı decode animasiyası ilə açılır',
+    secondaryMidText !== 'Proqramla tanış ol' && secondaryFinalText === 'Proqramla tanış ol',
+    `mid="${secondaryMidText}" → final="${secondaryFinalText}"`,
+  );
+  check(
+    'Maus düymədən çıxdıqda mətn ilkin formasına qayıdır',
+    primaryResetText === 'Dərsə yazıl',
+    `mətn="${primaryResetText}"`,
+  );
+
+  await loadRoute(page, '/telimciler');
+  const instructorButton = page
+    .getByRole('button', { name: 'Ətraflı profilə bax', exact: true })
+    .first();
+  await instructorButton.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(700);
+  await instructorButton.hover();
+  await page.waitForTimeout(110);
+  const instructorMidText = await readDecodedText(instructorButton);
+  await page.waitForTimeout(650);
+  const instructorFinalText = await readDecodedText(instructorButton);
+  check(
+    'Xüsusi təlimçi düyməsi hover zamanı decode animasiyası ilə açılır',
+    instructorMidText !== 'Ətraflı profilə bax' && instructorFinalText === 'Ətraflı profilə bax',
+    `mid="${instructorMidText}" → final="${instructorFinalText}"`,
+  );
+
+  await page.mouse.move(720, 480);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForTimeout(100);
+  await instructorButton.hover();
+  await page.waitForTimeout(150);
+  check(
+    'Hərəkəti azaltma rejimində düymə mətni decode olunmur',
+    (await readDecodedText(instructorButton)) === 'Ətraflı profilə bax',
+  );
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+
   check('Hover interaksiyasında konsol xətası yoxdur', errors.length === 0, errors.slice(0, 2).join(' || '));
   await motionContext.close();
 }
@@ -816,6 +888,135 @@ for (const viewport of viewports) {
   );
   check('İş saatları bölməsi saytdan silinib', !contactInfo.text.includes('İş saatları'));
   check('Kontakt/YouTube konsol xətası yoxdur', errors.length === 0, errors.slice(0, 2).join(' || '));
+  await page.close();
+}
+
+// ---------------------------------------------------------------------------
+// 4d) Partnyorlar bölməsi
+// ---------------------------------------------------------------------------
+{
+  const page = await desktopContext.newPage();
+  page.setDefaultTimeout(15000);
+  const errors = [];
+  await attachErrorListeners(page, errors);
+  await loadRoute(page, '/');
+
+  const expectedPartners = [
+    { name: 'ASAN xidmət', href: 'https://asan.gov.az/' },
+    { name: 'AzTV', href: 'https://www.aztv.az/' },
+    { name: 'Azad Azərbaycan TV', href: 'https://www.atv.az/' },
+    { name: 'ARB TV', href: 'https://www.arbtv.az/' },
+    { name: 'İctimai TV', href: 'https://itv.az/' },
+    { name: 'Radio Enerji 101.1 FM', href: 'https://enerjifm.az/' },
+  ];
+  const partnersHeading = page.locator('#partners-heading');
+  await partnersHeading.scrollIntoViewIfNeeded();
+  await page.waitForFunction(
+    () => {
+      const images = Array.from(document.querySelectorAll('#partnyorlar ul img'));
+      return (
+        images.length === 6 &&
+        images.every((image) => image.complete && image.naturalWidth > 0)
+      );
+    },
+    null,
+    { timeout: 5000 },
+  );
+
+  check(
+    'Partnyorlar bölməsi mövcuddur',
+    (await partnersHeading.textContent())?.includes('partnyorlar'),
+  );
+  const partnerInfo = await page
+    .locator('#partnyorlar ul > li > a')
+    .evaluateAll((anchors) =>
+      anchors.map((anchor) => {
+        const image = anchor.querySelector('img');
+        const rect = anchor.getBoundingClientRect();
+        const imageRect = image?.getBoundingClientRect();
+        return {
+          href: anchor.getAttribute('href'),
+          target: anchor.getAttribute('target'),
+          rel: anchor.getAttribute('rel') || '',
+          label: (anchor.getAttribute('aria-label') || anchor.textContent || '').trim(),
+          name: anchor.querySelector('h3')?.textContent?.trim() || '',
+          domain: anchor.querySelector('h3 + p')?.textContent?.trim() || anchor.querySelector('h3 ~ div p')?.textContent?.trim() || '',
+          logoSrc: image?.getAttribute('src') || '',
+          logoLoaded: Boolean(image && image.complete && image.naturalWidth > 0),
+          cardWidth: Math.round(rect.width),
+          cardHeight: Math.round(rect.height),
+          logoWidth: Math.round(imageRect?.width || 0),
+          logoHeight: Math.round(imageRect?.height || 0),
+        };
+      }),
+    );
+  check('Partnyorlar bölməsində 6 kart var', partnerInfo.length === 6, `kart=${partnerInfo.length}`);
+  check(
+    'Partnyorların adları düzgün göstərilir',
+    expectedPartners.every((expected, index) => partnerInfo[index]?.name === expected.name),
+    partnerInfo.map((partner) => partner.name).join(' | '),
+  );
+  check(
+    'Partnyor linkləri verilmiş rəsmi saytlara yönləndirir',
+    expectedPartners.every((expected, index) => partnerInfo[index]?.href === expected.href),
+    partnerInfo.map((partner) => partner.href).join(' | '),
+  );
+  check(
+    'Partnyor linkləri yeni pəncərədə təhlükəsiz açılır',
+    partnerInfo.every(
+      (partner) =>
+        partner.target === '_blank' &&
+        partner.rel.split(/\s+/).includes('noopener') &&
+        partner.rel.split(/\s+/).includes('noreferrer'),
+    ),
+  );
+  check(
+    'Partnyor linklərinin aydın adı və domeni var',
+    partnerInfo.every(
+      (partner) =>
+        partner.label.includes(partner.name) &&
+        partner.label.includes('yeni pəncərədə') &&
+        partner.domain.length > 0,
+    ),
+  );
+  check(
+    'Partnyor loqoları lokal fayllardan yüklənir',
+    partnerInfo.every(
+      (partner) =>
+        partner.logoSrc.includes('/images/partners/') &&
+        partner.logoLoaded &&
+        partner.logoWidth >= 35 &&
+        partner.logoHeight >= 20 &&
+        partner.logoWidth < partner.cardWidth &&
+        partner.logoHeight < partner.cardHeight,
+    ),
+    partnerInfo
+      .map(
+        (partner) =>
+          `${partner.logoSrc}:${partner.logoLoaded}:${partner.logoWidth}x${partner.logoHeight}`,
+      )
+      .join(', '),
+  );
+  check(
+    'Footer-də Partnyorlar bölməsinə keçid var',
+    (await page.locator('footer a[href$="#partnyorlar"]').count()) === 1,
+  );
+
+  await page.locator('#partnyorlar').screenshot({
+    path: path.join(outputDir, 'desktop', 'home-partners-1440.png'),
+  });
+
+  await page.locator('footer a[href$="#partnyorlar"]').click();
+  await page.waitForTimeout(500);
+  const partnerTop = await page
+    .locator('#partnyorlar')
+    .evaluate((section) => Math.round(section.getBoundingClientRect().top));
+  check(
+    'Footer linki Partnyorlar bölməsinə düzgün sürüşdürür',
+    partnerTop >= 72 && partnerTop <= 130 && page.url().endsWith('#partnyorlar'),
+    `top=${partnerTop}, url=${page.url()}`,
+  );
+  check('Partnyorlar bölməsində konsol xətası yoxdur', errors.length === 0, errors.slice(0, 2).join(' || '));
   await page.close();
 }
 
@@ -1000,7 +1201,12 @@ for (const viewport of viewports) {
     examsHtml.includes('<title>Onlayn imtahan – biliklərini yoxla | SS.555 Sürücülük Dərsləri</title>'),
   );
   const sitemap = await (await fetch(siteUrl + '/sitemap.xml')).text();
-  check('Sitemap bütün 7 route-u əhatə edir', (sitemap.match(/<loc>/g) || []).length === 7, `locs=${(sitemap.match(/<loc>/g) || []).length}`);
+  const sitemapLocCount = (sitemap.match(/<loc>/g) || []).length;
+  check(
+    `Sitemap bütün ${seoRoutes.length} route-u əhatə edir`,
+    sitemapLocCount === seoRoutes.length,
+    `locs=${sitemapLocCount}`,
+  );
   const robots = await (await fetch(siteUrl + '/robots.txt')).text();
   check('robots.txt sitemap-ə istinad edir', robots.includes('Sitemap: ' + publicSiteUrl + '/sitemap.xml'));
 

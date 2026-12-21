@@ -38,7 +38,7 @@ export function SectionTitle({
           <p
             className={cn(
               'mb-4 inline-flex items-center gap-2.5 text-[0.72rem] font-extrabold uppercase tracking-[0.16em]',
-              isDark ? 'text-neon-300' : 'text-navy-700',
+              isDark ? 'text-neon-300' : 'text-accent-ink',
             )}
           >
             <span
@@ -55,7 +55,7 @@ export function SectionTitle({
           id={id}
           className={cn(
             'font-display text-[clamp(2rem,3.9vw,3.35rem)] font-extrabold leading-[1.08] tracking-[-0.035em]',
-            isDark ? 'text-white' : 'text-navy-950',
+            isDark ? 'text-white' : 'text-ink',
           )}
         >
           {title}

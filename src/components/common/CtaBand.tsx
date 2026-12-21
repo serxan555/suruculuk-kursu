@@ -1,6 +1,7 @@
 import { CalendarCheck } from 'lucide-react';
 import { useId } from 'react';
 import { Link } from 'react-router-dom';
+import { useI18n } from '../../i18n';
 import { PageContainer } from './PageContainer';
 import { PrimaryButton } from './PrimaryButton';
 import { SecondaryButton } from './SecondaryButton';
@@ -12,11 +13,14 @@ interface CtaBandProps {
 }
 
 export function CtaBand({
-  title = 'Sükan arxasındakı yeriniz sizi gözləyir.',
-  description = 'İlk addımı atın: qeydiyyat formasını doldurun, müraciətiniz WhatsApp-da hazır mesaj kimi açılsın. Komandamız növbəti addımları sizinlə birlikdə planlaşdıracaq.',
+  title,
+  description,
   className,
 }: CtaBandProps) {
   const headingId = useId();
+  const { t, path } = useI18n();
+  const heading = title ?? t.cta.title;
+  const text = description ?? t.cta.description;
 
   return (
     <section aria-labelledby={headingId} className={className}>
@@ -42,32 +46,32 @@ export function CtaBand({
           <div className="relative z-10 max-w-[760px]">
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-neon-400/25 bg-neon-400/10 px-3.5 py-2 text-[0.7rem] font-extrabold uppercase tracking-[0.15em] text-neon-300">
               <CalendarCheck className="size-3.5" aria-hidden="true" />
-              Qeydiyyat açıqdır
+              {t.cta.badge}
             </p>
             <h2
               id={headingId}
               className="font-display text-[clamp(2rem,4.2vw,3.65rem)] font-extrabold leading-[1.07] tracking-[-0.04em] text-white"
             >
-              {title}
+              {heading}
             </h2>
             <p className="mt-5 max-w-[620px] text-[0.98rem] leading-7 text-navy-100/85 sm:text-[1.05rem] sm:leading-8">
-              {description}
+              {text}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <PrimaryButton to="/elaqe#qeydiyyat" size="lg" className="sm:min-w-[190px]">
-                Qeydiyyatdan keç
+              <PrimaryButton to={`${path.contact}#qeydiyyat`} size="lg" className="sm:min-w-[190px]">
+                {t.cta.register}
               </PrimaryButton>
-              <SecondaryButton to="/online-imtahan" variant="light">
-                Onlayn imtahandan başla
+              <SecondaryButton to={path.exam} variant="light">
+                {t.cta.startExam}
               </SecondaryButton>
             </div>
             <p className="mt-5 text-[0.8rem] leading-6 text-white/65">
-              Form məlumatları serverdə saxlanmır.{' '}
+              {t.cta.privacy}{' '}
               <Link
-                to="/elaqe"
+                to={path.contact}
                 className="link-underline rounded-sm font-bold text-white/80 hover:text-white"
               >
-                Qeydiyyatın necə işlədiyinə baxın
+                {t.cta.howItWorks}
               </Link>
             </p>
           </div>

@@ -1,3 +1,4 @@
+import { getMessages, type Locale } from '../i18n';
 import type { ExamQuestion } from '../types';
 import type { ExamResult } from '../types/exam';
 
@@ -48,23 +49,18 @@ export function formatExamTime(totalSeconds: number): string {
   return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }
 
-export function getExamFeedback(percentage: number): { title: string; text: string } {
+export function getExamFeedback(
+  percentage: number,
+  locale: Locale = 'az',
+): { title: string; text: string } {
+  const feedback = getMessages(locale).examFeedback;
   if (percentage >= 80) {
-    return {
-      title: 'Əla nəticə!',
-      text: 'Nümunə suallar üzrə bilikləriniz güclüdür. Real təlimlə praktiki bacarıqları da möhkəmləndirin.',
-    };
+    return { title: feedback.excellentTitle, text: feedback.excellentText };
   }
   if (percentage >= 60) {
-    return {
-      title: 'Yaxşı nəticə!',
-      text: 'Əsasları bilirsiniz. Səhv cavab verdiyiniz mövzuları təkrar etməyiniz faydalı olar.',
-    };
+    return { title: feedback.goodTitle, text: feedback.goodText };
   }
-  return {
-    title: 'Təkrar etməyə dəyər.',
-    text: 'Nəticə nəzəri hazırlığa daha çox diqqət yetirməyin vacib olduğunu göstərir. İzahları nəzərdən keçirin.',
-  };
+  return { title: feedback.retryTitle, text: feedback.retryText };
 }
 
 export const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;

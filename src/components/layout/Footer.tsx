@@ -1,8 +1,10 @@
 import { Mail, MapPin, Phone, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { footerProgramLinks, mainNav } from '../../config/navigation';
+import { getFooterProgramLinks, getMainNav } from '../../config/navigation';
 import { siteConfig } from '../../config/site';
-import { buildWhatsAppUrl, whatsappMessages } from '../../utils/whatsapp';
+import { useI18n } from '../../i18n';
+import { buildWhatsAppUrl, getWhatsAppMessages } from '../../utils/whatsapp';
+import { DecodeText } from '../common/DecodeText';
 import { Logo } from '../common/Logo';
 import { PageContainer } from '../common/PageContainer';
 import { WhatsAppIcon } from '../common/WhatsAppIcon';
@@ -12,7 +14,11 @@ import { YouTubeIcon } from '../common/YouTubeIcon';
 export function Footer() {
   const year = new Date().getFullYear();
   const { contact } = siteConfig;
-  const whatsappUrl = buildWhatsAppUrl(whatsappMessages.general);
+  const { t, path, locale } = useI18n();
+  const mainNav = getMainNav(locale);
+  const footerProgramLinks = getFooterProgramLinks(locale);
+  const whatsappUrl = buildWhatsAppUrl(getWhatsAppMessages(locale).general);
+  const address = contact.addressOverride || t.contact.address;
 
   return (
     <footer data-surface="dark" className="relative overflow-hidden bg-navy-950 text-white">
@@ -27,19 +33,18 @@ export function Footer() {
       <PageContainer className="relative z-10 pb-8 pt-16 lg:pb-9 lg:pt-20">
         <div className="grid gap-11 lg:grid-cols-[1.35fr_0.72fr_0.95fr_1.05fr] lg:gap-10 xl:gap-16">
           <div className="max-w-[340px]">
-            <Link to="/" className="inline-flex rounded-2xl">
+            <Link to={path.home} className="inline-flex rounded-2xl">
               <Logo variant="footer" />
             </Link>
             <p className="mt-6 text-[0.93rem] leading-7 text-navy-100/70">
-              Nəzəri hazırlıq, praktiki sürüş və imtahana hazırlıq. Məqsədimiz sadəcə imtahandan
-              keçmək deyil — yolda güvənlə qərar verməyi öyrətməkdir.
+              {t.footer.description}
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp ilə əlaqə saxlayın"
+                aria-label={t.footer.whatsappAria}
                 className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-neon-400/50 hover:bg-neon-400/10 hover:text-neon-300"
               >
                 <WhatsAppIcon className="size-5" />
@@ -49,7 +54,7 @@ export function Footer() {
                   href={contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="SS.555-in Instagram səhifəsi"
+                  aria-label={t.footer.instagramAria}
                   className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-neon-400/50 hover:bg-neon-400/10 hover:text-neon-300"
                 >
                   <InstagramIcon className="size-5" />
@@ -60,7 +65,7 @@ export function Footer() {
                   href={contact.youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="SS.555-in YouTube kanalı"
+                  aria-label={t.footer.youtubeAria}
                   className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-[#ff4b4b]/60 hover:bg-[#ff1f1f]/10 hover:text-[#ff8d8d]"
                 >
                   <YouTubeIcon className="size-5" />
@@ -71,7 +76,7 @@ export function Footer() {
 
           <div>
             <h2 className="font-display text-[0.78rem] font-extrabold uppercase tracking-[0.17em] text-white/60">
-              Səhifələr
+              {t.footer.pagesTitle}
             </h2>
             <ul className="mt-5 space-y-3.5">
               {mainNav.map((item) => (
@@ -86,10 +91,10 @@ export function Footer() {
               ))}
               <li>
                 <Link
-                  to="/#partnyorlar"
+                  to={`${path.home}#partnyorlar`}
                   className="link-underline rounded-sm text-[0.9rem] font-semibold text-navy-100/80 transition hover:text-white"
                 >
-                  Partnyorlar
+                  {t.footer.partners}
                 </Link>
               </li>
             </ul>
@@ -97,7 +102,7 @@ export function Footer() {
 
           <div>
             <h2 className="font-display text-[0.78rem] font-extrabold uppercase tracking-[0.17em] text-white/60">
-              Təlim
+              {t.footer.trainingTitle}
             </h2>
             <ul className="mt-5 space-y-3.5">
               {footerProgramLinks.map((item) => (
@@ -115,7 +120,7 @@ export function Footer() {
 
           <div>
             <h2 className="font-display text-[0.78rem] font-extrabold uppercase tracking-[0.17em] text-white/60">
-              Əlaqə
+              {t.footer.contactTitle}
             </h2>
             <ul className="mt-5 space-y-4 text-[0.88rem] leading-6 text-navy-100/75">
               <li className="flex gap-3">
@@ -128,7 +133,7 @@ export function Footer() {
                 >
                   {contact.phoneNumber}
                   <span className="mt-0.5 block text-[0.72rem] font-medium text-white/55 no-underline">
-                    WhatsApp ilə yaz
+                    {t.footer.writeWhatsApp}
                   </span>
                 </a>
               </li>
@@ -149,23 +154,23 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="link-underline rounded-sm font-semibold hover:text-white"
                 >
-                  {contact.address}
+                  {address}
                 </a>
               </li>
             </ul>
             <Link
-              to="/elaqe#qeydiyyat"
+              to={`${path.contact}#qeydiyyat`}
               className="group mt-6 inline-flex items-center gap-2 rounded-sm text-[0.88rem] font-extrabold text-neon-300 transition hover:text-neon-200"
             >
-              Müraciət göndər
+              <DecodeText text={t.footer.sendRequest} />
               <Send className="size-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-[0.76rem] leading-6 text-white/60 sm:flex-row sm:items-center sm:justify-between lg:mt-16">
-          <p>© {year} SS.555 Sürücülük Dərsləri. Bütün hüquqlar qorunur.</p>
-          <p>Qeydiyyat məlumatları serverdə saxlanmır.</p>
+          <p>© {year} {t.common.brandName}. {t.footer.rights}</p>
+          <p>{t.footer.privacyNote}</p>
         </div>
       </PageContainer>
     </footer>

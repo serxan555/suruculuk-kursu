@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { cn } from '../../utils/cn';
+import { DecodeText } from './DecodeText';
 
 interface PrimaryButtonProps {
   children: ReactNode;
@@ -56,7 +57,7 @@ export function PrimaryButton({
   const content = (
     <>
       {!iconAfter && icon}
-      <span>{children}</span>
+      <span>{typeof children === 'string' ? <DecodeText text={children} /> : children}</span>
       {trailingIcon}
     </>
   );

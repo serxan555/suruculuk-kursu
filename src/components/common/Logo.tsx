@@ -1,3 +1,4 @@
+import { useI18n } from '../../i18n';
 import { assetPath } from '../../utils/assetPath';
 import { cn } from '../../utils/cn';
 
@@ -20,6 +21,7 @@ export function Logo({
   markClassName,
   variant = 'header',
 }: LogoProps) {
+  const { t } = useI18n();
   const emblemName = onDark ? 'ss555-emblem-light' : 'ss555-emblem';
   const svgSrc = assetPath(`/images/brand/${emblemName}.svg`);
   const pngSrc = assetPath(`/images/brand/${emblemName}.png`);
@@ -48,7 +50,7 @@ export function Logo({
       <span
         className={cn(
           'site-logo__divider h-9 w-px sm:h-10',
-          onDark ? 'bg-white/25' : 'bg-navy-900/15',
+          onDark ? 'bg-white/25' : 'bg-line-strong',
         )}
         aria-hidden="true"
       />
@@ -56,7 +58,7 @@ export function Logo({
         <span
           className={cn(
             'site-logo__name font-display text-[1.42rem] font-extrabold tracking-[-0.045em] sm:text-[1.55rem]',
-            onDark ? 'text-white' : 'text-navy-950',
+            onDark ? 'text-white' : 'text-ink',
           )}
         >
           SS.555
@@ -64,10 +66,10 @@ export function Logo({
         <span
           className={cn(
             'site-logo__tagline mt-1.5 whitespace-nowrap font-sans text-[0.53rem] font-extrabold uppercase tracking-[0.145em] sm:text-[0.59rem]',
-            onDark ? 'text-white/75' : 'text-navy-700',
+            onDark ? 'text-white/75' : 'text-accent-ink',
           )}
         >
-          Sürücülük Dərsləri
+          {t.common.tagline}
         </span>
       </span>
     </span>

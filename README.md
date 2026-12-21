@@ -13,11 +13,13 @@ Digər ekran görüntüləri: [Kurs haqqında](docs/screenshots/about-desktop.pn
 ## Xüsusiyyətlər
 
 - 7 tam işlək səhifə + Azərbaycanca 404 səhifəsi
+- İki dil: Azərbaycanca (`az`, əsas) və Rusca (`ru`) — header və mobil menyuda `AZ / RU` keçidi, hər səhifə üçün qarşılıqlı `hreflang`, iki dilli statik metadata və sitemap
 - Referans dizayna söykənən tünd gön / ağ / neon yaşıl dizayn sistemi
 - Ağ Ford Fusion, yanıb-sönən farlar və Bakı mənzərəsi olan hero (referans görüntüdən təmizlənmiş foto hissə)
 - Sticky header, aktiv səhifə indikatoru, klaviatura ilə idarə olunan mobil menyu
 - Rəsmi SS.555 loqosu: şəffaf vektor (SVG) emblem header və footer-də — ağ plitə, padding və border-radius yoxdur; yazısız emblem isə brauzer tabında, Apple/Android ikonlarında və manifestdə
-- Header naviqasiyasında video referansı əsasında hover/focus effekti: hover olunan bölməyə sürüşən neon “pill”, mətnin decode animasiyası və yumşaq ripple dalğası
+- Header naviqasiyasında video referansı əsasında hover/focus effekti: hover olunan bölməyə sürüşən neon “pill”, mətnin decode animasiyası və yumşaq ripple dalğası; eyni decode effekti bütün mətnli düymələrdə (PrimaryButton, SecondaryButton, mobil menyu, dil dəyişdirici, kart CTA-ları və imtahan filtrləri) klaviatura fokusu ilə də işləyir
+- DemoGastro-dakı kimi gündüz / gecə rejimi: header-də və mobil menyuda iki ikonlu açar, seçim `localStorage`-da saxlanılır, ilk açılışda sistem mövzusuna uyğunlaşır, dəyişiklik View Transitions API ilə klik nöqtəsindən dairəvi açılır (1500 ms); `prefers-reduced-motion` aktiv olduqda ani keçid edir
 - “Bizi YouTubedən izləyin” bölməsi: rəsmi YouTube kanalından 3 real dərs videosu, “Ətraflı” düyməsi və kanal linki
 - Real əlaqə məlumatları: telefon → WhatsApp, e-poçt, Instagram profili, ünvan → Google Maps; iş saatları bölməsi yoxdur
 - Bütün səhifələrdə sabit WhatsApp əlaqə düyməsi
@@ -71,7 +73,7 @@ Digər əmrlər:
 
 ```bash
 npm run typecheck      # tsc --noEmit
-npm test               # 25 unit test
+npm test               # 47 unit test
 npm run verify:ui      # production build üzərində Chrome + axe yoxlaması (base yolu avtomatik oxunur)
 ```
 
@@ -92,6 +94,26 @@ Aşağıdakı route-lar saytın öz kökünə nisbətəndir. GitHub Pages-də ta
 | `/elaqe` | Əlaqə və qeydiyyat | Qeydiyyat formu, WhatsApp/telefon/Instagram kanalları, iş saatları və xəritə placeholder-ləri |
 | `*` | 404 | “Yoldan azdınız?” səhifəsi, `noindex` meta və ana səhifəyə qayıtma |
 
+## İki dillilik (AZ / RU)
+
+Sayt Azərbaycan (`az`, əsas dil) və Rus (`ru`) dillərində işləyir. Azərbaycan dilindəki mövcud ünvanlar dəyişməyib; rus versiyası `/ru` prefiksi və rusdilli slug-larla ayrıca ünvanlara sahibdir. Header-də və mobil menyuda yerləşən `AZ / RU` düymələri cari səhifənin qarşı dildəki ünvanına keçid edir, axtarış parametrlərini (`?kurs=...`) və anchor-u (`#qeydiyyat`, `#nazari-hazirliq` və s.) qoruyur.
+
+| Səhifə | Azərbaycanca | Rusca |
+| --- | --- | --- |
+| Ana səhifə | `/` | `/ru` |
+| Kurs haqqında | `/kurs-haqqinda` | `/ru/o-kurse` |
+| Təlim proqramı | `/telim-proqrami` | `/ru/uchebnaya-programma` |
+| Təlimçilər | `/telimciler` | `/ru/instruktory` |
+| Rəylər | `/reyler` | `/ru/otzyvy` |
+| Onlayn imtahan | `/online-imtahan` | `/ru/onlayn-ekzamen` |
+| Əlaqə və qeydiyyat | `/elaqe` | `/ru/kontakty` |
+
+- UI mətnləri `src/i18n/locales/az.ts` və `src/i18n/locales/ru.ts` fayllarındadır. `ru.ts` Azərbaycanca kataloqun `Messages` tipi ilə yoxlanılır — yeni açar əlavə edərkən hər iki faylı yeniləyin.
+- Kurs, proqram, təlimçi, YouTube, Instagram, imtahan sualları və qeydiyyat seçimləri `src/data/*` fayllarında `Record<Locale, ...>` strukturundadır; hər məzmunun `az` və `ru` variantı var.
+- Form validasiya xətaları, WhatsApp hazır mesajı, imtahan nəticəsi rəyləri, `title`/`description`, `og:locale`, `hreflang`, `x-default`, JSON-LD `inLanguage` və statik sitemap hər iki dil üçün ayrıca yaradılır.
+- SEO mənbəyi `src/data/seo.json`-dur: hər səhifənin `locale` və `page` sahələri onun qarşı dildəki cütü ilə əlaqələndirir. `npm run build` 14 statik HTML (7 AZ + 7 RU), `404.html`, `sitemap.xml` və `robots.txt` yaradır.
+- Dil URL-dən müəyyən olunur (`src/i18n/routing.ts`); `SeoManager` həm ilkin statik HTML-də, həm də SPA keçidlərində `<html lang>`, canonical və alternativ linkləri yeniləyir.
+
 ## Layihə strukturu
 
 ```text
@@ -99,20 +121,21 @@ src/
   assets/                 # (lazım olduqda lokal import aktivləri)
   components/
     layout/               # Header, Footer, PageHero, SiteLayout, SEO/Scroll idarəçiləri
-    common/               # Logo, PageContainer, SectionTitle, Primary/SecondaryButton, CtaBand, Breadcrumb, ikonlar
+    common/               # Logo, PageContainer, SectionTitle, Primary/SecondaryButton, ThemeToggle, CtaBand, Breadcrumb, ikonlar
     home/                 # HeroSection, BenefitCard, CourseCard, WhyChooseSection, FeaturedInstructor, InstagramGallery
     courses/              # ProgramSection
     instructors/          # InstructorCard, InstructorProfileDialog
     testimonials/         # TestimonialCard, TestimonialCarousel, VideoPlaceholderCard
     exam/                 # ExamStartCard, ExamRunner, ExamFinishDialog, ExamResults
     contact/              # RegistrationForm, MapPlaceholder
-  config/                 # site.ts, navigation.ts
-  data/                   # benefits, courses, programs, instructors, testimonials, examQuestions, registration, instagram, seo.json
+  config/                 # site.ts, navigation.ts (dilə görə naviqasiya)
+  data/                   # hər iki dildə məzmun: benefits, courses, programs, instructors, testimonials, examQuestions, registration, instagram, youtube, seo.json
+  i18n/                   # routing.ts (AZ/RU ünvanları), index.ts (useI18n, formatMessage), locales/az.ts, locales/ru.ts
   hooks/                  # useExam, useInstagramFeed, useLockBodyScroll, useModal, useScrolled
   pages/                  # 7 əsas səhifə + NotFoundPage
   styles/index.css        # Tailwind v4 theme, komponent sinifləri, animasiyalar
   types/                  # TypeScript interfeysləri
-  utils/                  # phone, validation, whatsapp, exam, assetPath, cn + unit testlər
+  utils/                  # phone, validation, whatsapp, exam, assetPath, cn, themeMode, themeReveal + unit testlər
   App.tsx, main.tsx, vite-env.d.ts
 public/                   # favicon-lar, rəsmi loqo (images/brand), OG cover, WebP fotoşəkillər, manifest, redirect/header faylları
 api/instagram.js          # Vercel serverless Instagram feed endpoint-i (token serverdə qalır)
@@ -201,7 +224,7 @@ Endpoint əlçatan olmadıqda və ya konfiqurasiya edilmədikdə qalereya yenə 
 - `index.html` baza metadata-sını və `DrivingSchool` JSON-LD-sini saxlayır.
 - `scripts/generate-static-meta.mjs` hər route üçün `dist/<route>/index.html` yaradır: unikal title, description, canonical, Open Graph/Twitter, robots.
 - `dist/sitemap.xml`, `dist/robots.txt` və `dist/404.html` build zamanı avtomatik yaradılır.
-- Bütün məzmun Azərbaycan dilindədir (`lang="az"`, `og:locale=az_AZ`).
+- Bütün məzmun Azərbaycan və Rus dillərindədir; hər səhifənin `lang` (`az`/`ru`), `og:locale` (`az_AZ`/`ru_RU`), qarşılıqlı `hreflang` və `x-default` (az) dəyərləri var.
 - Şəkillər WebP formatındadır, ölçüləri əvvəlcədən optimallaşdırılıb; ekran xaricindəki şəkillər `loading="lazy"` istifadə edir.
 - Route komponentləri `React.lazy` ilə ayrı-ayrı JS chunk-lara bölünür; əsas bundle təxminən 104 kB gzip-dir.
 - Şriftlər lokal təqdim olunur (xarici Google Fonts sorğusu yoxdur).
@@ -211,7 +234,7 @@ Endpoint əlçatan olmadıqda və ya konfiqurasiya edilmədikdə qalereya yenə 
 - Semantik `header`, `nav`, `main`, `footer`, `section`, `article` elementləri; hər səhifədə bir `h1`.
 - “Məzmuna keç” skip link-i, əsas məzmuna fokus keçidi.
 - Mobil menyu və modal pəncərələr: `role="dialog"`, `aria-modal`, Escape ilə bağlanma, Tab/Shift+Tab fokus dövrü, bağlananda fokusun qaytarılması, arxa plan sürüşməsinin bloklanması.
-- Header naviqasiyası: hover/focus zamanı dekorativ mətn animasiyası ekran oxuyucusundan gizlədilir, linkin əlçatan adı dəyişməz qalır və aktiv səhifədə `aria-current="page"` saxlanılır.
+- Header naviqasiyası və mətnli düymələr: hover/focus zamanı dekorativ mətn animasiyası ekran oxuyucusundan gizlədilir, elementin əlçatan adı dəyişməz qalır və aktiv səhifədə `aria-current="page"` saxlanılır.
 - Form: `label` əlaqələri, `aria-invalid`, `aria-describedby`, xəta mətnləri, uğur üçün `role="status"`.
 - Test: radio qrupları, klaviatura ilə seçim, `aria-live` sual elanı, `progressbar` atributları, nəticələrə avtomatik fokus.
 - `prefers-reduced-motion` aktiv olduqda animasiyalar və hamar sürüşmə söndürülür.
@@ -219,7 +242,9 @@ Endpoint əlçatan olmadıqda və ya konfiqurasiya edilmədikdə qalereya yenə 
 
 ## Yoxlama nəticələri
 
-Son production build üzrə nəticə: **284 / 284 brauzer yoxlaması keçdi** (`/suruculuk-kursu/` alt-yolunda), **25 / 25 unit test keçdi**, 13 səhifə/vəziyyət üzrə axe-core yoxlamasında **0 pozuntu**. Aktual nəticə üçün `verification-output/reports/verification-report.json`, `unit-tests.log` və `verify.log` fayllarına baxın.
+Son production build üzrə nəticə: **300 / 300 brauzer yoxlaması keçdi** (`/suruculuk-kursu/` alt-yolunda), **47 / 47 unit test keçdi**, 13 səhifə/vəziyyət üzrə axe-core yoxlamasında **0 pozuntu**. Aktual nəticə üçün `verification-output/reports/verification-report.json`, `unit-tests.log` və `verify.log` fayllarına baxın.
+
+İki dillilik üzrə ayrıca brauzer yoxlaması: **411 / 411** — bütün 14 səhifədə `lang`, `title`, `description`, canonical, `hreflang`, `og:locale`, JSON-LD, axe-core, şəkillər və daxili linklər; `AZ ↔ RU` keçidi, rus dilində onlayn imtahan, qeydiyyat/WhatsApp mesajı, təlimçi modalı, mobil menyu və 1536–320 px ölçülərdə başlıq/overflow yoxlamaları. Nəticə: `verification-output/reports/i18n-verification-report.json`.
 
 Yoxlama əhatəsi:
 
@@ -227,6 +252,7 @@ Yoxlama əhatəsi:
 - 1440, 1024, 768, 390 və 320 px ölçülərində horizontal overflow, əsas məzmun və görünən elementlər;
 - mobil menyunun açılması, linklə naviqasiya, Escape ilə bağlanma, fokus;
 - header naviqasiyasında hover effekti: neon pill-in hərəkəti, decode animasiyası, ripple, klaviatura fokusu və maus çıxdıqdan sonra aktiv bölməyə qayıtma;
+- əsas/köməkçi və xüsusi düymələrdə hover/focus decode effekti: animasiya zamanı ölçünün dəyişməməsi, maus çıxanda mətnin ilkin formasına qayıtması və `prefers-reduced-motion` dəstəyi;
 - təlimçi modalı, fokusun qaytarılması, body kilidi;
 - rəy karuseli, real reytinq olmadığı halda reytinq göstərilməməsi;
 - proqram anchor-larının sticky header altında düzgün açılması;
@@ -236,6 +262,7 @@ Yoxlama əhatəsi:
 - qeydiyyat formunun boş/yanlış/düzgün halları, prefilled kurs, telefon formatı, WhatsApp linkinin tərkibi, serverə məlumat getməməsi;
 - imtahanın başlaması, cavab seçimi, naviqasiya, erkən bitirmə dialoqu, nəticə hesablanması, filtrlər, yenidən başlama və 100% nəticə ssenarisi;
 - 404 statusu, statik HTML metadata-sı, sitemap və robots.txt.
+- Azərbaycanca və Rusca bütün səhifələr, iki dilli metadata/`hreflang`, dil dəyişdiricisi və rusdilli form/imtahan ssenariləri.
 - `/suruculuk-kursu/` alt-yolunda bütün asset, favicon, manifest, daxili link və OG URL-lərinin base yolu ilə uyğunluğu.
 
 ## GitHub Pages-də yerləşdirmə (əsas üsul)

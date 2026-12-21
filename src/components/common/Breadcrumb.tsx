@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useI18n } from '../../i18n';
 import { cn } from '../../utils/cn';
 
 export interface BreadcrumbItem {
@@ -13,8 +14,9 @@ interface BreadcrumbProps {
 }
 
 export function Breadcrumb({ items, className }: BreadcrumbProps) {
+  const { t } = useI18n();
   return (
-    <nav aria-label="Naviqasiya yolu" className={className}>
+    <nav aria-label={t.common.breadcrumbLabel} className={className}>
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.8rem] font-semibold">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

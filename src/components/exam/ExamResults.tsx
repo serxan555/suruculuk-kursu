@@ -3,6 +3,8 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import type { ExamFinishReason, ExamQuestionResult, ExamResult } from '../../types/exam';
 import { cn } from '../../utils/cn';
 import { OPTION_LETTERS, getExamFeedback } from '../../utils/exam';
+import { formatMessage, useI18n } from '../../i18n';
+import { DecodeText } from '../common/DecodeText';
 import { PrimaryButton } from '../common/PrimaryButton';
 import { SecondaryButton } from '../common/SecondaryButton';
 
@@ -28,14 +30,19 @@ function ReviewItem({
   index: number;
   defaultOpen: boolean;
 }) {
+  const { t } = useI18n();
   const status = getItemStatus(item);
   const { question, selectedIndex } = item;
   const statusLabel =
-    status === 'correct' ? 'Düzgün' : status === 'incorrect' ? 'Səhv' : 'Cavabsız';
+    status === 'correct'
+      ? t.examResults.statusCorrect
+      : status === 'incorrect'
+        ? t.examResults.statusIncorrect
+        : t.examResults.statusUnanswered;
 
   return (
     <details
-      className="group rounded-2xl border border-navy-900/[0.08] bg-white transition open:border-navy-900/15 open:shadow-soft"
+      className="group rounded-2xl border border-line bg-card transition open:border-line-strong open:shadow-soft"
       open={defaultOpen}
     >
       <summary className="flex cursor-pointer list-none items-start gap-3 rounded-2xl p-4 outline-none [&::-webkit-details-marker]:hidden sm:items-center sm:gap-4 sm:p-5">
@@ -44,7 +51,7 @@ function ReviewItem({
             'mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full sm:mt-0',
             status === 'correct' && 'bg-neon-500 text-navy-950',
             status === 'incorrect' && 'bg-[#b42318] text-white',
-            status === 'unanswered' && 'bg-navy-100 text-navy-700',
+            status === 'unanswered' && 'bg-tint-strong text-accent-ink',
           )}
           aria-hidden="true"
         >
@@ -58,9 +65,12 @@ function ReviewItem({
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[0.66rem] font-extrabold uppercase tracking-[0.13em] text-muted">
-            Sual {String(index + 1).padStart(2, '0')} · {statusLabel}
+            {formatMessage(t.examResults.questionReview, {
+              number: String(index + 1).padStart(2, '0'),
+              status: statusLabel,
+            })}
           </span>
-          <span className="mt-1 block font-display text-[0.94rem] font-bold leading-6 tracking-[-0.015em] text-navy-950 sm:text-[1rem]">
+          <span className="mt-1 block font-display text-[0.94rem] font-bold leading-6 tracking-[-0.015em] text-ink sm:text-[1rem]">
             {question.prompt}
           </span>
         </span>
@@ -70,32 +80,32 @@ function ReviewItem({
         />
       </summary>
 
-      <div className="border-t border-navy-900/[0.07] px-4 pb-5 pt-4 sm:px-5">
+      <div className="border-t border-line px-4 pb-5 pt-4 sm:px-5">
         <div className="grid gap-2 text-[0.86rem] leading-6">
           <p
             className={cn(
               'font-semibold',
               status === 'correct'
-                ? 'text-navy-800'
+                ? 'text-ink-soft'
                 : status === 'incorrect'
                   ? 'text-danger'
                   : 'text-muted',
             )}
           >
-            <span className="font-extrabold">Sizin cavabınız: </span>
+            <span className="font-extrabold">{t.examResults.yourAnswer}</span>
             {selectedIndex !== null
               ? `${OPTION_LETTERS[selectedIndex]}. ${question.options[selectedIndex]}`
-              : 'Cavab verilməyib'}
+              : t.examResults.noAnswer}
           </p>
           {!item.isCorrect && (
-            <p className="font-semibold text-navy-900">
-              <span className="font-extrabold">Doğru cavab: </span>
+            <p className="font-semibold text-ink-soft">
+              <span className="font-extrabold">{t.examResults.correctAnswer}</span>
               {OPTION_LETTERS[question.correctIndex]}. {question.options[question.correctIndex]}
             </p>
           )}
         </div>
         <p className="mt-3 rounded-xl bg-surface px-4 py-3 text-[0.84rem] leading-6 text-muted">
-          <span className="font-extrabold text-navy-900">İzah: </span>
+          <span className="font-extrabold text-ink-soft">{t.examResults.explanation}</span>
           {question.explanation}
         </p>
       </div>
@@ -104,9 +114,10 @@ function ReviewItem({
 }
 
 export function ExamResults({ result, finishReason, onRestart }: ExamResultsProps) {
+  const { t, locale, path } = useI18n();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [filter, setFilter] = useState<ReviewFilter>('all');
-  const feedback = getExamFeedback(result.percentage);
+  const feedback = getExamFeedback(result.percentage, locale);
   const ringStyle = {
     '--score-angle': `${result.percentage * 3.6}deg`,
   } as CSSProperties;
@@ -122,24 +133,24 @@ export function ExamResults({ result, finishReason, onRestart }: ExamResultsProp
   }, [filter, result.items]);
 
   const filters: Array<{ value: ReviewFilter; label: string; count: number }> = [
-    { value: 'all', label: 'Hamısı', count: result.total },
-    { value: 'incorrect', label: 'Səhvlər', count: result.incorrectCount + result.unansweredCount },
-    { value: 'correct', label: 'Düzgünlər', count: result.correctCount },
+    { value: 'all', label: t.examResults.filterAll, count: result.total },
+    { value: 'incorrect', label: t.examResults.filterIncorrect, count: result.incorrectCount + result.unansweredCount },
+    { value: 'correct', label: t.examResults.filterCorrect, count: result.correctCount },
   ];
 
   const stats = [
     {
-      label: 'Düzgün',
+      label: t.examResults.statCorrect,
       value: result.correctCount,
       dotClass: 'bg-neon-400',
     },
     {
-      label: 'Səhv',
+      label: t.examResults.statIncorrect,
       value: result.incorrectCount,
       dotClass: 'bg-[#ffb4a8]',
     },
     {
-      label: 'Cavabsız',
+      label: t.examResults.statUnanswered,
       value: result.unansweredCount,
       dotClass: 'bg-white/35',
     },
@@ -148,7 +159,7 @@ export function ExamResults({ result, finishReason, onRestart }: ExamResultsProp
   return (
     <div
       data-testid="exam-results"
-      className="overflow-hidden rounded-[2rem] border border-navy-900/[0.07] bg-white shadow-card"
+      className="overflow-hidden rounded-[2rem] border border-line bg-card shadow-card"
     >
       <div
         data-surface="dark"
@@ -169,14 +180,16 @@ export function ExamResults({ result, finishReason, onRestart }: ExamResultsProp
               )}
               aria-hidden="true"
             />
-            {finishReason === 'timeout' ? 'Vaxt bitdi' : 'Test tamamlandı'}
+            {finishReason === 'timeout' ? t.examResults.timeout : t.examResults.submitted}
           </span>
 
           <div className="mt-6 flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
             <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
               <div
                 role="img"
-                aria-label={`Nümunə test nəticəsi: ${result.percentage} faiz`}
+                aria-label={formatMessage(t.examResults.resultAria, {
+                  percentage: result.percentage,
+                })}
                 className="ring-conic relative flex size-[132px] shrink-0 items-center justify-center rounded-full"
                 style={ringStyle}
               >
@@ -185,7 +198,7 @@ export function ExamResults({ result, finishReason, onRestart }: ExamResultsProp
                     {result.percentage}%
                   </span>
                   <span className="mt-1.5 text-[0.6rem] font-extrabold uppercase tracking-[0.15em] text-white/65">
-                    nəticə
+                    {t.examResults.resultLabel}
                   </span>
                 </div>
               </div>
@@ -202,7 +215,10 @@ export function ExamResults({ result, finishReason, onRestart }: ExamResultsProp
                   {feedback.text}
                 </p>
                 <p className="mt-3 text-[0.76rem] font-semibold text-white/60">
-                  {result.correctCount} / {result.total} sual düzgün cavablandırıldı
+                  {formatMessage(t.examResults.scoreLine, {
+                    correct: result.correctCount,
+                    total: result.total,
+                  })}
                 </p>
               </div>
             </div>
@@ -230,17 +246,17 @@ export function ExamResults({ result, finishReason, onRestart }: ExamResultsProp
       <div className="p-5 sm:p-8 lg:p-10">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h3 className="font-display text-[1.4rem] font-extrabold tracking-[-0.03em] text-navy-950 sm:text-[1.6rem]">
-              Cavabların təhlili
+            <h3 className="font-display text-[1.4rem] font-extrabold tracking-[-0.03em] text-ink sm:text-[1.6rem]">
+              {t.examResults.reviewTitle}
             </h3>
             <p className="mt-1.5 text-[0.87rem] leading-6 text-muted">
-              Hər sualın doğru cavabını və izahını görmək üçün üzərinə klikləyin.
+              {t.examResults.reviewHint}
             </p>
           </div>
 
           <div
             role="group"
-            aria-label="Cavabları filtrlə"
+            aria-label={t.examResults.filterAria}
             className="flex flex-wrap gap-2"
           >
             {filters.map((item) => {
@@ -254,12 +270,12 @@ export function ExamResults({ result, finishReason, onRestart }: ExamResultsProp
                   className={cn(
                     'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[0.78rem] font-bold transition',
                     active
-                      ? 'border-navy-950 bg-navy-950 text-white'
-                      : 'border-navy-900/12 bg-white text-muted hover:border-navy-900/30 hover:text-navy-950',
+                      ? 'border-ink bg-ink text-on-ink'
+                      : 'border-line bg-card text-muted hover:border-line-strong hover:text-ink',
                   )}
                 >
-                  {item.label}
-                  <span className={cn('tabular-nums', active ? 'text-neon-300' : 'text-navy-500')}>
+                  <DecodeText text={item.label} />
+                  <span className={cn('tabular-nums', active ? 'text-on-ink/70' : 'text-subtle')}>
                     {item.count}
                   </span>
                 </button>
@@ -280,24 +296,24 @@ export function ExamResults({ result, finishReason, onRestart }: ExamResultsProp
             ))}
           </div>
         ) : (
-          <div className="mt-6 rounded-2xl border border-navy-900/[0.07] bg-surface p-6 text-center text-[0.9rem] text-muted">
-            Bu filtrə uyğun sual yoxdur. Digər filtri seçə bilərsiniz.
+          <div className="mt-6 rounded-2xl border border-line bg-surface p-6 text-center text-[0.9rem] text-muted">
+            {t.examResults.emptyFilter}
           </div>
         )}
 
         <p className="mt-6 text-[0.78rem] leading-6 text-muted">
-          Nəticə yalnız bu nümunə test üzrədir; rəsmi imtahan qiymətləndirməsi deyil.
+          {t.examResults.disclaimer}
         </p>
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-navy-900/[0.07] pt-6 sm:flex-row sm:flex-wrap">
+        <div className="mt-6 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:flex-wrap">
           <PrimaryButton
             onClick={onRestart}
             icon={<RotateCcw className="size-[17px]" strokeWidth={2.2} aria-hidden="true" />}
             iconAfter={false}
           >
-            Yenidən başla
+            {t.examResults.restart}
           </PrimaryButton>
-          <SecondaryButton to="/elaqe#qeydiyyat">Qeydiyyatdan keç</SecondaryButton>
+          <SecondaryButton to={`${path.contact}#qeydiyyat`}>{t.examResults.register}</SecondaryButton>
         </div>
       </div>
     </div>

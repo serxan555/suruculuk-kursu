@@ -9,27 +9,28 @@ import { ExamRunner } from '../components/exam/ExamRunner';
 import { ExamStartCard } from '../components/exam/ExamStartCard';
 import {
   EXAM_DURATION_SECONDS,
-  examDisclaimer,
   examQuestions,
 } from '../data/examQuestions';
 import { useExam } from '../hooks/useExam';
+import { useI18n } from '../i18n';
 
-const howItWorks = [
-  { icon: ListChecks, text: 'Nümunə sualları diqqətlə oxuyun.' },
-  { icon: ClipboardCheck, text: 'Dörd variantdan doğru hesab etdiyiniz cavabı seçin.' },
-  { icon: RefreshCcw, text: 'Suallar arasında əvvəlki və növbəti keçidləri edin.' },
-  { icon: Timer, text: 'Testi bitirdikdə nəticəni və izahları nəzərdən keçirin.' },
-];
+const stepIcons = [ListChecks, ClipboardCheck, RefreshCcw, Timer];
 
 export default function ExamPage() {
+  const { t, path, locale } = useI18n();
+  const localizedQuestions = examQuestions[locale];
+  const howItWorks = t.exam.howItWorks.map((text, index) => ({
+    icon: stepIcons[index],
+    text,
+  }));
   const { state, result, start, select, next, prev, finish, restart } = useExam(
-    examQuestions,
+    localizedQuestions,
     EXAM_DURATION_SECONDS,
   );
   const [finishDialogOpen, setFinishDialogOpen] = useState(false);
   const answeredCount = Object.keys(state.answers).length;
-  const unansweredCount = examQuestions.length - answeredCount;
-  const currentQuestion = examQuestions[state.currentIndex] ?? examQuestions[0];
+  const unansweredCount = localizedQuestions.length - answeredCount;
+  const currentQuestion = localizedQuestions[state.currentIndex] ?? localizedQuestions[0];
   const selectedIndex =
     currentQuestion && Object.prototype.hasOwnProperty.call(state.answers, currentQuestion.id)
       ? state.answers[currentQuestion.id]
@@ -76,10 +77,10 @@ export default function ExamPage() {
   return (
     <div className="page-enter">
       <PageHero
-        eyebrow="Onlayn imtahan"
-        currentLabel="Onlayn imtahan"
-        title="Biliklərini yoxla!"
-        description="Yol hərəkəti qaydaları üzrə nümunə suallarla biliklərini qısa şəkildə yoxla. Bu test rəsmi imtahan deyil."
+        eyebrow={t.exam.hero.eyebrow}
+        currentLabel={t.exam.hero.currentLabel}
+        title={t.exam.hero.title}
+        description={t.exam.hero.description}
         index="05"
         icon={ClipboardCheck}
       />
@@ -90,7 +91,7 @@ export default function ExamPage() {
             <div id="exam-panel" className="scroll-mt-28">
               {state.status === 'idle' && (
                 <ExamStartCard
-                  questionCount={examQuestions.length}
+                  questionCount={localizedQuestions.length}
                   durationSeconds={EXAM_DURATION_SECONDS}
                   onStart={start}
                 />
@@ -100,7 +101,7 @@ export default function ExamPage() {
                 <ExamRunner
                   question={currentQuestion}
                   questionIndex={state.currentIndex}
-                  total={examQuestions.length}
+                  total={localizedQuestions.length}
                   selectedIndex={selectedIndex}
                   remainingSeconds={state.remainingSeconds}
                   answeredCount={answeredCount}
@@ -121,17 +122,17 @@ export default function ExamPage() {
               )}
             </div>
 
-            <aside className="space-y-5 lg:sticky lg:top-28" aria-label="Test haqqında məlumat">
-              <div className="rounded-[1.75rem] border border-navy-900/[0.07] bg-white p-6 shadow-soft">
-                <h2 className="font-display text-[1.16rem] font-extrabold tracking-[-0.025em] text-navy-950">
-                  Necə işləyir?
+            <aside className="space-y-5 lg:sticky lg:top-28" aria-label={t.exam.asideAria}>
+              <div className="rounded-[1.75rem] border border-line bg-card p-6 shadow-soft">
+                <h2 className="font-display text-[1.16rem] font-extrabold tracking-[-0.025em] text-ink">
+                  {t.exam.howTitle}
                 </h2>
                 <ol className="mt-5 space-y-4">
                   {howItWorks.map((step, index) => {
                     const Icon = step.icon;
                     return (
                       <li key={step.text} className="flex gap-3.5">
-                        <span className="relative flex size-9 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-900">
+                        <span className="relative flex size-9 shrink-0 items-center justify-center rounded-xl bg-tint text-ink-soft">
                           <Icon className="size-[17px]" strokeWidth={1.9} aria-hidden="true" />
                           <span className="absolute -right-1.5 -top-1.5 flex size-4 items-center justify-center rounded-full bg-navy-950 font-display text-[0.55rem] font-extrabold text-neon-400">
                             {index + 1}
@@ -156,30 +157,30 @@ export default function ExamPage() {
                     <Info className="size-[19px]" strokeWidth={2.1} aria-hidden="true" />
                   </span>
                   <h2 className="mt-4 font-display text-[1.1rem] font-extrabold tracking-[-0.02em] text-white">
-                    Nümunə test haqqında
+                    {t.exam.disclaimerTitle}
                   </h2>
                   <p className="mt-2.5 text-[0.82rem] leading-6 text-navy-100/75">
-                    {examDisclaimer}
+                    {t.exam.disclaimer}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[0.64rem] font-extrabold uppercase tracking-[0.12em] text-neon-300">
                     <span className="size-1.5 rounded-full bg-neon-400" aria-hidden="true" />
-                    Rəsmi imtahan deyil
+                    {t.exam.notOfficial}
                   </span>
                 </div>
               </div>
 
-              <div className="rounded-[1.75rem] border border-navy-900/[0.07] bg-white p-6">
-                <h2 className="font-display text-[1.03rem] font-extrabold tracking-[-0.02em] text-navy-950">
-                  Təlimə başlamağa hazırsınız?
+              <div className="rounded-[1.75rem] border border-line bg-card p-6">
+                <h2 className="font-display text-[1.03rem] font-extrabold tracking-[-0.02em] text-ink">
+                  {t.exam.ctaTitle}
                 </h2>
                 <p className="mt-2 text-[0.83rem] leading-6 text-muted">
-                  Nəzəri hazırlıq, praktiki sürüş və imtahana hazırlıq proqramları ilə tanış olun.
+                  {t.exam.ctaDescription}
                 </p>
                 <Link
-                  to="/elaqe#qeydiyyat"
-                  className="group mt-4 inline-flex items-center gap-2 rounded-sm font-display text-[0.84rem] font-extrabold text-navy-950"
+                  to={`${path.contact}#qeydiyyat`}
+                  className="group mt-4 inline-flex items-center gap-2 rounded-sm font-display text-[0.84rem] font-extrabold text-ink"
                 >
-                  <span className="link-underline">Qeydiyyatdan keç</span>
+                  <span className="link-underline">{t.exam.register}</span>
                   <ArrowRight className="arrow-nudge size-4" aria-hidden="true" />
                 </Link>
               </div>

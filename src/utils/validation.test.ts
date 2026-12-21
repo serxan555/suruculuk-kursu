@@ -48,4 +48,19 @@ describe('Qeydiyyat formasının validasiyası', () => {
     expect(message).toContain('Fərdi dərslər');
     expect(message).toContain('Axşam saatlarında');
   });
+
+  it('rus dili üçün xəta mətnlərini və WhatsApp mesajını lokallaşdırır', () => {
+    const errors = validateRegistration(EMPTY_REGISTRATION, 'ru');
+    expect(errors.fullName).toBe('Укажите имя и фамилию.');
+    expect(errors.phone).toBe('Укажите номер телефона.');
+    expect(errors.course).toBe('Выберите курс.');
+    expect(errors.format).toBe('Выберите формат обучения.');
+    expect(errors.consent).toBe('Для подготовки заявки в WhatsApp необходимо согласие.');
+
+    const message = buildRegistrationMessage(validValues, 'ru');
+    expect(message).toContain('Здравствуйте, SS.555 Автошкола!');
+    expect(message).toContain('Курс: Практическое вождение');
+    expect(message).toContain('Формат обучения: Индивидуальные занятия');
+    expect(message).toContain('Дополнительная заметка: Axşam saatlarında');
+  });
 });

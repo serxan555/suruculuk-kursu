@@ -1,19 +1,25 @@
 import { Menu, PencilLine, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { mainNav } from '../../config/navigation';
+import { getMainNav } from '../../config/navigation';
 import { useModal } from '../../hooks/useModal';
 import { useScrolled } from '../../hooks/useScrolled';
+import { useI18n } from '../../i18n';
 import { cn } from '../../utils/cn';
+import { DecodeText } from '../common/DecodeText';
 import { Logo } from '../common/Logo';
 import { PageContainer } from '../common/PageContainer';
 import { PrimaryButton } from '../common/PrimaryButton';
+import { ThemeToggle } from '../common/ThemeToggle';
 import { DesktopNav } from './DesktopNav';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const scrolled = useScrolled(10);
   const location = useLocation();
+  const { t, path, locale } = useI18n();
+  const mainNav = getMainNav(locale);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -32,9 +38,9 @@ export function Header() {
             : 'border-transparent bg-navy-950',
         )}
       >
-        <PageContainer className="flex h-[72px] items-center justify-between gap-3 lg:h-[80px]">
+        <PageContainer className="flex h-[72px] items-center justify-between gap-2 sm:gap-3 lg:h-[80px]">
           <Link
-            to="/"
+            to={path.home}
             className="rounded-2xl"
           >
             <Logo />
@@ -42,21 +48,27 @@ export function Header() {
 
           <DesktopNav />
 
-          <div className="flex items-center gap-2.5">
-            <div className="hidden lg:flex">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <div className="hidden sm:block">
+              <LanguageSwitcher />
+            </div>
+            <div className="hidden min-[380px]:block">
+              <ThemeToggle />
+            </div>
+            <div className="hidden xl:flex">
               <PrimaryButton
-                to="/elaqe#qeydiyyat"
+                to={`${path.contact}#qeydiyyat`}
                 icon={<PencilLine className="size-4 shrink-0" strokeWidth={2.3} aria-hidden="true" />}
                 iconAfter={false}
                 className="min-h-[44px] px-4 py-3 text-[0.78rem] whitespace-nowrap xl:px-6 xl:text-[0.86rem]"
               >
-                Qeydiyyatdan keç
+                {t.nav.register}
               </PrimaryButton>
             </div>
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              aria-label="Naviqasiya menyusunu aç"
+              aria-label={t.nav.openMenu}
               aria-haspopup="dialog"
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
@@ -74,10 +86,10 @@ export function Header() {
           id="mobile-navigation"
           role="dialog"
           aria-modal="true"
-          aria-label="Naviqasiya menyusu"
+          aria-label={t.nav.menuLabel}
           tabIndex={-1}
           data-surface="dark"
-          className="menu-enter fixed inset-0 z-[80] flex flex-col bg-navy-950 text-white outline-none"
+          className="menu-enter fixed inset-0 z-[80] flex flex-col overflow-hidden bg-navy-950 text-white outline-none"
         >
           <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
           <div
@@ -86,31 +98,35 @@ export function Header() {
           />
 
           <div className="relative z-10 border-b border-white/10">
-            <PageContainer className="flex h-[72px] items-center justify-between gap-3">
+            <PageContainer className="flex min-h-[72px] flex-wrap items-center justify-between gap-x-2 gap-y-2 py-2 sm:flex-nowrap sm:gap-3 sm:py-0">
               <Link
-                to="/"
+                to={path.home}
                 onClick={() => setMenuOpen(false)}
                 className="rounded-2xl"
               >
                 <Logo />
               </Link>
-              <button
-                type="button"
-                onClick={() => setMenuOpen(false)}
-                aria-label="Menyunu bağla"
-                className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition hover:bg-white/10"
-              >
-                <X className="size-5" strokeWidth={2.2} aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-2">
+                <LanguageSwitcher />
+                <ThemeToggle />
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(false)}
+                  aria-label={t.nav.closeMenu}
+                  className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition hover:bg-white/10"
+                >
+                  <X className="size-5" strokeWidth={2.2} aria-hidden="true" />
+                </button>
+              </div>
             </PageContainer>
           </div>
 
           <div className="relative z-10 flex-1 overflow-y-auto">
             <PageContainer className="flex min-h-full flex-col pb-8 pt-5">
               <p className="mb-3 text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-white/60">
-                Naviqasiya
+                {t.nav.menuEyebrow}
               </p>
-              <nav aria-label="Mobil naviqasiya">
+              <nav aria-label={t.nav.mobileLabel}>
                 <ul className="divide-y divide-white/10 border-y border-white/10">
                   {mainNav.map((item, index) => (
                     <li key={item.to}>
@@ -136,7 +152,7 @@ export function Header() {
                               >
                                 0{index + 1}
                               </span>
-                              {item.label}
+                              <DecodeText text={item.label} />
                             </span>
                             <span
                               aria-hidden="true"
@@ -155,16 +171,16 @@ export function Header() {
 
               <div className="mt-auto pt-8">
                 <PrimaryButton
-                  to="/elaqe#qeydiyyat"
+                  to={`${path.contact}#qeydiyyat`}
                   fullWidth
                   size="lg"
                   icon={<PencilLine className="size-[18px]" aria-hidden="true" />}
                   iconAfter={false}
                 >
-                  Qeydiyyatdan keç
+                  {t.nav.register}
                 </PrimaryButton>
                 <p className="mt-4 text-center text-[0.8rem] leading-6 text-white/65">
-                  Sürücülüyə ilk addımını bizimlə at.
+                  {t.nav.mobileTagline}
                 </p>
               </div>
             </PageContainer>

@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { testimonials } from '../../data/testimonials';
+import { formatMessage, useI18n } from '../../i18n';
 import { cn } from '../../utils/cn';
 import { TestimonialCard } from './TestimonialCard';
 
@@ -11,7 +12,9 @@ interface TestimonialCarouselProps {
 const PLACEHOLDER_COUNT = 3;
 
 export function TestimonialCarousel({ tone = 'light' }: TestimonialCarouselProps) {
-  const count = testimonials.length > 0 ? testimonials.length : PLACEHOLDER_COUNT;
+  const { t, locale } = useI18n();
+  const localizedTestimonials = testimonials[locale];
+  const count = localizedTestimonials.length > 0 ? localizedTestimonials.length : PLACEHOLDER_COUNT;
   const [current, setCurrent] = useState(0);
   const safeIndex = Math.min(current, count - 1);
   const isDark = tone === 'dark';
@@ -33,7 +36,7 @@ export function TestimonialCarousel({ tone = 'light' }: TestimonialCarouselProps
     }
   };
 
-  const ratedTestimonials = testimonials.filter(
+  const ratedTestimonials = localizedTestimonials.filter(
     (item): item is typeof item & { rating: number } => typeof item.rating === 'number',
   );
   const averageRating =
@@ -44,8 +47,8 @@ export function TestimonialCarousel({ tone = 'light' }: TestimonialCarouselProps
   return (
     <div
       role="region"
-      aria-roledescription="karusel"
-      aria-label="Tələbə rəyləri"
+      aria-roledescription={t.carousel.roleDescription}
+      aria-label={t.carousel.ariaLabel}
       onKeyDown={handleKeyDown}
     >
       {averageRating !== null && (
@@ -64,15 +67,18 @@ export function TestimonialCarousel({ tone = 'light' }: TestimonialCarouselProps
             ))}
           </span>
           <span>
-            Orta reytinq {averageRating.toFixed(1)} / 5 · {ratedTestimonials.length} rəy
+            {formatMessage(t.carousel.average, {
+              rating: averageRating.toFixed(1),
+              count: ratedTestimonials.length,
+            })}
           </span>
         </div>
       )}
 
       <div aria-live="polite" className="mx-auto max-w-[920px]">
         <div key={safeIndex} className="page-enter">
-          {testimonials.length > 0 ? (
-            <TestimonialCard testimonial={testimonials[safeIndex]} />
+          {localizedTestimonials.length > 0 ? (
+            <TestimonialCard testimonial={localizedTestimonials[safeIndex]} />
           ) : (
             <TestimonialCard placeholderIndex={safeIndex} />
           )}
@@ -83,12 +89,12 @@ export function TestimonialCarousel({ tone = 'light' }: TestimonialCarouselProps
         <button
           type="button"
           onClick={goPrev}
-          aria-label="Əvvəlki rəy"
+          aria-label={t.carousel.prev}
           className={cn(
             'inline-flex size-11 items-center justify-center rounded-full border transition duration-300',
             isDark
               ? 'border-white/20 text-white hover:border-neon-400 hover:bg-neon-500 hover:text-navy-950'
-              : 'border-navy-900/15 bg-white text-navy-950 hover:border-navy-950 hover:bg-navy-950 hover:text-white',
+              : 'border-line-strong bg-card text-ink hover:border-ink hover:bg-ink hover:text-on-ink',
           )}
         >
           <ChevronLeft className="size-5" aria-hidden="true" />
@@ -102,7 +108,7 @@ export function TestimonialCarousel({ tone = 'light' }: TestimonialCarouselProps
                 key={index}
                 type="button"
                 onClick={() => setCurrent(index)}
-                aria-label={`${index + 1}-ci rəyə keç`}
+                aria-label={formatMessage(t.carousel.goTo, { number: index + 1 })}
                 aria-current={active ? 'true' : undefined}
                 className="flex h-8 items-center px-1"
               >
@@ -114,10 +120,10 @@ export function TestimonialCarousel({ tone = 'light' }: TestimonialCarouselProps
                     active
                       ? isDark
                         ? 'bg-neon-400'
-                        : 'bg-navy-900'
+                        : 'bg-ink'
                       : isDark
                         ? 'bg-white/25 hover:bg-white/50'
-                        : 'bg-navy-900/20 hover:bg-navy-900/40',
+                        : 'bg-ink/20 hover:bg-ink/40',
                   )}
                 />
               </button>
@@ -128,12 +134,12 @@ export function TestimonialCarousel({ tone = 'light' }: TestimonialCarouselProps
         <button
           type="button"
           onClick={goNext}
-          aria-label="Növbəti rəy"
+          aria-label={t.carousel.next}
           className={cn(
             'inline-flex size-11 items-center justify-center rounded-full border transition duration-300',
             isDark
               ? 'border-white/20 text-white hover:border-neon-400 hover:bg-neon-500 hover:text-navy-950'
-              : 'border-navy-900/15 bg-white text-navy-950 hover:border-navy-950 hover:bg-navy-950 hover:text-white',
+              : 'border-line-strong bg-card text-ink hover:border-ink hover:bg-ink hover:text-on-ink',
           )}
         >
           <ChevronRight className="size-5" aria-hidden="true" />

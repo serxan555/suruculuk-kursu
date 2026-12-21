@@ -12,7 +12,8 @@ const phoneNumber = env.VITE_PHONE_NUMBER?.trim() || DEFAULT_PHONE_NUMBER;
 const whatsappNumber = env.VITE_WHATSAPP_NUMBER?.trim() || DEFAULT_WHATSAPP_NUMBER;
 const instagramUrl = env.VITE_INSTAGRAM_URL?.trim() || DEFAULT_INSTAGRAM_URL;
 const email = env.VITE_EMAIL?.trim() || DEFAULT_EMAIL;
-const address = env.VITE_ADDRESS?.trim() || DEFAULT_ADDRESS;
+const addressOverride = env.VITE_ADDRESS?.trim() || '';
+const address = addressOverride || DEFAULT_ADDRESS;
 const mapUrl = env.VITE_MAP_URL?.trim() || DEFAULT_MAP_URL;
 const youtubeUrl = env.VITE_YOUTUBE_URL?.trim() || DEFAULT_YOUTUBE_URL;
 const rawSiteUrl = (env.VITE_SITE_URL?.trim() || 'https://ss555.example').replace(/\/+$/, '');
@@ -48,6 +49,8 @@ export const siteConfig = {
     instagramHandle: extractInstagramHandle(instagramUrl),
     email,
     address,
+    /** Əgər mühit dəyişəni ilə ünvan verilibsə, hər iki dildə həmin dəyər göstərilir. */
+    addressOverride,
     mapUrl,
     youtubeUrl,
     mapEmbedUrl: env.VITE_GOOGLE_MAPS_EMBED_URL?.trim() ?? '',

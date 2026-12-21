@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { mainNav } from '../../config/navigation';
+import { getMainNav } from '../../config/navigation';
+import { useI18n } from '../../i18n';
+import type { NavItem } from '../../types';
 import { cn } from '../../utils/cn';
 import { DecodeText } from '../common/DecodeText';
 
@@ -18,8 +20,8 @@ function normalizePath(pathname: string): string {
   return pathname.replace(/\/+$/, '') || '/';
 }
 
-function isItemActive(currentPath: string, item: (typeof mainNav)[number]): boolean {
-  if (item.end) return currentPath === '/';
+function isItemActive(currentPath: string, item: NavItem): boolean {
+  if (item.end) return currentPath === item.to;
   return currentPath === item.to || currentPath.startsWith(`${item.to}/`);
 }
 
@@ -32,6 +34,8 @@ function isItemActive(currentPath: string, item: (typeof mainNav)[number]): bool
  */
 export function DesktopNav() {
   const { pathname } = useLocation();
+  const { t, locale } = useI18n();
+  const mainNav = getMainNav(locale);
   const currentPath = normalizePath(pathname);
   const activeIndex = mainNav.findIndex((item) => isItemActive(currentPath, item));
 
@@ -93,7 +97,7 @@ export function DesktopNav() {
 
   return (
     <nav
-      aria-label="Əsas naviqasiya"
+      aria-label={t.nav.mainLabel}
       className="hidden items-center lg:flex"
       onMouseLeave={() => setHoveredIndex(null)}
       onBlur={(event) => {

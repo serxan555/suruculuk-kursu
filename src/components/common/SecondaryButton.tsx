@@ -1,6 +1,7 @@
 import type { MouseEventHandler, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { cn } from '../../utils/cn';
+import { DecodeText } from './DecodeText';
 
 interface SecondaryButtonProps {
   children: ReactNode;
@@ -38,7 +39,7 @@ export function SecondaryButton({
   const classes = cn(
     'group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full border px-6 py-3.5 text-center font-display text-[0.92rem] font-extrabold leading-none transition duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
     variant === 'outline' &&
-      'border-navy-900/20 bg-transparent text-navy-950 hover:border-navy-900/45 hover:bg-navy-50',
+      'border-line-strong bg-transparent text-ink hover:border-ink-soft hover:bg-tint',
     variant === 'light' &&
       'border-white/35 bg-white/[0.04] text-white hover:border-white/70 hover:bg-white/10',
     variant === 'navy' &&
@@ -49,7 +50,7 @@ export function SecondaryButton({
   const content = (
     <>
       {!iconAfter && icon}
-      <span>{children}</span>
+      <span>{typeof children === 'string' ? <DecodeText text={children} /> : children}</span>
       {iconAfter && icon}
     </>
   );

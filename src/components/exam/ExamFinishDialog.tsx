@@ -1,6 +1,7 @@
 import { Timer } from 'lucide-react';
 import { useId } from 'react';
 import { useModal } from '../../hooks/useModal';
+import { formatMessage, useI18n } from '../../i18n';
 import { PrimaryButton } from '../common/PrimaryButton';
 import { SecondaryButton } from '../common/SecondaryButton';
 
@@ -18,6 +19,7 @@ export function ExamFinishDialog({
   onResume,
 }: ExamFinishDialogProps) {
   const titleId = useId();
+  const { t } = useI18n();
   const dialogRef = useModal<HTMLDivElement>(open, onResume);
 
   if (!open) return null;
@@ -35,25 +37,25 @@ export function ExamFinishDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="modal-enter w-full max-w-[460px] rounded-[2rem] bg-white p-6 shadow-lift outline-none sm:p-8"
+        className="modal-enter w-full max-w-[460px] rounded-[2rem] bg-card p-6 shadow-lift outline-none sm:p-8"
       >
-        <span className="flex size-12 items-center justify-center rounded-2xl bg-neon-100 text-navy-950">
+        <span className="flex size-12 items-center justify-center rounded-2xl bg-neon-soft-strong text-neon-soft-ink">
           <Timer className="size-6" strokeWidth={1.9} aria-hidden="true" />
         </span>
         <h2
           id={titleId}
-          className="mt-5 font-display text-[1.55rem] font-extrabold leading-tight tracking-[-0.035em] text-navy-950"
+          className="mt-5 font-display text-[1.55rem] font-extrabold leading-tight tracking-[-0.035em] text-ink"
         >
-          Testi bitirmək istəyirsiniz?
+          {t.examFinish.title}
         </h2>
         <p className="mt-3 text-[0.93rem] leading-7 text-muted">
           {unansweredCount > 0
-            ? `${unansweredCount} sual cavabsız qalıb. Cavabsız suallar nəticədə səhv kimi qiymətləndiriləcək.`
-            : 'Bütün sualları cavablandırmısınız. Nəticəni görmək üçün testi bitirə bilərsiniz.'}
+            ? formatMessage(t.examFinish.unanswered, { count: unansweredCount })
+            : t.examFinish.allAnswered}
         </p>
         <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <SecondaryButton onClick={onResume}>Davam et</SecondaryButton>
-          <PrimaryButton onClick={onConfirm}>Testi bitir</PrimaryButton>
+          <SecondaryButton onClick={onResume}>{t.examFinish.resume}</SecondaryButton>
+          <PrimaryButton onClick={onConfirm}>{t.examFinish.finish}</PrimaryButton>
         </div>
       </div>
     </div>

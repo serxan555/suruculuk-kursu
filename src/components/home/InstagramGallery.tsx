@@ -4,11 +4,13 @@ import { SecondaryButton } from '../common/SecondaryButton';
 import { SectionTitle } from '../common/SectionTitle';
 import { galleryFallback } from '../../data/instagram';
 import { useInstagramFeed } from '../../hooks/useInstagramFeed';
+import { useI18n } from '../../i18n';
 import { siteConfig } from '../../config/site';
 import { assetPath } from '../../utils/assetPath';
 
 export function InstagramGallery() {
   const { status, posts } = useInstagramFeed();
+  const { t, locale } = useI18n();
   const hasRealFeed = status === 'ready' && posts.length > 0;
   const profileUrl = siteConfig.contact.instagramUrl || (hasRealFeed ? posts[0].permalink : '');
 
@@ -19,33 +21,33 @@ export function InstagramGallery() {
       rel="noopener noreferrer"
       icon={<InstagramIcon className="size-[17px]" />}
     >
-      Instagram-da izlə
+      {t.instagram.follow}
     </SecondaryButton>
   ) : (
-    <span className="inline-flex items-center gap-2 rounded-full border border-navy-900/10 bg-navy-50 px-4 py-2.5 text-[0.78rem] font-bold text-muted">
+    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-tint px-4 py-2.5 text-[0.78rem] font-bold text-muted">
       <InstagramIcon className="size-4" />
-      Instagram səhifəmiz tezliklə
+      {t.instagram.soon}
     </span>
   );
 
   return (
-    <section className="bg-white py-20 lg:py-28" aria-labelledby="instagram-heading">
+    <section className="bg-card py-20 lg:py-28" aria-labelledby="instagram-heading">
       <PageContainer>
         <SectionTitle
           id="instagram-heading"
-          eyebrow="Instagram"
+          eyebrow={t.instagram.eyebrow}
           title={
             <>
-              Yoldakı anlar,{' '}
-              <span className="text-navy-700">bir kadrda.</span>
+              {t.instagram.titleBefore}
+              <span className="text-accent-ink">{t.instagram.titleAccent}</span>
             </>
           }
           description={
             hasRealFeed
-              ? 'SS.555-in rəsmi Instagram səhifəsindəki son paylaşımlar.'
+              ? t.instagram.descFeed
               : status === 'error'
-                ? 'Instagram feed-i hazırda əlçatan deyil. Bu arada dərs prosesi və yola dair tematik, illüstrativ görüntülərə baxa bilərsiniz.'
-                : 'Dərs prosesi, faydalı məsləhətlər və yola dair anlar. Rəsmi feed qoşulana qədər burada tematik, illüstrativ görüntülər yer alır.'
+                ? t.instagram.descError
+                : t.instagram.descFallback
           }
           action={action}
         />
@@ -61,12 +63,12 @@ export function InstagramGallery() {
                   href={post.permalink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Instagram paylaşımına bax: ${post.caption.slice(0, 80) || 'SS.555 paylaşımı'}`}
-                  className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-navy-100"
+                  aria-label={`${t.instagram.postAriaPrefix}${post.caption.slice(0, 80) || t.instagram.postDefault}`}
+                  className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-tint-strong"
                 >
                   <img
                     src={post.thumbnailUrl || post.mediaUrl}
-                    alt={post.caption.slice(0, 140) || 'SS.555 Instagram paylaşımı'}
+                    alt={post.caption.slice(0, 140) || t.instagram.postAltDefault}
                     loading="lazy"
                     decoding="async"
                     className="size-full object-cover transition duration-700 ease-out group-hover:scale-[1.06]"
@@ -85,10 +87,10 @@ export function InstagramGallery() {
                   )}
                 </a>
               ))
-            : galleryFallback.map((item) => (
+            : galleryFallback[locale].map((item) => (
                 <figure
                   key={item.id}
-                  className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-navy-100"
+                  className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-tint-strong"
                 >
                   <img
                     src={assetPath(item.image)}
@@ -103,7 +105,7 @@ export function InstagramGallery() {
                     aria-hidden="true"
                   />
                   <span className="absolute left-2.5 top-2.5 rounded-full bg-navy-950/60 px-2 py-1 text-[0.52rem] font-extrabold uppercase tracking-[0.1em] text-white/85 backdrop-blur-sm sm:left-3 sm:top-3 sm:px-2.5 sm:text-[0.58rem]">
-                    Nümunə vizual
+                    {t.instagram.sample}
                   </span>
                   <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-white sm:p-4">
                     <span className="font-display text-[0.86rem] font-bold leading-tight tracking-[-0.015em] sm:text-[0.95rem]">
@@ -117,8 +119,7 @@ export function InstagramGallery() {
 
         {!hasRealFeed && (
           <p className="mt-5 text-[0.76rem] leading-6 text-muted">
-            Görüntülər tematik illüstrasiyalardır; real Instagram paylaşımları kimi təqdim
-            olunmur.
+            {t.instagram.notice}
           </p>
         )}
       </PageContainer>

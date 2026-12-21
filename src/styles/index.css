@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme {
+@theme static {
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Plus Jakarta Sans Variable", "Manrope Variable", ui-sans-serif, system-ui,
     sans-serif;
@@ -28,11 +28,35 @@
   --color-neon-800: #2c6c0c;
   --color-neon-900: #235412;
 
+  /* Semantik səthlər və mətnlər — gecə rejimində html[data-theme="dark"]-da dəyişir. */
   --color-surface: #f5f8fc;
+  --color-card: #ffffff;
+  --color-tint: #f0f5fb;
+  --color-tint-strong: #dce9f6;
+  --color-hover: #f5f8fc;
   --color-ink: #0b2543;
+  --color-ink-soft: #0c3b6b;
+  --color-accent-ink: #0c3b6b;
+  --color-subtle: #2d649a;
   --color-muted: #52657c;
   --color-line: #dde7f2;
+  --color-line-strong: #b9cce0;
+  --color-on-ink: #ffffff;
+  --color-focus: #062b55;
+  --color-field: #ffffff;
+  --color-placeholder: #7c8da2;
   --color-danger: #b42318;
+  --color-danger-soft: #fff0ec;
+  --color-neon-soft: #f3ffe8;
+  --color-neon-soft-strong: #e4ffd0;
+  --color-neon-soft-ink: #041d3b;
+  --color-map-bg: #eaf2fa;
+  --color-map-road: #ffffff;
+  --color-map-road-line: #dbe8f5;
+  --color-map-building-a: #d9e9d1;
+  --color-map-building-b: #dce8f4;
+  --color-map-area: #c8f5b1;
+  --color-map-route: #062b55;
 
   --shadow-soft: 0 8px 28px -18px rgba(4, 29, 59, 0.22);
   --shadow-card: 0 20px 50px -28px rgba(4, 29, 59, 0.28);
@@ -43,10 +67,48 @@
   --radius-5xl: 2.5rem;
 }
 
+/* Gecə rejimi: DemoGastro-dakı kimi tünd gön səthlər, açıq mətn və yumşaq mavi vurğular. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface: #0b1322;
+  --color-card: #111d31;
+  --color-tint: #17273f;
+  --color-tint-strong: #1e3350;
+  --color-hover: #1a2a44;
+  --color-ink: #e8eef6;
+  --color-ink-soft: #c1d2e6;
+  --color-accent-ink: #9fc7f0;
+  --color-subtle: #8fa7c1;
+  --color-muted: #96a8be;
+  --color-line: #263851;
+  --color-line-strong: #3c516e;
+  --color-on-ink: #071426;
+  --color-focus: #82f23a;
+  --color-field: #0c182b;
+  --color-placeholder: #7d8fa7;
+  --color-danger: #ff8a80;
+  --color-danger-soft: #351b1d;
+  --color-neon-soft: #13261c;
+  --color-neon-soft-strong: #1c3624;
+  --color-neon-soft-ink: #a7f773;
+  --color-map-bg: #0d1a2c;
+  --color-map-road: #263b56;
+  --color-map-road-line: #38516f;
+  --color-map-building-a: #1a3145;
+  --color-map-building-b: #1d3049;
+  --color-map-area: #1e4a35;
+  --color-map-route: #82baf2;
+  --shadow-soft: 0 10px 28px -18px rgba(0, 0, 0, 0.68);
+  --shadow-card: 0 22px 55px -28px rgba(0, 0, 0, 0.74);
+  --shadow-lift: 0 30px 65px -30px rgba(0, 0, 0, 0.82);
+  scrollbar-color: #3c516e #0b1322;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background-color: var(--color-surface);
   }
 
   body {
@@ -94,7 +156,7 @@
   }
 
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 3px solid var(--color-navy-900);
+    outline: 3px solid var(--color-focus);
     outline-offset: 3px;
   }
 
@@ -111,14 +173,14 @@
   .field {
     width: 100%;
     border-radius: 1rem;
-    border: 1px solid color-mix(in srgb, var(--color-navy-900) 16%, transparent);
-    background-color: #ffffff;
+    border: 1px solid var(--color-line-strong);
+    background-color: var(--color-field);
     padding: 0.875rem 1rem;
     font-family: var(--font-sans);
     font-size: 1rem;
     font-weight: 500;
     line-height: 1.5;
-    color: var(--color-navy-950);
+    color: var(--color-ink);
     transition:
       border-color 180ms ease,
       box-shadow 180ms ease,
@@ -126,23 +188,23 @@
   }
 
   .field::placeholder {
-    color: #7c8da2;
+    color: var(--color-placeholder);
     font-weight: 500;
   }
 
   .field:hover {
-    border-color: var(--color-navy-300);
+    border-color: var(--color-subtle);
   }
 
   .field:focus {
     outline: none;
-    border-color: var(--color-navy-700);
-    box-shadow: 0 0 0 3px rgba(6, 43, 85, 0.12);
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 18%, transparent);
   }
 
   .field[aria-invalid="true"] {
     border-color: var(--color-danger);
-    box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.08);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 12%, transparent);
   }
 
   textarea.field {
@@ -245,7 +307,10 @@
 }
 
 .dot-grid {
-  background-image: radial-gradient(rgba(6, 43, 85, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-ink) 14%, transparent) 1px,
+    transparent 1px
+  );
   background-size: 22px 22px;
 }
 
@@ -269,7 +334,7 @@
 }
 
 .text-stroke-navy {
-  -webkit-text-stroke: 1px rgba(6, 43, 85, 0.12);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-ink) 12%, transparent);
   color: transparent;
 }
 
@@ -291,7 +356,7 @@
 
 .card-lift:hover {
   transform: translateY(-5px);
-  border-color: rgba(6, 43, 85, 0.16);
+  border-color: color-mix(in srgb, var(--color-ink) 18%, transparent);
   box-shadow: var(--shadow-lift);
 }
 
@@ -434,6 +499,21 @@
 
 .whatsapp-ping {
   animation: soft-pulse 2600ms ease-out infinite;
+}
+
+/* --- Day/night circular reveal (View Transitions API) --- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {

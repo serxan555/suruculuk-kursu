@@ -1,4 +1,5 @@
 import { Play } from 'lucide-react';
+import { useI18n } from '../../i18n';
 
 interface VideoPlaceholderCardProps {
   number: string;
@@ -13,8 +14,9 @@ const toneClasses: Record<VideoPlaceholderCardProps['tone'], string> = {
 
 /** Video rəy üçün interaktiv olmayan, açıq şəkildə "hazırlanır" işarəli yer tutucu. */
 export function VideoPlaceholderCard({ number, tone }: VideoPlaceholderCardProps) {
+  const { t } = useI18n();
   return (
-    <article className="overflow-hidden rounded-[1.75rem] border border-navy-900/[0.07] bg-white shadow-soft">
+    <article className="overflow-hidden rounded-[1.75rem] border border-line bg-card shadow-soft">
       <div
         data-surface="dark"
         className={`relative aspect-video overflow-hidden bg-gradient-to-br ${toneClasses[tone]}`}
@@ -25,7 +27,7 @@ export function VideoPlaceholderCard({ number, tone }: VideoPlaceholderCardProps
           aria-hidden="true"
         />
         <span className="absolute left-5 top-5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[0.62rem] font-extrabold uppercase tracking-[0.14em] text-white/75 backdrop-blur-sm">
-          Video rəy
+          {t.videoPlaceholder.badge}
         </span>
         <span className="absolute right-5 top-5 font-display text-[0.78rem] font-extrabold text-white/60">
           {number}
@@ -38,18 +40,17 @@ export function VideoPlaceholderCard({ number, tone }: VideoPlaceholderCardProps
             <Play className="size-5 translate-x-[1px]" />
           </span>
           <p className="mt-4 font-display text-[1.05rem] font-extrabold text-white">
-            Video hazırlanır
+            {t.videoPlaceholder.coming}
           </p>
-          <p className="mt-1.5 text-[0.76rem] text-white/65">Real tələbə təcrübəsi əlavə olunacaq</p>
+          <p className="mt-1.5 text-[0.76rem] text-white/65">{t.videoPlaceholder.comingSub}</p>
         </div>
       </div>
       <div className="p-5 sm:p-6">
-        <h3 className="font-display text-[1.05rem] font-extrabold tracking-[-0.02em] text-navy-950">
-          Tələbə video təcrübəsi
+        <h3 className="font-display text-[1.05rem] font-extrabold tracking-[-0.02em] text-ink">
+          {t.videoPlaceholder.heading}
         </h3>
         <p className="mt-2 text-[0.85rem] leading-6 text-muted">
-          Video rəylər yalnız məzunun razılığı ilə yerləşdiriləcək. Hazırda bu bölmə nümunə
-          yer tutucusudur.
+          {t.videoPlaceholder.text}
         </p>
       </div>
     </article>

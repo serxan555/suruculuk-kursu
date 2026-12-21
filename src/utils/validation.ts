@@ -1,4 +1,5 @@
 import { courseOptions, formatOptions } from '../data/registration';
+import { formatMessage, getMessages, type Locale } from '../i18n';
 import type { RegistrationErrors, RegistrationValues } from '../types';
 import { formatAzPhone, isValidAzPhone } from './phone';
 
@@ -15,36 +16,40 @@ export const MESSAGE_MAX_LENGTH = 600;
 
 const NAME_PATTERN = /^[\p{L}]+(?:[\s'’-][\p{L}]+)*$/u;
 
-export function validateRegistration(values: RegistrationValues): RegistrationErrors {
+export function validateRegistration(
+  values: RegistrationValues,
+  locale: Locale = 'az',
+): RegistrationErrors {
   const errors: RegistrationErrors = {};
+  const text = getMessages(locale).validation;
   const name = values.fullName.trim().replace(/\s+/g, ' ');
 
   if (!name) {
-    errors.fullName = 'Ad və soyadınızı qeyd edin.';
+    errors.fullName = text.fullNameRequired;
   } else if (name.length < 3 || name.length > 80 || !NAME_PATTERN.test(name)) {
-    errors.fullName = 'Ad və soyadınızı yalnız hərflərlə, ən azı 3 simvol olmaqla yazın.';
+    errors.fullName = text.fullNameInvalid;
   }
 
   if (!values.phone.trim()) {
-    errors.phone = 'Telefon nömrənizi qeyd edin.';
+    errors.phone = text.phoneRequired;
   } else if (!isValidAzPhone(values.phone)) {
-    errors.phone = 'Nömrəni +994 XX XXX XX XX formatında daxil edin.';
+    errors.phone = text.phoneInvalid;
   }
 
-  if (!courseOptions.some((option) => option.value === values.course)) {
-    errors.course = 'Kursu seçin.';
+  if (!courseOptions[locale].some((option) => option.value === values.course)) {
+    errors.course = text.courseRequired;
   }
 
-  if (!formatOptions.some((option) => option.value === values.format)) {
-    errors.format = 'Dərs formatını seçin.';
+  if (!formatOptions[locale].some((option) => option.value === values.format)) {
+    errors.format = text.formatRequired;
   }
 
   if (values.message.length > MESSAGE_MAX_LENGTH) {
-    errors.message = `Mesaj ən çox ${MESSAGE_MAX_LENGTH} simvol ola bilər.`;
+    errors.message = formatMessage(text.messageTooLong, { max: MESSAGE_MAX_LENGTH });
   }
 
   if (!values.consent) {
-    errors.consent = 'Müraciətin WhatsApp ilə hazırlanması üçün razılıq lazımdır.';
+    errors.consent = text.consentRequired;
   }
 
   return errors;
@@ -61,26 +66,30 @@ export function getOptionLabel(
   return options.find((option) => option.value === value)?.label ?? value;
 }
 
-export function buildRegistrationMessage(values: RegistrationValues): string {
-  const course = getOptionLabel(courseOptions, values.course);
-  const format = getOptionLabel(formatOptions, values.format);
+export function buildRegistrationMessage(
+  values: RegistrationValues,
+  locale: Locale = 'az',
+): string {
+  const course = getOptionLabel(courseOptions[locale], values.course);
+  const format = getOptionLabel(formatOptions[locale], values.format);
   const fullName = values.fullName.trim().replace(/\s+/g, ' ');
   const phone = isValidAzPhone(values.phone) ? formatAzPhone(values.phone) : values.phone.trim();
   const note = values.message.trim();
+  const labels = getMessages(locale).registrationMessage;
   const lines = [
-    'Salam, SS.555 Sürücülük Dərsləri!',
-    'Qeydiyyat üçün məlumatlarım:',
+    labels.greeting,
+    labels.intro,
     '',
-    `Ad, soyad: ${fullName}`,
-    `Telefon: ${phone}`,
-    `Kurs: ${course}`,
-    `Dərs formatı: ${format}`,
+    `${labels.fullName} ${fullName}`,
+    `${labels.phone} ${phone}`,
+    `${labels.course} ${course}`,
+    `${labels.format} ${format}`,
   ];
 
   if (note) {
-    lines.push(`Əlavə qeyd: ${note}`);
+    lines.push(`${labels.note} ${note}`);
   }
 
-  lines.push('', 'Müraciətimi nəzərdən keçirməyinizi xahiş edirəm.');
+  lines.push('', labels.closing);
   return lines.join('\n');
 }

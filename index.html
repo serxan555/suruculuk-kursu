@@ -4,7 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#041D3B" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <style>
+      html {
+        background-color: #f5f8fc;
+      }
+      html[data-theme="dark"] {
+        background-color: #0b1322;
+        color-scheme: dark;
+      }
+    </style>
+    <script>
+      (function () {
+        var mode;
+        try {
+          mode = localStorage.getItem('ss555_theme');
+        } catch (e) {
+          /* localStorage əlçatan deyil — sistem seçimindən istifadə edilir */
+        }
+        if (mode !== 'light' && mode !== 'dark') {
+          mode =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        }
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.style.colorScheme = mode;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', mode === 'dark' ? '#0b1322' : '#041d3b');
+      })();
+    </script>
 
     <title>SS.555 Sürücülük Dərsləri | Sükan arxasında özünə güvən</title>
     <meta
@@ -13,6 +42,7 @@
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://ss555.example/" />
+    <!-- i18n:alternates -->
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -25,6 +55,7 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="az_AZ" />
+    <meta property="og:locale:alternate" content="ru_RU" />
     <meta property="og:site_name" content="SS.555 Sürücülük Dərsləri" />
     <meta property="og:title" content="SS.555 Sürücülük Dərsləri | Sükan arxasında özünə güvən" />
     <meta

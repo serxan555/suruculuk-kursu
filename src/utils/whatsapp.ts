@@ -1,11 +1,9 @@
 import { siteConfig } from '../config/site';
+import { getMessages, type Locale } from '../i18n';
 
-export const whatsappMessages = {
-  general: 'Salam! SS.555 Sürücülük Dərsləri haqqında məlumat almaq istəyirəm.',
-  programs: 'Salam! SS.555-in təlim proqramı ilə maraqlanıram. Məlumat verə bilərsiniz?',
-  review:
-    'Salam! SS.555-da təhsil aldım və təcrübəmi paylaşmaq istəyirəm. Rəyimin yayımlanması qaydaları barədə məlumat verə bilərsiniz?',
-} as const;
+export function getWhatsAppMessages(locale: Locale = 'az') {
+  return getMessages(locale).whatsapp;
+}
 
 /**
  * WhatsApp click-to-chat linki qurur.

@@ -1,37 +1,100 @@
 [
   {
     "path": "/",
+    "locale": "az",
+    "page": "home",
     "title": "SS.555 Sürücülük Dərsləri | Sükan arxasında özünə güvən",
     "description": "SS.555 Sürücülük Dərslərində nəzəri hazırlıq, praktiki sürüş və imtahana hazırlıq. Peşəkar təlimçilərlə fərdi yanaşma."
   },
   {
     "path": "/kurs-haqqinda",
+    "locale": "az",
+    "page": "about",
     "title": "Kurs haqqında | SS.555 Sürücülük Dərsləri",
     "description": "SS.555 Sürücülük Dərslərinin missiyası, tədris fəlsəfəsi, fərdi yanaşması və güvənli sürücülük mühiti haqqında məlumat əldə edin."
   },
   {
     "path": "/telim-proqrami",
+    "locale": "az",
+    "page": "programs",
     "title": "Sürücülük təlim proqramı | SS.555 Sürücülük Dərsləri",
     "description": "Nəzəri hazırlıq, praktiki sürücülük və imtahana hazırlıq mərhələləri. SS.555-in addım-addım qurulmuş təlim proqramı ilə tanış olun."
   },
   {
     "path": "/telimciler",
+    "locale": "az",
+    "page": "instructors",
     "title": "Peşəkar təlimçilərimiz | SS.555 Sürücülük Dərsləri",
     "description": "SS.555 təlimçiləri: fərdi yanaşma, aydın izah və praktiki təcrübə ilə sürücülük təhsili. Təlimçi profilləri və tədris yanaşması ilə tanış olun."
   },
   {
     "path": "/reyler",
+    "locale": "az",
+    "page": "testimonials",
     "title": "Tələbələrimizin uğur hekayələri | SS.555 Sürücülük Dərsləri",
     "description": "SS.555 tələbələrinin uğur hekayələri, real rəylər və video təcrübələr. Təsdiqlənmiş tələbə rəyləri ilə tanış olun."
   },
   {
     "path": "/online-imtahan",
+    "locale": "az",
+    "page": "exam",
     "title": "Onlayn imtahan – biliklərini yoxla | SS.555 Sürücülük Dərsləri",
     "description": "Yol hərəkəti qaydaları üzrə nümunə suallarla onlayn bilik yoxlaması. Cavabları, nəticəni və izahları dərhal görün."
   },
   {
     "path": "/elaqe",
+    "locale": "az",
+    "page": "contact",
     "title": "Əlaqə və qeydiyyat | SS.555 Sürücülük Dərsləri",
     "description": "SS.555 sürücülük kursuna qeydiyyat üçün formu doldurun. Müraciətiniz WhatsApp-da hazır mesaj kimi açılır; məlumatlar serverdə saxlanmır."
+  },
+  {
+    "path": "/ru",
+    "locale": "ru",
+    "page": "home",
+    "title": "SS.555 Автошкола в Баку | Уверенность за рулём",
+    "description": "Теоретическая подготовка, практическое вождение и подготовка к экзамену в автошколе SS.555. Индивидуальный подход с профессиональными инструкторами."
+  },
+  {
+    "path": "/ru/o-kurse",
+    "locale": "ru",
+    "page": "about",
+    "title": "О курсе | SS.555 Автошкола",
+    "description": "Миссия, философия обучения, индивидуальный подход и атмосфера безопасного вождения в автошколе SS.555."
+  },
+  {
+    "path": "/ru/uchebnaya-programma",
+    "locale": "ru",
+    "page": "programs",
+    "title": "Программа обучения вождению | SS.555 Автошкола",
+    "description": "Теоретическая подготовка, практическое вождение и подготовка к экзамену. Пошаговая программа обучения SS.555."
+  },
+  {
+    "path": "/ru/instruktory",
+    "locale": "ru",
+    "page": "instructors",
+    "title": "Наши инструкторы | SS.555 Автошкола",
+    "description": "Инструкторы SS.555: индивидуальный подход, понятное объяснение и практический опыт. Профили инструкторов и методика обучения."
+  },
+  {
+    "path": "/ru/otzyvy",
+    "locale": "ru",
+    "page": "testimonials",
+    "title": "Истории успеха наших учеников | SS.555 Автошкола",
+    "description": "Истории успеха учеников SS.555, реальные отзывы и видео. Познакомьтесь с подтверждёнными отзывами учеников."
+  },
+  {
+    "path": "/ru/onlayn-ekzamen",
+    "locale": "ru",
+    "page": "exam",
+    "title": "Онлайн-тест — проверь знания | SS.555 Автошкола",
+    "description": "Онлайн-проверка знаний по правилам дорожного движения на примерах вопросов. Сразу смотрите ответы, результат и объяснения."
+  },
+  {
+    "path": "/ru/kontakty",
+    "locale": "ru",
+    "page": "contact",
+    "title": "Контакты и запись | SS.555 Автошкола",
+    "description": "Заполните форму для записи на курс вождения SS.555. Ваша заявка откроется в WhatsApp как готовое сообщение; данные не сохраняются на сервере."
   }
 ]

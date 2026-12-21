@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
+import { useI18n } from '../../i18n';
 import { PageContainer } from '../common/PageContainer';
 import { Breadcrumb } from '../common/Breadcrumb';
 
@@ -19,6 +20,7 @@ export function PageHero({
   index,
   icon: Icon,
 }: PageHeroProps) {
+  const { t, path } = useI18n();
   return (
     <section
       data-surface="dark"
@@ -40,7 +42,7 @@ export function PageHero({
 
       <PageContainer className="relative z-10 pb-14 pt-7 sm:pb-16 sm:pt-9 lg:pb-20 lg:pt-11">
         <Breadcrumb
-          items={[{ label: 'Ana səhifə', to: '/' }, { label: currentLabel }]}
+          items={[{ label: t.common.home, to: path.home }, { label: currentLabel }]}
         />
 
         <div className="mt-7 grid items-end gap-10 sm:mt-9 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14">
@@ -73,7 +75,7 @@ export function PageHero({
               />
               <div className="flex items-end justify-between">
                 <span className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-white/60">
-                  Bölmə
+                  {t.common.unitLabel}
                 </span>
                 <span className="font-display text-5xl font-extrabold leading-none tracking-[-0.06em] text-white/90">
                   {index}

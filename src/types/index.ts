@@ -116,6 +116,8 @@ export interface InstagramPost {
 
 export interface SeoEntry {
   path: string;
+  locale: 'az' | 'ru';
+  page: 'home' | 'about' | 'programs' | 'instructors' | 'testimonials' | 'exam' | 'contact';
   title: string;
   description: string;
 }

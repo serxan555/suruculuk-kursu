@@ -2,11 +2,11 @@ import { CalendarDays, CircleCheck, Play } from 'lucide-react';
 import { PageContainer } from '../common/PageContainer';
 import { PrimaryButton } from '../common/PrimaryButton';
 import { SecondaryButton } from '../common/SecondaryButton';
+import { useI18n } from '../../i18n';
 import { assetPath } from '../../utils/assetPath';
 
-const heroPoints = ['Nəzəri + praktiki təlim', 'Fərdi yanaşma', 'Çevik dərs qrafiki'];
-
 export function HeroSection() {
+  const { t, path } = useI18n();
   return (
     <section
       data-surface="dark"
@@ -23,7 +23,7 @@ export function HeroSection() {
         src={assetPath('/images/hero-car.webp')}
         width="872"
         height="455"
-        alt="Ağ Ford Fusion yanıb-sönən farlarla Bakı mənzərəsi fonunda yolda hərəkət edir"
+        alt={t.hero.imageAlt}
         fetchPriority="high"
         decoding="async"
         className="hero-media-enter image-mask-left pointer-events-none absolute bottom-0 right-0 hidden h-auto w-[62%] max-w-[1080px] select-none lg:block xl:w-[61%]"
@@ -44,35 +44,35 @@ export function HeroSection() {
               <span className="absolute inline-flex size-full rounded-full bg-neon-400 opacity-50" />
               <span className="relative inline-flex size-2 rounded-full bg-neon-400" />
             </span>
-            SS.555 Sürücülük Dərsləri
+            {t.hero.eyebrow}
           </p>
 
           <h1
             id="hero-heading"
             className="mt-5 font-display text-[clamp(2.35rem,5.5vw,5rem)] font-extrabold leading-[0.99] tracking-[-0.048em] sm:mt-6"
           >
-            <span className="block text-white">Sükan arxasında</span>
+            <span className="block text-white">{t.hero.titleLine1}</span>
             <span className="mt-1 block text-neon-500">
-              özünə güvən<span className="text-white">.</span>
+              {t.hero.titleAccent}<span className="text-white">.</span>
             </span>
           </h1>
 
           <p className="mt-5 max-w-[530px] text-[1.02rem] leading-7 text-navy-100/90 sm:mt-6 sm:text-[1.14rem] sm:leading-8">
-            Peşəkar təlimçilərlə nəzəri və praktiki sürücülük dərsləri.
+            {t.hero.description}
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <PrimaryButton
-              to="/elaqe#qeydiyyat"
+              to={`${path.contact}#qeydiyyat`}
               size="lg"
               icon={<CalendarDays className="size-[19px] shrink-0" strokeWidth={2.2} aria-hidden="true" />}
               iconAfter={false}
               className="sm:min-w-[174px]"
             >
-              Dərsə yazıl
+              {t.hero.cta}
             </PrimaryButton>
             <SecondaryButton
-              to="/telim-proqrami"
+              to={path.programs}
               variant="light"
               icon={
                 <span className="flex size-6 items-center justify-center rounded-full bg-white/10">
@@ -81,12 +81,12 @@ export function HeroSection() {
               }
               className="sm:min-w-[210px]"
             >
-              Proqramla tanış ol
+              {t.hero.secondary}
             </SecondaryButton>
           </div>
 
           <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2.5 text-[0.8rem] font-semibold text-white/70 sm:text-[0.84rem]">
-            {heroPoints.map((point) => (
+            {t.hero.points.map((point) => (
               <li key={point} className="inline-flex items-center gap-1.5">
                 <CircleCheck className="size-4 text-neon-400" strokeWidth={2} aria-hidden="true" />
                 {point}
