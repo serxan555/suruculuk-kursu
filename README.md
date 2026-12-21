@@ -183,7 +183,7 @@ Bu layihədə uydurma biznes məlumatı, qiymət, müddət, rəy və ya reytinq 
 | YouTube dərsləri | `src/data/youtube.ts` — kanaldan seçilmiş 3 video; thumbnail-lər `public/images/youtube/` qovluğundadır |
 | Route meta başlıqları və təsvirləri | `src/data/seo.json` |
 | Instagram fallback qalereyası | `src/data/instagram.ts` və `public/images/` |
-| Loqo | Rəsmi SS.555 loqosu: şəffaf SVG emblem (`public/images/brand/ss555-emblem.svg` — orijinal rənglər, `ss555-emblem-light.svg` — tünd səthlər üçün ağ/qırmızı variant), 1x/2x PNG fallback-lər. `src/components/common/Logo.tsx` `<picture>` ilə SVG + `srcset` istifadə edir; favicon-lar `public/favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png` fayllarındadır |
+| Loqo | Rəsmi SS.555 loqosu: şəffaf SVG emblem (`public/images/brand/ss555-emblem.svg` — boz + brend qırmızısı `#851C00`, `ss555-emblem-light.svg` — tünd səthlər üçün ağ + `#851C00`), 1x/2x PNG fallback-lər. `src/components/common/Logo.tsx` `<picture>` ilə SVG + `srcset` istifadə edir; favicon-lar `public/favicon.svg`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png` fayllarındadır |
 
 ### Instagram feed inteqrasiyası
 
