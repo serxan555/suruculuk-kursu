@@ -332,6 +332,21 @@
   }
 }
 
+@keyframes nav-ripple {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45, 1.55);
+  }
+}
+
+.nav-ripple {
+  animation: nav-ripple 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .page-enter {
   animation: page-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

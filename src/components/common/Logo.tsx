@@ -1,3 +1,4 @@
+import { assetPath } from '../../utils/assetPath';
 import { cn } from '../../utils/cn';
 
 interface LogoProps {
@@ -6,39 +7,33 @@ interface LogoProps {
   markClassName?: string;
 }
 
-/** Müvəqqəti brend işarəsi: xüsusi sükan SVG-si + SS.555 mətn bloku. */
+/** Rəsmi SS.555 emblemi — ağ plitə üzərində, tünd header-də də oxunaqlı. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      fill="none"
-      className={cn('shrink-0', className)}
+    <span
+      className={cn(
+        'inline-flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[0.95rem] bg-white p-[5px] shadow-[0_6px_18px_-8px_rgba(0,0,0,0.55)] ring-1 ring-white/25 sm:size-[54px]',
+        className,
+      )}
       aria-hidden="true"
-      focusable="false"
     >
-      <circle cx="32" cy="33" r="24.5" stroke="currentColor" strokeWidth="4.5" />
-      <circle cx="32" cy="33" r="8" stroke="currentColor" strokeWidth="4.5" />
-      <path
-        d="M11.5 27.2 25 31.2M52.5 27.2 39 31.2M32 41v14.5"
-        stroke="currentColor"
-        strokeWidth="4.5"
-        strokeLinecap="round"
+      <img
+        src={assetPath('/images/brand/ss555-emblem.webp')}
+        alt=""
+        width={480}
+        height={430}
+        draggable={false}
+        decoding="async"
+        className="size-full object-contain select-none"
       />
-      <circle cx="49.5" cy="14.5" r="5.2" fill="#63E600" stroke="#041D3B" strokeWidth="2" />
-    </svg>
+    </span>
   );
 }
 
 export function Logo({ onDark = true, className, markClassName }: LogoProps) {
   return (
     <span className={cn('inline-flex shrink-0 items-center gap-2.5 sm:gap-3.5', className)}>
-      <LogoMark
-        className={cn(
-          'size-10 sm:size-11',
-          onDark ? 'text-white' : 'text-navy-950',
-          markClassName,
-        )}
-      />
+      <LogoMark className={markClassName} />
       <span
         className={cn('h-9 w-px sm:h-10', onDark ? 'bg-white/25' : 'bg-navy-900/15')}
         aria-hidden="true"

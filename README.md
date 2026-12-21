@@ -8,7 +8,7 @@ Hədəf GitHub Pages ünvanı: **https://serxan555.github.io/suruculuk-kursu/**
 
 ![SS.555 ana səhifə — mobil](docs/screenshots/home-mobile.png)
 
-Digər ekran görüntüləri: [Kurs haqqında](docs/screenshots/about-desktop.png), [Təlim proqramı](docs/screenshots/programs-desktop.png), [Təlimçilər](docs/screenshots/instructors-desktop.png), [Rəylər](docs/screenshots/testimonials-desktop.png), [Onlayn imtahan](docs/screenshots/exam-desktop.png), [İmtahan nəticəsi](docs/screenshots/exam-results-desktop.png), [Əlaqə](docs/screenshots/contact-desktop.png), [Qeydiyyat uğuru](docs/screenshots/contact-success-desktop.png).
+Digər ekran görüntüləri: [Kurs haqqında](docs/screenshots/about-desktop.png), [Təlim proqramı](docs/screenshots/programs-desktop.png), [Təlimçilər](docs/screenshots/instructors-desktop.png), [Rəylər](docs/screenshots/testimonials-desktop.png), [Onlayn imtahan](docs/screenshots/exam-desktop.png), [İmtahan nəticəsi](docs/screenshots/exam-results-desktop.png), [Əlaqə](docs/screenshots/contact-desktop.png), [Qeydiyyat uğuru](docs/screenshots/contact-success-desktop.png), [Naviqasiya hover effekti](docs/screenshots/home-nav-hover.png).
 
 ## Xüsusiyyətlər
 
@@ -16,6 +16,10 @@ Digər ekran görüntüləri: [Kurs haqqında](docs/screenshots/about-desktop.pn
 - Referans dizayna söykənən tünd gön / ağ / neon yaşıl dizayn sistemi
 - Ağ Ford Fusion, yanıb-sönən farlar və Bakı mənzərəsi olan hero (referans görüntüdən təmizlənmiş foto hissə)
 - Sticky header, aktiv səhifə indikatoru, klaviatura ilə idarə olunan mobil menyu
+- Rəsmi SS.555 loqosu: emblem header-də, tam loqo footer-də, emblem əsaslı favicon-lar isə brauzer tabında və manifestdə
+- Header naviqasiyasında video referansı əsasında hover/focus effekti: hover olunan bölməyə sürüşən neon “pill”, mətnin decode animasiyası və yumşaq ripple dalğası
+- “Bizi YouTubedən izləyin” bölməsi: rəsmi YouTube kanalından 3 real dərs videosu, “Ətraflı” düyməsi və kanal linki
+- Real əlaqə məlumatları: telefon → WhatsApp, e-poçt, Instagram profili, ünvan → Google Maps; iş saatları bölməsi yoxdur
 - Bütün səhifələrdə sabit WhatsApp əlaqə düyməsi
 - Validasiyalı qeydiyyat formu: məlumatlar serverə yazılmır, WhatsApp-da hazır mesaj kimi açılır
 - Tam frontend-də işləyən nümunə imtahan: 10 sual, 4 variant, geri sayım, əvvəlki/növbəti, nəticə faizi, düzgün/səhv/cavabsız təhlili, filtrlər və yenidən başlama
@@ -110,7 +114,7 @@ src/
   types/                  # TypeScript interfeysləri
   utils/                  # phone, validation, whatsapp, exam, assetPath, cn + unit testlər
   App.tsx, main.tsx, vite-env.d.ts
-public/                   # favicon-lar, OG cover, WebP fotoşəkillər, manifest, redirect/header faylları
+public/                   # favicon-lar, rəsmi loqo (images/brand), OG cover, WebP fotoşəkillər, manifest, redirect/header faylları
 api/instagram.js          # Vercel serverless Instagram feed endpoint-i (token serverdə qalır)
 scripts/                  # statik SEO generatoru və brauzer yoxlama skripti
 .github/workflows/deploy-pages.yml  # GitHub Pages avtomatik deploy
@@ -137,18 +141,20 @@ Düymələr: `PrimaryButton` (neon, əsas hərəkət), `SecondaryButton` (`outli
 
 ## Konfiqurasiya
 
-`.env.production` faylı GitHub Pages ünvanı və base yolu ilə hazır gəlir. Əlaqə məlumatları üçün `.env.example` faylındakı dəyişənləri GitHub repository-sinin Variables bölməsində və ya lokal `.env.local` faylında təyin edin. `.env.local` git-ə əlavə olunmur. `VITE_SITE_URL` və `VITE_BASE_PATH` dəyərlərini yalnız repo adı və ya domen dəyişdikdə `.env.production` daxilində yeniləyin. Boş buraxılan əlaqə məlumatları saytda saxta rəqəm kimi yox, açıq placeholder kimi göstərilir.
+`.env.production` faylı GitHub Pages ünvanı və base yolu ilə hazır gəlir. Real əlaqə məlumatları `src/config/site.ts` daxilində standart dəyərlər kimi saxlanılır; onları dəyişmək üçün GitHub repository-sinin Variables bölməsindən və ya lokal `.env.local` faylından istifadə edin. `.env.local` git-ə əlavə olunmur. `VITE_SITE_URL` və `VITE_BASE_PATH` dəyərlərini yalnız repo adı və ya domen dəyişdikdə `.env.production` daxilində yeniləyin.
 
-| Dəyişən | Təyinat | Boş olduqda davranış |
+| Dəyişən | Təyinat | Standart dəyər |
 | --- | --- | --- |
 | `VITE_SITE_URL` | Saytın tam ictimai ünvanı; repo yolu daxil (canonical, OG, sitemap üçün) | `.env.production`: `https://serxan555.github.io/suruculuk-kursu`; ümumi ehtiyat: `https://ss555.example` |
 | `VITE_BASE_PATH` | Vite-ın asset və marşrut prefiksi | `.env.production`: `/suruculuk-kursu/`; dev-də: `/` |
-| `VITE_WHATSAPP_NUMBER` | WhatsApp nömrəsi, yalnız rəqəmlər, beynəlxalq format | `https://wa.me/?text=...` — mesaj hazır açılır, alıcı seçilir |
-| `VITE_PHONE_NUMBER` | Telefon nömrəsi (`+994...`) | `+994 XX XXX XX XX` placeholder-i, kliklənmir |
-| `VITE_INSTAGRAM_URL` | Rəsmi Instagram profil linki | “Instagram səhifəmiz tezliklə” mesajı |
-| `VITE_GOOGLE_MAPS_EMBED_URL` | Google Maps embed URL-i | Dekorativ xəritə placeholder-i |
-| `VITE_BUSINESS_HOURS` | İş saatları mətni | “İş saatları əlavə olunacaq” |
-| `VITE_ADDRESS` | Ünvan mətni | “Ünvan əlavə olunacaq” |
+| `VITE_WHATSAPP_NUMBER` | WhatsApp nömrəsi, yalnız rəqəmlər, beynəlxalq format | `994703030043` |
+| `VITE_PHONE_NUMBER` | Saytda göstərilən telefon nömrəsi; klikləyəndə WhatsApp açılır | `+994 70 303 00 43` |
+| `VITE_EMAIL` | E-poçt ünvanı; `mailto:` linki yaradır | `ssemedbeyli@gmail.com` |
+| `VITE_INSTAGRAM_URL` | Rəsmi Instagram profil linki | `https://www.instagram.com/suruculuk_dersler_ss.555/` |
+| `VITE_ADDRESS` | Ünvan mətni | `Nizami mall, 1-ci mərtəbə` |
+| `VITE_MAP_URL` | Ünvan və xəritə kartının yönləndiyi Google Maps linki | `https://maps.app.goo.gl/eez3GM2vAcmz1LoY6` |
+| `VITE_YOUTUBE_URL` | Rəsmi YouTube kanalı linki | `https://www.youtube.com/@ss555suruculukkurslari` |
+| `VITE_GOOGLE_MAPS_EMBED_URL` | İstəyə bağlı Google Maps embed URL-i | Boş — xəritə kartı Google Maps linkinə yönləndirir |
 | `VITE_INSTAGRAM_FEED_ENDPOINT` | Feed JSON endpoint-i (məs. `/api/instagram`) | Tematik illüstrativ qalereya |
 
 Build zamanı `VITE_SITE_URL` və `VITE_BASE_PATH` statik HTML fayllarına, asset URL-lərinə, `sitemap.xml` və `robots.txt` fayllarına da yazılır. Ona görə domeni və ya repo adını dəyişdikdən sonra `npm run build` əmrini yenidən işlədin.
@@ -160,7 +166,7 @@ Build zamanı `VITE_SITE_URL` və `VITE_BASE_PATH` statik HTML fayllarına, asse
 - Telefon nömrəsi `+994 XX XXX XX XX`, `0XX XXX XX XX`, `994XXXXXXXXX` formatlarında qəbul edilir və `+994 XX XXX XX XX` kimi formatlanır.
 - Uğurlu göndərmə `window.open("https://wa.me/...")` ilə WhatsApp-ı açır. Məlumat heç bir serverə, bazaya və ya analitikaya göndərilmir.
 - Brauzer popup-u bloklayarsa, uğur mesajındakı ehtiyat link yenidən cəhd etməyə imkan verir. Form məlumatları doldurulmuş şəkildə qalır.
-- Nömrə `VITE_WHATSAPP_NUMBER` ilə təyin olunmayıbsa, `wa.me/?text=...` linki mesajı hazır açır və WhatsApp alıcını seçməyi təklif edir. Canlıya çıxmazdan əvvəl real nömrəni mütləq qeyd edin.
+- WhatsApp nömrəsi standart olaraq `+994 70 303 00 43` (`wa.me/994703030043`) təyin edilib. Saytdakı telefon nömrəsinə, üzən WhatsApp düyməsinə və qeydiyyat formasına klikləyəndə həmin nömrə ilə WhatsApp yazışması açılır.
 - `/elaqe?kurs=praktiki-surus#qeydiyyat` kimi linklər formada kursu əvvəlcədən seçir.
 
 ## Placeholder məlumatlar və məzmunun redaktəsi
@@ -173,10 +179,11 @@ Bu layihədə uydurma biznes məlumatı, qiymət, müddət, rəy və ya reytinq 
 | Tələbə rəyləri | `src/data/testimonials.ts` — yalnız razılıq alınmış real rəyləri əlavə edin. `rating` və `videoUrl` yalnız real məlumat olduqda göstərilir |
 | Proqram kateqoriyası, müddəti, qiyməti | `src/data/programs.ts` — hər proqramın `facts` massivindəki `pending: true` sahələrini real məlumatla əvəz edin |
 | Nümunə imtahan sualları | `src/data/examQuestions.ts` — rəsmi, təsdiqlənmiş sual bankı əldə olunduqda dəyişdirin; “nümunə test” qeydini və izahları yeniləyin |
-| Əlaqə, saatlar, ünvan, xəritə | `.env.local` və ya birbaşa `src/config/site.ts` |
+| Əlaqə, e-poçt, ünvan, xəritə, YouTube | `.env.local`, GitHub Actions Variables və ya birbaşa `src/config/site.ts` |
+| YouTube dərsləri | `src/data/youtube.ts` — kanaldan seçilmiş 3 video; thumbnail-lər `public/images/youtube/` qovluğundadır |
 | Route meta başlıqları və təsvirləri | `src/data/seo.json` |
 | Instagram fallback qalereyası | `src/data/instagram.ts` və `public/images/` |
-| Loqo | `src/components/common/Logo.tsx` — hazırkı sükan SVG-si müvəqqəti brend işarəsidir, rəsmi loqo verildikdə əvəz edin |
+| Loqo | Rəsmi SS.555 loqosu: emblem `public/images/brand/ss555-emblem.webp`, tam lockup `public/images/brand/ss555-logo-full.webp`. Header komponenti `src/components/common/Logo.tsx`, footer isə tam loqonu göstərir. Loqo faylı dəyişəndə bu görüntüləri və favicon-ları yeniləyin |
 
 ### Instagram feed inteqrasiyası
 
@@ -204,23 +211,27 @@ Endpoint əlçatan olmadıqda və ya konfiqurasiya edilmədikdə qalereya yenə 
 - Semantik `header`, `nav`, `main`, `footer`, `section`, `article` elementləri; hər səhifədə bir `h1`.
 - “Məzmuna keç” skip link-i, əsas məzmuna fokus keçidi.
 - Mobil menyu və modal pəncərələr: `role="dialog"`, `aria-modal`, Escape ilə bağlanma, Tab/Shift+Tab fokus dövrü, bağlananda fokusun qaytarılması, arxa plan sürüşməsinin bloklanması.
+- Header naviqasiyası: hover/focus zamanı dekorativ mətn animasiyası ekran oxuyucusundan gizlədilir, linkin əlçatan adı dəyişməz qalır və aktiv səhifədə `aria-current="page"` saxlanılır.
 - Form: `label` əlaqələri, `aria-invalid`, `aria-describedby`, xəta mətnləri, uğur üçün `role="status"`.
 - Test: radio qrupları, klaviatura ilə seçim, `aria-live` sual elanı, `progressbar` atributları, nəticələrə avtomatik fokus.
 - `prefers-reduced-motion` aktiv olduqda animasiyalar və hamar sürüşmə söndürülür.
-- Yoxlama: 7 səhifə + mobil menyu + təlimçi modalı + form uğur halı + imtahan aktiv/nəticə hallarında axe-core (WCAG 2.0/2.1 A/AA) — ciddi və ya kritik pozuntu yoxdur.
+- Yoxlama: 7 səhifə + mobil menyu + naviqasiya hover halı + təlimçi modalı + form uğur halı + imtahan aktiv/nəticə hallarında axe-core (WCAG 2.0/2.1 A/AA) — ciddi və ya kritik pozuntu yoxdur.
 
 ## Yoxlama nəticələri
 
-Son production build üzrə nəticə: **258 / 258 brauzer yoxlaması keçdi** (`/suruculuk-kursu/` alt-yolunda), **25 / 25 unit test keçdi**, 12 səhifə/vəziyyət üzrə axe-core yoxlamasında **0 pozuntu**. Aktual nəticə üçün `verification-output/reports/verification-report.json`, `unit-tests.log` və `verify.log` fayllarına baxın.
+Son production build üzrə nəticə: **281 / 281 brauzer yoxlaması keçdi** (`/suruculuk-kursu/` alt-yolunda), **25 / 25 unit test keçdi**, 13 səhifə/vəziyyət üzrə axe-core yoxlamasında **0 pozuntu**. Aktual nəticə üçün `verification-output/reports/verification-report.json`, `unit-tests.log` və `verify.log` fayllarına baxın.
 
 Yoxlama əhatəsi:
 
 - bütün route-lar üzrə meta, H1, aktiv naviqasiya, linklər, düymələr, şəkillər;
 - 1440, 1024, 768, 390 və 320 px ölçülərində horizontal overflow, əsas məzmun və görünən elementlər;
 - mobil menyunun açılması, linklə naviqasiya, Escape ilə bağlanma, fokus;
+- header naviqasiyasında hover effekti: neon pill-in hərəkəti, decode animasiyası, ripple, klaviatura fokusu və maus çıxdıqdan sonra aktiv bölməyə qayıtma;
 - təlimçi modalı, fokusun qaytarılması, body kilidi;
 - rəy karuseli, real reytinq olmadığı halda reytinq göstərilməməsi;
 - proqram anchor-larının sticky header altında düzgün açılması;
+- YouTube bölməsi: 3 real dərs kartı, thumbnail-lər, “Ətraflı” düyməsinin kanala yönlənməsi;
+- əlaqə məlumatları: telefon → WhatsApp (`994703030043`), e-poçt, Instagram, ünvan/xəritə → Google Maps və iş saatlarının olmaması;
 - qeydiyyat formunun boş/yanlış/düzgün halları, prefilled kurs, telefon formatı, WhatsApp linkinin tərkibi, serverə məlumat getməməsi;
 - imtahanın başlaması, cavab seçimi, naviqasiya, erkən bitirmə dialoqu, nəticə hesablanması, filtrlər, yenidən başlama və 100% nəticə ssenarisi;
 - 404 statusu, statik HTML metadata-sı, sitemap və robots.txt.
@@ -255,7 +266,7 @@ Layihədə artıq aşağıdakılar hazırdır:
 4. **Actions** tabında “Deploy to GitHub Pages” workflow-unun tamamlanmasını gözləyin. Deploy bitdikdən sonra sayt **https://serxan555.github.io/suruculuk-kursu/** ünvanında açılır.
 5. İstəyə bağlı olaraq **Settings → Secrets and variables → Actions → Variables** bölməsində bu dəyişənləri əlavə edin:
 
-   `VITE_WHATSAPP_NUMBER`, `VITE_PHONE_NUMBER`, `VITE_INSTAGRAM_URL`, `VITE_GOOGLE_MAPS_EMBED_URL`, `VITE_BUSINESS_HOURS`, `VITE_ADDRESS`, `VITE_INSTAGRAM_FEED_ENDPOINT`.
+   `VITE_WHATSAPP_NUMBER`, `VITE_PHONE_NUMBER`, `VITE_EMAIL`, `VITE_INSTAGRAM_URL`, `VITE_MAP_URL`, `VITE_YOUTUBE_URL`, `VITE_ADDRESS`, `VITE_GOOGLE_MAPS_EMBED_URL`, `VITE_INSTAGRAM_FEED_ENDPOINT`.
 
    Hər dəyişiklikdən sonra Actions tabından workflow-u yenidən işə salın və ya yeni commit push edin.
 
@@ -283,7 +294,7 @@ npm run preview
 | Onlayn imtahan, karusel, modal, mobil menyu | İşləyir: tam frontend |
 | SEO meta, sitemap, robots.txt | İşləyir: build zamanı statik yaradılır |
 | Instagram feed serverless endpoint | GitHub Pages-də işləmir; fallback qalereya işləyir. Real feed üçün endpoint-i başqa serverless mühitdə yerləşdirin |
-| Google Maps embed, WhatsApp, Instagram linkləri | İşləyir: xarici link/iframe kimi |
+| Google Maps, WhatsApp, e-poçt, Instagram, YouTube dərsləri | İşləyir: xarici link/iframe kimi |
 
 ## Alternativ hostinq
 
@@ -305,6 +316,8 @@ npm run preview
 ## Foto və lisenziya qeydləri
 
 - **Hero və Open Graph görüntüsü**: istifadəçi tərəfindən təqdim edilmiş referans dizayn ekran görüntüsündən hazırlanmışdır; mətn hissəsi kənarlaşdırılıb, avtomobil, Bakı mənzərəsi və işıqlar saxlanılıb. Layihə sahibinin bu görüntüdən istifadə hüququna malik olduğu nəzərdə tutulur.
+- **Rəsmi SS.555 loqosu**: layihə sahibi tərəfindən təqdim edilmişdir; header/footer və favicon-larda həmin loqodan hazırlanmış emblem və tam lockup istifadə olunur.
+- **YouTube dərs thumbnailləri**: SS.555-ın rəsmi YouTube kanalından (`@ss555suruculukkurslari`) götürülmüş real video şəkilləridir; videolar `fKL3GGVokjc`, `ctO1G1zDqBk` və `x7BWdeFAusk` ID-ləri ilə bağlanır.
 - **Pexels** (Pexels License — https://www.pexels.com/license/): foto ID-ləri 6817008, 19477337, 29402560, 7718755, 35865324, 36765684, 8199166. Saytda “illüstrativ görüntü” və ya “nümunə vizual” kimi açıq işarələniblər.
 - **Unsplash** (Unsplash License — https://unsplash.com/license): `photo-1762097359744-061e6282c656` (qalereyada illüstrativ kadr).
 - **Şriftlər**: Manrope və Plus Jakarta Sans — SIL Open Font License; Fontsource vasitəsilə lokal yerləşdirilib.
@@ -317,12 +330,12 @@ Bütün illüstrativ fotoşəkilləri canlıya çıxmazdan əvvəl kursun real f
 - [ ] GitHub repository `serxan555/suruculuk-kursu` adı ilə yaradılıb, `Settings → Pages → Source: GitHub Actions` seçilib və workflow uğurla tamamlanıb.
 - [ ] Sayt `https://serxan555.github.io/suruculuk-kursu/` ünvanında açılır; dərin linkdə refresh (məsələn `/telim-proqrami`) işləyir.
 - [ ] İstifadəçi/org və ya repo adı fərqlidirsə, `.env.production` və workflow-dakı URL/base dəyərləri yenilənib.
-- [ ] Real telefon nömrəsi və WhatsApp nömrəsi əlavə edilib.
-- [ ] İş saatları, ünvan, Google Maps embed URL-i və Instagram profili daxil edilib.
+- [x] Real telefon/WhatsApp nömrəsi, e-poçt, Instagram, ünvan, Google Maps linki və YouTube kanalı tətbiq olunub.
+- [ ] YouTube kanalındakı dərslər yeniləndikcə `src/data/youtube.ts` siyahısı aktuallaşdırılıb.
 - [ ] Təlimçi məlumatları/fotoşəkilləri və proqram kateqoriya/müddət/qiymət dəyərləri doldurulub.
 - [ ] Real, razılıq alınmış rəylər və video rəylər əlavə edilib (və ya bölmənin placeholder vəziyyəti saxlanılıb).
 - [ ] Nümunə imtahan sualları rəsmi sual bankı ilə əvəz edilib və ya nümunə qeydi saxlanılıb.
 - [ ] İllüstrativ fotoşəkillər real kurs fotoşəkilləri ilə əvəz edilib.
-- [ ] Rəsmi loqo təqdim olunubsa, müvəqqəti sükan işarəsi dəyişdirilib.
+- [x] Rəsmi SS.555 loqosu header/footer-də və favicon-larda tətbiq olunub.
 - [ ] Formun WhatsApp-a yönləndirdiyi real cihazda yoxlanılıb.
-- [ ] `npm run build`, `npm test` və `npm run verify:ui` uğurla tamamlanıb.
+- [x] `npm run build`, `npm test` və `npm run verify:ui` uğurla tamamlanıb.

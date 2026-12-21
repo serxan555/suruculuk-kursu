@@ -1,9 +1,12 @@
-import { MapPin } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import { siteConfig } from '../../config/site';
 
-/** Google Maps embed URL-si konfiqurasiya olunmayanda göstərilən dekorativ xəritə yer tutucusu. */
+/**
+ * Google Maps embed URL-si varsa, xəritəni göstərir.
+ * Əks halda dekorativ xəritə kartı bütövlükdə Google Maps linkinə yönləndirir.
+ */
 export function MapPlaceholder() {
-  const { mapEmbedUrl, address } = siteConfig.contact;
+  const { mapEmbedUrl, address, mapUrl } = siteConfig.contact;
 
   if (mapEmbedUrl) {
     return (
@@ -21,7 +24,12 @@ export function MapPlaceholder() {
   }
 
   return (
-    <div className="relative min-h-[250px] overflow-hidden rounded-[1.75rem] border border-navy-900/[0.08] bg-[#eaf2fa] shadow-soft">
+    <a
+      href={mapUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group relative block min-h-[250px] overflow-hidden rounded-[1.75rem] border border-navy-900/[0.08] bg-[#eaf2fa] shadow-soft transition duration-300 hover:border-navy-900/20 hover:shadow-card"
+    >
       <svg
         viewBox="0 0 640 360"
         preserveAspectRatio="xMidYMid slice"
@@ -47,7 +55,7 @@ export function MapPlaceholder() {
       </svg>
       <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-navy-950/[0.08]" aria-hidden="true" />
       <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1.5 text-[0.61rem] font-extrabold uppercase tracking-[0.13em] text-navy-700 shadow-soft backdrop-blur-sm">
-        Xəritə placeholder
+        Google Maps
       </span>
       <div className="absolute left-1/2 top-[44%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
         <span className="relative flex size-12 items-center justify-center rounded-full bg-neon-500 text-navy-950 shadow-glow ring-4 ring-white">
@@ -59,13 +67,18 @@ export function MapPlaceholder() {
         </span>
         <div className="mt-4 w-[240px] rounded-2xl border border-white/70 bg-white/95 px-4 py-3 text-center shadow-card backdrop-blur-sm sm:w-[270px]">
           <p className="font-display text-[0.86rem] font-extrabold text-navy-950">
-            Google Maps ünvanı
+            {address || 'SS.555 ünvanı'}
           </p>
-          <p className="mt-1 text-[0.76rem] leading-5 text-muted">
-            {address || 'Ünvan əlavə edildikdən sonra xəritə burada göstəriləcək.'}
-          </p>
+          <span className="mt-2 inline-flex items-center gap-1.5 font-display text-[0.78rem] font-extrabold text-navy-800">
+            Xəritədə aç
+            <ArrowUpRight
+              className="size-3.5 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              strokeWidth={2.2}
+              aria-hidden="true"
+            />
+          </span>
         </div>
       </div>
-    </div>
+    </a>
   );
 }

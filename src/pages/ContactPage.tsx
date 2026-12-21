@@ -1,6 +1,6 @@
 import {
   ArrowUpRight,
-  Clock3,
+  Mail,
   MapPin,
   Phone,
   Send,
@@ -108,11 +108,11 @@ export default function ContactPage() {
                 </p>
                 <h2 className="mt-3 font-display text-[clamp(1.85rem,3.2vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.04em] text-navy-950">
                   Sualınız var?{' '}
-                  <span className="text-navy-700">Yazın və ya zəng edin.</span>
+                  <span className="text-navy-700">Birbaşa bizimlə əlaqə saxlayın.</span>
                 </h2>
                 <p className="mt-3 max-w-[480px] text-[0.94rem] leading-7 text-muted">
-                  Müraciətinizi WhatsApp ilə göndərə, telefonla əlaqə saxlaya və ya formu
-                  doldura bilərsiniz.
+                  Müraciətinizi WhatsApp ilə göndərə, e-poçt yaza və ya formu doldura
+                  bilərsiniz.
                 </p>
               </div>
 
@@ -156,24 +156,41 @@ export default function ContactPage() {
                   </span>
                   <div className="min-w-0">
                     <h3 className="font-display text-[1.02rem] font-extrabold tracking-[-0.02em] text-navy-950">
-                      Telefonla əlaqə
+                      Telefon / WhatsApp
                     </h3>
-                    {contact.phoneHref ? (
-                      <a
-                        href={contact.phoneHref}
-                        className="link-underline mt-1.5 inline-block rounded-sm font-display text-[1.05rem] font-extrabold text-navy-950"
-                      >
-                        {contact.phoneNumber}
-                      </a>
-                    ) : (
-                      <p className="mt-1.5 font-display text-[1.02rem] font-extrabold tracking-[-0.01em] text-navy-600">
-                        +994 XX XXX XX XX
-                      </p>
-                    )}
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline mt-1.5 inline-flex items-center gap-2 rounded-sm font-display text-[1.06rem] font-extrabold text-navy-950"
+                    >
+                      {contact.phoneNumber}
+                      <WhatsAppIcon className="size-[17px] text-[#1f9d55]" />
+                    </a>
                     <p className="mt-1.5 text-[0.82rem] leading-6 text-muted">
-                      {contact.phoneHref
-                        ? 'İş saatları daxilində zəng edə bilərsiniz.'
-                        : 'Telefon nömrəsi əlavə olunduqdan sonra burada göstəriləcək.'}
+                      Nömrəyə klikləyəndə WhatsApp-da yazışma açılır.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-[1.5rem] border border-navy-900/[0.07] bg-white p-5 shadow-soft sm:p-6">
+                <div className="flex items-start gap-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-navy-50 text-navy-900">
+                    <Mail className="size-5" strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-[1.02rem] font-extrabold tracking-[-0.02em] text-navy-950">
+                      E-poçt
+                    </h3>
+                    <a
+                      href={`mailto:${contact.email}`}
+                      className="link-underline mt-1.5 inline-block break-all rounded-sm font-display text-[0.98rem] font-extrabold text-navy-950"
+                    >
+                      {contact.email}
+                    </a>
+                    <p className="mt-1.5 text-[0.82rem] leading-6 text-muted">
+                      Suallarınızı e-poçtla da göndərə bilərsiniz.
                     </p>
                   </div>
                 </div>
@@ -193,9 +210,9 @@ export default function ContactPage() {
                         href={contact.instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="link-underline mt-1.5 inline-flex items-center gap-1.5 rounded-sm text-[0.86rem] font-extrabold text-navy-900"
+                        className="link-underline mt-1.5 inline-flex items-center gap-1.5 rounded-sm font-display text-[0.92rem] font-extrabold text-navy-950"
                       >
-                        SS.555 səhifəsinə keç
+                        {contact.instagramHandle}
                         <ArrowUpRight className="size-3.5" aria-hidden="true" />
                       </a>
                     ) : (
@@ -203,30 +220,43 @@ export default function ContactPage() {
                         Instagram səhifəmiz əlavə olunacaq.
                       </p>
                     )}
+                    {contact.instagramUrl && (
+                      <p className="mt-1.5 text-[0.82rem] leading-6 text-muted">
+                        Gündəlik paylaşımlar və yeni dərslər üçün bizi izləyin.
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-[1.35rem] border border-navy-900/[0.07] bg-white p-4">
-                  <div className="flex items-center gap-2 text-[0.68rem] font-extrabold uppercase tracking-[0.13em] text-muted">
-                    <Clock3 className="size-3.5 text-navy-700" aria-hidden="true" />
-                    İş saatları
+              <a
+                href={contact.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block rounded-[1.5rem] border border-navy-900/[0.07] bg-white p-5 shadow-soft transition duration-300 hover:border-navy-900/20 hover:shadow-card sm:p-6"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-navy-50 text-navy-900 transition duration-300 group-hover:bg-neon-500 group-hover:text-navy-950">
+                    <MapPin className="size-5" strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-[1.02rem] font-extrabold tracking-[-0.02em] text-navy-950">
+                      Ünvan
+                    </h3>
+                    <p className="mt-1.5 font-display text-[1rem] font-extrabold leading-6 text-navy-950">
+                      {contact.address}
+                    </p>
+                    <span className="mt-2 inline-flex items-center gap-1.5 font-display text-[0.8rem] font-extrabold text-navy-700">
+                      Google Maps-də aç
+                      <ArrowUpRight
+                        className="size-4 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        strokeWidth={2.2}
+                        aria-hidden="true"
+                      />
+                    </span>
                   </div>
-                  <p className="mt-2 text-[0.86rem] font-bold leading-6 text-navy-950">
-                    {contact.businessHours || 'İş saatları əlavə olunacaq'}
-                  </p>
                 </div>
-                <div className="rounded-[1.35rem] border border-navy-900/[0.07] bg-white p-4">
-                  <div className="flex items-center gap-2 text-[0.68rem] font-extrabold uppercase tracking-[0.13em] text-muted">
-                    <MapPin className="size-3.5 text-navy-700" aria-hidden="true" />
-                    Ünvan
-                  </div>
-                  <p className="mt-2 text-[0.86rem] font-bold leading-6 text-navy-950">
-                    {contact.address || 'Ünvan əlavə olunacaq'}
-                  </p>
-                </div>
-              </div>
+              </a>
 
               <MapPlaceholder />
             </div>

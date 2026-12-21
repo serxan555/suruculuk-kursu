@@ -1,16 +1,18 @@
-import { Clock3, MapPin, Phone, Send } from 'lucide-react';
+import { Mail, MapPin, Phone, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { footerProgramLinks, mainNav } from '../../config/navigation';
 import { siteConfig } from '../../config/site';
+import { assetPath } from '../../utils/assetPath';
 import { buildWhatsAppUrl, whatsappMessages } from '../../utils/whatsapp';
-import { Logo } from '../common/Logo';
 import { PageContainer } from '../common/PageContainer';
 import { WhatsAppIcon } from '../common/WhatsAppIcon';
 import { InstagramIcon } from '../common/InstagramIcon';
+import { YouTubeIcon } from '../common/YouTubeIcon';
 
 export function Footer() {
   const year = new Date().getFullYear();
   const { contact } = siteConfig;
+  const whatsappUrl = buildWhatsAppUrl(whatsappMessages.general);
 
   return (
     <footer data-surface="dark" className="relative overflow-hidden bg-navy-950 text-white">
@@ -25,8 +27,19 @@ export function Footer() {
       <PageContainer className="relative z-10 pb-8 pt-16 lg:pb-9 lg:pt-20">
         <div className="grid gap-11 lg:grid-cols-[1.35fr_0.72fr_0.95fr_1.05fr] lg:gap-10 xl:gap-16">
           <div className="max-w-[340px]">
-            <Link to="/" className="inline-flex rounded-2xl">
-              <Logo />
+            <Link
+              to="/"
+              className="inline-flex rounded-[1.5rem] bg-white p-3 shadow-[0_16px_34px_-20px_rgba(0,0,0,0.7)] transition duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+            >
+              <img
+                src={assetPath('/images/brand/ss555-logo-full.webp')}
+                alt="SS.555 DRİVİNG COURSE — ana səhifə"
+                width={512}
+                height={600}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-[118px] select-none sm:w-[128px]"
+              />
             </Link>
             <p className="mt-6 text-[0.93rem] leading-7 text-navy-100/70">
               Nəzəri hazırlıq, praktiki sürüş və imtahana hazırlıq. Məqsədimiz sadəcə imtahandan
@@ -34,7 +47,7 @@ export function Footer() {
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
-                href={buildWhatsAppUrl(whatsappMessages.general)}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp ilə əlaqə saxlayın"
@@ -51,6 +64,17 @@ export function Footer() {
                   className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-neon-400/50 hover:bg-neon-400/10 hover:text-neon-300"
                 >
                   <InstagramIcon className="size-5" />
+                </a>
+              )}
+              {contact.youtubeUrl && (
+                <a
+                  href={contact.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="SS.555-in YouTube kanalı"
+                  className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-[#ff4b4b]/60 hover:bg-[#ff1f1f]/10 hover:text-[#ff8d8d]"
+                >
+                  <YouTubeIcon className="size-5" />
                 </a>
               )}
             </div>
@@ -99,29 +123,37 @@ export function Footer() {
             <ul className="mt-5 space-y-4 text-[0.88rem] leading-6 text-navy-100/75">
               <li className="flex gap-3">
                 <Phone className="mt-0.5 size-4 shrink-0 text-neon-400" aria-hidden="true" />
-                {contact.phoneHref ? (
-                  <a href={contact.phoneHref} className="link-underline rounded-sm font-semibold hover:text-white">
-                    {contact.phoneNumber}
-                  </a>
-                ) : (
-                  <span className="text-white/65">Telefon nömrəsi əlavə olunacaq</span>
-                )}
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline rounded-sm font-semibold hover:text-white"
+                >
+                  {contact.phoneNumber}
+                  <span className="mt-0.5 block text-[0.72rem] font-medium text-white/55 no-underline">
+                    WhatsApp ilə yaz
+                  </span>
+                </a>
+              </li>
+              <li className="flex gap-3">
+                <Mail className="mt-0.5 size-4 shrink-0 text-neon-400" aria-hidden="true" />
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="link-underline break-all rounded-sm font-semibold hover:text-white"
+                >
+                  {contact.email}
+                </a>
               </li>
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-neon-400" aria-hidden="true" />
-                {contact.address ? (
-                  <span>{contact.address}</span>
-                ) : (
-                  <span className="text-white/65">Ünvan əlavə olunacaq</span>
-                )}
-              </li>
-              <li className="flex gap-3">
-                <Clock3 className="mt-0.5 size-4 shrink-0 text-neon-400" aria-hidden="true" />
-                {contact.businessHours ? (
-                  <span>{contact.businessHours}</span>
-                ) : (
-                  <span className="text-white/65">İş saatları əlavə olunacaq</span>
-                )}
+                <a
+                  href={contact.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline rounded-sm font-semibold hover:text-white"
+                >
+                  {contact.address}
+                </a>
               </li>
             </ul>
             <Link

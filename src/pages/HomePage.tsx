@@ -9,6 +9,7 @@ import { FeaturedInstructor } from '../components/home/FeaturedInstructor';
 import { HeroSection } from '../components/home/HeroSection';
 import { InstagramGallery } from '../components/home/InstagramGallery';
 import { WhyChooseSection } from '../components/home/WhyChooseSection';
+import { YouTubeLessonsSection } from '../components/home/YouTubeLessonsSection';
 import { TestimonialCarousel } from '../components/testimonials/TestimonialCarousel';
 
 export default function HomePage() {
@@ -103,7 +104,8 @@ export default function HomePage() {
       </section>
 
       <InstagramGallery />
-      <CtaBand className="bg-surface pb-20 pt-4 lg:pb-24" />
+      <YouTubeLessonsSection />
+      <CtaBand className="bg-surface pb-20 pt-0 lg:pb-24" />
     </div>
   );
 }

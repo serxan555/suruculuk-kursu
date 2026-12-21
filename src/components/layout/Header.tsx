@@ -8,6 +8,7 @@ import { cn } from '../../utils/cn';
 import { Logo } from '../common/Logo';
 import { PageContainer } from '../common/PageContainer';
 import { PrimaryButton } from '../common/PrimaryButton';
+import { DesktopNav } from './DesktopNav';
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -39,34 +40,7 @@ export function Header() {
             <Logo />
           </Link>
 
-          <nav aria-label="Əsas naviqasiya" className="hidden items-center lg:flex lg:gap-x-2 xl:gap-x-5">
-            {mainNav.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  cn(
-                    'relative rounded-md px-2 py-2 text-[0.79rem] font-bold whitespace-nowrap transition-colors duration-200 xl:px-2.5 xl:text-[0.875rem]',
-                    isActive ? 'text-neon-400' : 'text-white/78 hover:text-white',
-                  )
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    {item.label}
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'absolute inset-x-2 -bottom-[3px] h-[2.5px] rounded-full bg-neon-400 transition-all duration-300 xl:inset-x-2.5',
-                        isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0',
-                      )}
-                    />
-                  </>
-                )}
-              </NavLink>
-            ))}
-          </nav>
+          <DesktopNav />
 
           <div className="flex items-center gap-2.5">
             <div className="hidden lg:flex">

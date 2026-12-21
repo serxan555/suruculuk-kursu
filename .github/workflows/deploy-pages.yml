@@ -38,9 +38,11 @@ jobs:
           # İstəyə bağlı: Repository → Settings → Secrets and variables → Actions → Variables
           VITE_WHATSAPP_NUMBER: ${{ vars.VITE_WHATSAPP_NUMBER }}
           VITE_PHONE_NUMBER: ${{ vars.VITE_PHONE_NUMBER }}
+          VITE_EMAIL: ${{ vars.VITE_EMAIL }}
           VITE_INSTAGRAM_URL: ${{ vars.VITE_INSTAGRAM_URL }}
+          VITE_MAP_URL: ${{ vars.VITE_MAP_URL }}
+          VITE_YOUTUBE_URL: ${{ vars.VITE_YOUTUBE_URL }}
           VITE_GOOGLE_MAPS_EMBED_URL: ${{ vars.VITE_GOOGLE_MAPS_EMBED_URL }}
-          VITE_BUSINESS_HOURS: ${{ vars.VITE_BUSINESS_HOURS }}
           VITE_ADDRESS: ${{ vars.VITE_ADDRESS }}
           VITE_INSTAGRAM_FEED_ENDPOINT: ${{ vars.VITE_INSTAGRAM_FEED_ENDPOINT }}
         run: npm run build

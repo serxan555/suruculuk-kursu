@@ -184,6 +184,11 @@ async function scrollThroughPage(page) {
     }
     window.scrollTo(0, document.body.scrollHeight);
     await new Promise((resolve) => setTimeout(resolve, 180));
+    // Lazy şəkilləri etibarlı yükləmək üçün hər birini görünüş sahəsinə gətir.
+    for (const image of document.querySelectorAll('img[loading="lazy"]')) {
+      image.scrollIntoView({ block: 'center', behavior: 'instant' });
+      await new Promise((resolve) => setTimeout(resolve, 70));
+    }
     window.scrollTo(0, 0);
   });
   await page.waitForTimeout(250);
@@ -309,7 +314,9 @@ for (const route of routes) {
   if (route.activeNav) {
     const activeText = await desktopPage
       .locator('nav[aria-label="Əsas naviqasiya"] a[aria-current="page"]')
-      .allTextContents();
+      .evaluateAll((elements) =>
+        elements.map((element) => element.getAttribute('data-nav-item') || ''),
+      );
     check(
       `Aktiv naviqasiya göstəricisi (${slug})`,
       activeText.length === 1 && activeText[0].trim() === route.activeNav,
@@ -325,7 +332,14 @@ for (const route of routes) {
   const links = await desktopPage.evaluate(() =>
     Array.from(document.querySelectorAll('a[href]')).map((anchor) => ({
       href: anchor.getAttribute('href') || '',
-      label: (anchor.getAttribute('aria-label') || anchor.textContent || '').trim(),
+      label: (
+        anchor.getAttribute('aria-label') ||
+        anchor.textContent ||
+        Array.from(anchor.querySelectorAll('img'))
+          .map((image) => image.alt)
+          .join(' ') ||
+        ''
+      ).trim(),
     })),
   );
   const unnamedLinks = links.filter((link) => !link.label);
@@ -546,6 +560,189 @@ for (const viewport of viewports) {
 }
 
 // ---------------------------------------------------------------------------
+// 4b) Header naviqasiyası: video referansındakı hover effekti
+// ---------------------------------------------------------------------------
+{
+  const motionContext = await browser.newContext({
+    ...commonContextOptions,
+    reducedMotion: 'no-preference',
+    viewport: { width: 1440, height: 1000 },
+  });
+  const page = await motionContext.newPage();
+  page.setDefaultTimeout(15000);
+  const errors = [];
+  await attachErrorListeners(page, errors);
+  await loadRoute(page, '/');
+
+  const centering = (pillBox, linkBox) =>
+    Boolean(
+      pillBox &&
+        linkBox &&
+        Math.abs(pillBox.x + pillBox.width / 2 - (linkBox.x + linkBox.width / 2)) < 3 &&
+        Math.abs(pillBox.y + pillBox.height / 2 - (linkBox.y + linkBox.height / 2)) < 3,
+    );
+  const pillLocator = page.locator('[data-testid="nav-pill"]');
+  const hoverLink = page.locator('[data-nav-item="Təlim proqramı"]');
+  const homeLink = page.locator('[data-nav-item="Ana səhifə"]');
+
+  await page.waitForTimeout(500);
+  check(
+    'Naviqasiya pill-i ilkin olaraq aktiv səhifədədir',
+    centering(await pillLocator.boundingBox(), await homeLink.boundingBox()),
+  );
+
+  await hoverLink.hover();
+  await page.waitForTimeout(100);
+  const midText = await hoverLink.evaluate(
+    (element) => element.querySelector('span.absolute')?.textContent?.trim() ?? '',
+  );
+  await page.waitForTimeout(650);
+  const finalText = await hoverLink.evaluate(
+    (element) => element.querySelector('span.absolute')?.textContent?.trim() ?? '',
+  );
+  check(
+    'Hover zamanı mətn decode animasiyası ilə açılır',
+    midText !== 'Təlim proqramı' && finalText === 'Təlim proqramı',
+    `mid="${midText}" → final="${finalText}"`,
+  );
+  check(
+    'Hover zamanı neon pill hover olunan bölməyə sürüşür',
+    centering(await pillLocator.boundingBox(), await hoverLink.boundingBox()),
+  );
+  check(
+    'Hover effekti aktiv səhifə göstəricisini silmir',
+    (await page.locator('nav[aria-label="Əsas naviqasiya"] a[aria-current="page"]').getAttribute('data-nav-item')) === 'Ana səhifə',
+  );
+  check(
+    'Hover zamanı ripple/dalğa elementi yaradılır',
+    (await page.locator('.nav-ripple').count()) === 1,
+  );
+  await page.screenshot({
+    path: path.join(outputDir, 'desktop', 'home-nav-hover.png'),
+    fullPage: false,
+  });
+  await runAxe(page, 'state-nav-hover');
+
+  await page.mouse.move(720, 480);
+  await page.waitForTimeout(700);
+  check(
+    'Maus naviqasiyadan çıxdıqda pill aktiv bölməyə qayıdır',
+    centering(await pillLocator.boundingBox(), await homeLink.boundingBox()),
+  );
+  check(
+    'Maus çıxdıqdan sonra mətn öz son formasındadır',
+    (await hoverLink.evaluate((element) => element.querySelector('span.absolute')?.textContent?.trim())) === 'Təlim proqramı',
+  );
+
+  await hoverLink.focus();
+  await page.waitForTimeout(650);
+  check(
+    'Klaviatura fokusu da hover effektini işə salır',
+    centering(await pillLocator.boundingBox(), await hoverLink.boundingBox()),
+  );
+  check('Hover interaksiyasında konsol xətası yoxdur', errors.length === 0, errors.slice(0, 2).join(' || '));
+  await motionContext.close();
+}
+
+// ---------------------------------------------------------------------------
+// 4c) YouTube dərsləri və real əlaqə məlumatları
+// ---------------------------------------------------------------------------
+{
+  const page = await desktopContext.newPage();
+  page.setDefaultTimeout(15000);
+  const errors = [];
+  await attachErrorListeners(page, errors);
+  await loadRoute(page, '/');
+
+  const youtubeHeading = page.getByRole('heading', { name: /Bizi YouTubedən izləyin/ });
+  await youtubeHeading.scrollIntoViewIfNeeded();
+  await page
+    .waitForFunction(
+      () =>
+        Array.from(document.querySelectorAll('#youtube-dersleri img')).every(
+          (image) => image.complete && image.naturalWidth > 0,
+        ),
+      null,
+      { timeout: 5000 },
+    )
+    .catch(() => {});
+  check('YouTube dərsləri bölməsi mövcuddur', await youtubeHeading.isVisible());
+  const lessonLinks = page.locator('#youtube-dersleri a[href^="https://www.youtube.com/watch?v="]');
+  check('YouTube bölməsində 3 real dərs kartı var', (await lessonLinks.count()) === 3);
+  const lessonHrefs = await lessonLinks.evaluateAll((elements) =>
+    elements.map((element) => element.getAttribute('href')),
+  );
+  check(
+    'YouTube dərs linkləri kanaldan seçilmiş real videolardır',
+    lessonHrefs.includes('https://www.youtube.com/watch?v=fKL3GGVokjc') &&
+      lessonHrefs.includes('https://www.youtube.com/watch?v=ctO1G1zDqBk') &&
+      lessonHrefs.includes('https://www.youtube.com/watch?v=x7BWdeFAusk'),
+    lessonHrefs.join(', '),
+  );
+  const youtubeThumbnails = await page.locator('#youtube-dersleri img').evaluateAll((images) =>
+    images.map((image) => ({ src: image.getAttribute('src') || '', loaded: image.complete && image.naturalWidth > 0 })),
+  );
+  check(
+    'YouTube dərs thumbnail-ləri yüklənir',
+    youtubeThumbnails.length === 3 &&
+      youtubeThumbnails.every((image) => image.src.includes('/images/youtube/') && image.loaded),
+    youtubeThumbnails.map((image) => `${image.src}:${image.loaded}`).join(', '),
+  );
+  const moreButton = page.getByRole('link', { name: 'Ətraflı — YouTube kanalına keç' });
+  const moreHref = await moreButton.getAttribute('href');
+  check(
+    'YouTube “Ətraflı” düyməsi kanal ünvanına yönləndirir',
+    moreHref === 'https://www.youtube.com/@ss555suruculukkurslari' &&
+      (await moreButton.getAttribute('target')) === '_blank',
+  );
+  check(
+    'YouTube kanal linki footer-də də mövcuddur',
+    (await page.locator('footer a[href="https://www.youtube.com/@ss555suruculukkurslari"]').count()) === 1,
+  );
+
+  await loadRoute(page, '/elaqe');
+  const contactInfo = await page.evaluate(() => {
+    const hrefs = (selector) =>
+      Array.from(document.querySelectorAll(selector)).map((element) => element.getAttribute('href') || '');
+    return {
+      text: document.body.innerText,
+      whatsapp: hrefs('a[href^="https://wa.me/"]'),
+      mail: hrefs('a[href^="mailto:"]'),
+      instagram: hrefs('a[href*="instagram.com/suruculuk_dersler_ss.555"]'),
+      maps: hrefs('a[href*="maps.app.goo.gl/eez3GM2vAcmz1LoY6"]'),
+    };
+  });
+  check(
+    'Telefon nömrəsi göstərilir və WhatsApp-a yönləndirir',
+    contactInfo.text.includes('+994 70 303 00 43') &&
+      contactInfo.whatsapp.some((href) => href.includes('wa.me/994703030043')),
+  );
+  check(
+    'E-poçt ünvanı göstərilir və mailto linki işləyir',
+    contactInfo.text.includes('ssemedbeyli@gmail.com') &&
+      contactInfo.mail.includes('mailto:ssemedbeyli@gmail.com'),
+  );
+  check(
+    'Instagram linki rəsmi profilə yönləndirir',
+    contactInfo.instagram.length > 0 &&
+      contactInfo.instagram.every((href) =>
+        href.startsWith('https://www.instagram.com/suruculuk_dersler_ss.555/'),
+      ) &&
+      contactInfo.text.includes('@suruculuk_dersler_ss.555'),
+  );
+  check(
+    'Ünvan göstərilir, ünvan və xəritə Google Maps-ə yönləndirir',
+    contactInfo.text.includes('Nizami mall, 1-ci mərtəbə') &&
+      contactInfo.maps.length >= 3 &&
+      contactInfo.maps.every((href) => href === 'https://maps.app.goo.gl/eez3GM2vAcmz1LoY6'),
+    `maps links: ${contactInfo.maps.length}`,
+  );
+  check('İş saatları bölməsi saytdan silinib', !contactInfo.text.includes('İş saatları'));
+  check('Kontakt/YouTube konsol xətası yoxdur', errors.length === 0, errors.slice(0, 2).join(' || '));
+  await page.close();
+}
+
+// ---------------------------------------------------------------------------
 // 5) Qeydiyyat formu
 // ---------------------------------------------------------------------------
 {
@@ -734,13 +931,23 @@ for (const viewport of viewports) {
   check(
     'Build asset URL-ləri base yolu ilə uyğundur',
     homeHtml.includes(`${basePrefix}/assets/`) &&
-      homeHtml.includes(`${basePrefix}/favicon.svg`) &&
+      homeHtml.includes(`${basePrefix}/favicon.ico`) &&
+      homeHtml.includes(`${basePrefix}/favicon-32.png`) &&
       homeHtml.includes(`${basePrefix}/site.webmanifest`),
     `basePrefix=${basePrefix || '/'}`,
   );
   check(
     'Statik OG image URL-i ictimai site URL-i ilə uyğundur',
     homeHtml.includes('property="og:image" content="' + publicSiteUrl + '/images/og-cover.jpg"'),
+  );
+  const manifestResponse = await fetch(siteUrl + '/site.webmanifest');
+  const manifest = await manifestResponse.json();
+  check(
+    'Rəsmi loqo əsaslı favicon və manifest ikonları əlçatandır',
+    manifestResponse.ok &&
+      manifest.icons.every((icon) => !icon.src.endsWith('.svg')) &&
+      manifest.icons.some((icon) => icon.sizes === '32x32' || icon.src.includes('192')),
+    manifest.icons.map((icon) => icon.src).join(', '),
   );
 }
 

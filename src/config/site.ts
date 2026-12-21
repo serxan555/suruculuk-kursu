@@ -1,9 +1,31 @@
 const env = import.meta.env;
 
-const phoneNumber = env.VITE_PHONE_NUMBER?.trim() ?? '';
-const phoneDigits = phoneNumber.replace(/\D/g, '');
+const DEFAULT_WHATSAPP_NUMBER = '994703030043';
+const DEFAULT_PHONE_NUMBER = '+994 70 303 00 43';
+const DEFAULT_INSTAGRAM_URL = 'https://www.instagram.com/suruculuk_dersler_ss.555/';
+const DEFAULT_EMAIL = 'ssemedbeyli@gmail.com';
+const DEFAULT_ADDRESS = 'Nizami mall, 1-ci mərtəbə';
+const DEFAULT_MAP_URL = 'https://maps.app.goo.gl/eez3GM2vAcmz1LoY6';
+const DEFAULT_YOUTUBE_URL = 'https://www.youtube.com/@ss555suruculukkurslari';
+
+const phoneNumber = env.VITE_PHONE_NUMBER?.trim() || DEFAULT_PHONE_NUMBER;
+const whatsappNumber = env.VITE_WHATSAPP_NUMBER?.trim() || DEFAULT_WHATSAPP_NUMBER;
+const instagramUrl = env.VITE_INSTAGRAM_URL?.trim() || DEFAULT_INSTAGRAM_URL;
+const email = env.VITE_EMAIL?.trim() || DEFAULT_EMAIL;
+const address = env.VITE_ADDRESS?.trim() || DEFAULT_ADDRESS;
+const mapUrl = env.VITE_MAP_URL?.trim() || DEFAULT_MAP_URL;
+const youtubeUrl = env.VITE_YOUTUBE_URL?.trim() || DEFAULT_YOUTUBE_URL;
 const rawSiteUrl = (env.VITE_SITE_URL?.trim() || 'https://ss555.example').replace(/\/+$/, '');
 const routerBase = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
+function extractInstagramHandle(url: string): string {
+  try {
+    const segment = new URL(url).pathname.split('/').filter(Boolean)[0];
+    return segment ? `@${segment}` : 'Instagram';
+  } catch {
+    return 'Instagram';
+  }
+}
 
 function resolveSiteUrl(): string {
   if (!routerBase || rawSiteUrl.endsWith(routerBase)) return rawSiteUrl;
@@ -20,13 +42,15 @@ export const siteConfig = {
   // https://<istifadəçi>.github.io/<repo>/
   siteUrl: resolveSiteUrl(),
   contact: {
-    whatsappNumber: env.VITE_WHATSAPP_NUMBER?.trim() ?? '',
+    whatsappNumber,
     phoneNumber,
-    phoneHref: phoneDigits.length >= 7 ? `tel:+${phoneDigits}` : null,
-    instagramUrl: env.VITE_INSTAGRAM_URL?.trim() ?? '',
+    instagramUrl,
+    instagramHandle: extractInstagramHandle(instagramUrl),
+    email,
+    address,
+    mapUrl,
+    youtubeUrl,
     mapEmbedUrl: env.VITE_GOOGLE_MAPS_EMBED_URL?.trim() ?? '',
-    businessHours: env.VITE_BUSINESS_HOURS?.trim() ?? '',
-    address: env.VITE_ADDRESS?.trim() ?? '',
   },
   instagramFeedEndpoint: env.VITE_INSTAGRAM_FEED_ENDPOINT?.trim() ?? '',
 } as const;
