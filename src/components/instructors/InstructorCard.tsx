@@ -35,7 +35,7 @@ export function InstructorCard({ instructor, onOpen }: InstructorCardProps) {
           <div className="navy-backdrop absolute inset-0">
             <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
             <div
-              className="pointer-events-none absolute -right-10 -top-12 size-48 rounded-full bg-neon-500/15 blur-3xl"
+              className="pointer-events-none absolute -right-10 -top-12 size-48 rounded-full bg-amber-500/15 blur-3xl"
               aria-hidden="true"
             />
             <span
@@ -48,13 +48,13 @@ export function InstructorCard({ instructor, onOpen }: InstructorCardProps) {
               <div className="relative flex size-32 items-center justify-center rounded-full border border-dashed border-white/25">
                 <div className="flex size-24 items-center justify-center rounded-full border border-white/10 bg-white/[0.065]">
                   <GraduationCap
-                    className="size-[42px] text-neon-400"
+                    className="size-[42px] text-amber-500"
                     strokeWidth={1.4}
                     aria-hidden="true"
                   />
                 </div>
                 <span
-                  className="absolute -right-1 top-2 flex size-8 items-center justify-center rounded-full bg-neon-500 text-navy-950"
+                  className="absolute -right-1 top-2 flex size-8 items-center justify-center rounded-full bg-amber-500 text-navy-950"
                   aria-hidden="true"
                 >
                   <UserRound className="size-4" strokeWidth={2} />
@@ -103,7 +103,7 @@ export function InstructorCard({ instructor, onOpen }: InstructorCardProps) {
           className="group/btn mt-6 inline-flex w-full items-center justify-between gap-2 rounded-full border border-line bg-card px-4 py-2.5 text-left font-display text-[0.78rem] font-extrabold text-ink transition hover:border-line-strong hover:bg-hover"
         >
           <DecodeText text={t.instructors.viewProfile} />
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-neon-500 text-navy-950 transition group-hover/btn:bg-navy-950 group-hover/btn:text-neon-400">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-amber-500 text-navy-950 transition group-hover/btn:bg-navy-950 group-hover/btn:text-amber-400">
             <ArrowRight className="arrow-nudge size-4" strokeWidth={2.2} aria-hidden="true" />
           </span>
         </button>

@@ -14,7 +14,7 @@ export function SiteLayout() {
     <div id="top" className="flex min-h-screen flex-col">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-neon-500 focus:px-5 focus:py-3 focus:font-display focus:text-sm focus:font-extrabold focus:text-navy-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-amber-500 focus:px-5 focus:py-3 focus:font-display focus:text-sm focus:font-extrabold focus:text-navy-950"
       >
         {t.common.skipLink}
       </a>

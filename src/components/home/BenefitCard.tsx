@@ -9,7 +9,7 @@ export function BenefitCard({ benefit }: BenefitCardProps) {
 
   return (
     <article className="card-lift group relative flex items-center gap-4 rounded-2xl border border-line bg-card p-4 shadow-soft sm:p-5">
-      <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-tint text-ink-soft transition duration-300 group-hover:bg-neon-500 group-hover:text-navy-950">
+      <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-tint text-ink-soft transition duration-300 group-hover:bg-amber-500 group-hover:text-navy-950">
         <Icon className="size-[24px]" strokeWidth={1.9} aria-hidden="true" />
       </div>
       <div className="min-w-0">

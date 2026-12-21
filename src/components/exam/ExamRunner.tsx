@@ -81,7 +81,7 @@ export function ExamRunner({
         className="mt-3 h-2.5 overflow-hidden rounded-full bg-line"
       >
         <div
-          className="h-full rounded-full bg-neon-500 transition-[width] duration-500 ease-out"
+          className="h-full rounded-full bg-amber-500 transition-[width] duration-500 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -136,7 +136,7 @@ export function ExamRunner({
                     className={cn(
                       'flex size-8 shrink-0 items-center justify-center rounded-full border font-display text-[0.76rem] font-extrabold transition duration-200',
                       selected
-                        ? 'border-neon-500 bg-neon-500 text-navy-950'
+                        ? 'border-amber-500 bg-amber-500 text-navy-950'
                         : 'border-line-strong bg-card text-accent-ink group-hover:border-ink-soft',
                     )}
                   >

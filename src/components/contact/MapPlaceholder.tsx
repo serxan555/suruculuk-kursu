@@ -62,9 +62,9 @@ export function MapPlaceholder() {
         Google Maps
       </span>
       <div className="absolute left-1/2 top-[44%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
-        <span className="relative flex size-12 items-center justify-center rounded-full bg-neon-500 text-navy-950 shadow-glow ring-4 ring-card">
+        <span className="relative flex size-12 items-center justify-center rounded-full bg-amber-500 text-navy-950 shadow-glow ring-4 ring-card">
           <span
-            className="absolute -inset-2 rounded-full border border-neon-500/35"
+            className="absolute -inset-2 rounded-full border border-amber-500/35"
             aria-hidden="true"
           />
           <MapPin className="size-[22px]" strokeWidth={2.1} aria-hidden="true" />

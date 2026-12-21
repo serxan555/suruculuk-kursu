@@ -19,11 +19,11 @@ export function TestimonialCard({ testimonial, placeholderIndex = 0 }: Testimoni
         className="relative overflow-hidden rounded-[2rem] border border-line bg-card p-7 text-ink shadow-card sm:p-10"
       >
         <div
-          className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-neon-soft-strong/70 blur-2xl"
+          className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-amber-soft-strong/70 blur-2xl"
           aria-hidden="true"
         />
         <div className="relative flex items-center justify-between gap-4">
-          <span className="eyebrow-chip border border-neon-600/15 bg-neon-soft text-accent-ink">
+          <span className="eyebrow-chip border border-amber-600/15 bg-amber-soft text-accent-ink">
             <span className="size-1.5 rounded-full bg-neon-600" aria-hidden="true" />
             {t.testimonialCard.sample}
           </span>
@@ -32,7 +32,7 @@ export function TestimonialCard({ testimonial, placeholderIndex = 0 }: Testimoni
           </span>
         </div>
 
-        <Quote className="relative mt-7 size-9 text-neon-500" strokeWidth={1.6} aria-hidden="true" />
+        <Quote className="relative mt-7 size-9 text-amber-500" strokeWidth={1.6} aria-hidden="true" />
         <h3 className="relative mt-4 max-w-[560px] font-display text-[1.55rem] font-extrabold leading-[1.2] tracking-[-0.035em] text-ink sm:text-[1.9rem]">
           {t.testimonialCard.heading}
         </h3>
@@ -64,14 +64,14 @@ export function TestimonialCard({ testimonial, placeholderIndex = 0 }: Testimoni
     <article className="relative overflow-hidden rounded-[2rem] border border-line bg-card p-7 text-ink shadow-card sm:p-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         {testimonial.isVerified && (
-          <span className="eyebrow-chip border border-neon-600/15 bg-neon-soft text-accent-ink">
+          <span className="eyebrow-chip border border-amber-600/15 bg-amber-soft text-accent-ink">
             <BadgeCheck className="size-3.5" aria-hidden="true" />
             {t.testimonialCard.verified}
           </span>
         )}
         {typeof testimonial.rating === 'number' && (
           <div
-            className="flex items-center gap-1 text-neon-600"
+            className="flex items-center gap-1 text-amber-500"
             role="img"
             aria-label={formatMessage(t.testimonialCard.ratingAria, { rating: testimonial.rating })}
           >
@@ -89,7 +89,7 @@ export function TestimonialCard({ testimonial, placeholderIndex = 0 }: Testimoni
         )}
       </div>
 
-      <Quote className="mt-7 size-9 text-neon-500" strokeWidth={1.6} aria-hidden="true" />
+      <Quote className="mt-7 size-9 text-amber-500" strokeWidth={1.6} aria-hidden="true" />
       <blockquote className="mt-4 text-[1.05rem] leading-8 text-ink-soft sm:text-[1.15rem]">
         “{testimonial.quote}”
       </blockquote>
@@ -102,7 +102,7 @@ export function TestimonialCard({ testimonial, placeholderIndex = 0 }: Testimoni
               alt={`${testimonial.name} — ${t.testimonialCard.studentAltSuffix}`}
               loading="lazy"
               decoding="async"
-              className="size-12 rounded-full object-cover ring-2 ring-neon-500/50"
+              className="size-12 rounded-full object-cover ring-2 ring-amber-500/50"
             />
           ) : (
             <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink font-display text-sm font-extrabold text-on-ink">

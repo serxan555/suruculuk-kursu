@@ -47,7 +47,7 @@ export default function ContactPage() {
             {/* Qeydiyyat formu — DOM-da birinci, mobil görünüşdə yuxarıda. */}
             <div id="qeydiyyat" className="scroll-mt-28 lg:order-2">
               <div className="rounded-[2rem] border border-line bg-card p-5 shadow-card sm:p-8 lg:p-9 xl:p-10">
-                <p className="eyebrow-chip border border-neon-600/15 bg-neon-soft text-accent-ink">
+                <p className="eyebrow-chip border border-amber-600/15 bg-amber-soft text-accent-ink">
                   <span className="size-1.5 rounded-full bg-neon-600" aria-hidden="true" />
                   {t.contact.formEyebrow}
                 </p>
@@ -74,7 +74,7 @@ export default function ContactPage() {
                 <ol className="mt-4 grid gap-4 sm:grid-cols-3 sm:gap-4">
                   {t.contact.steps.map((step, index) => (
                     <li key={step.title}>
-                      <span className="flex size-7 items-center justify-center rounded-full bg-navy-950 font-display text-[0.68rem] font-extrabold text-neon-400">
+                      <span className="flex size-7 items-center justify-center rounded-full bg-navy-950 font-display text-[0.68rem] font-extrabold text-amber-500">
                         {index + 1}
                       </span>
                       <p className="mt-2.5 font-display text-[0.85rem] font-extrabold text-ink">
@@ -123,7 +123,7 @@ export default function ContactPage() {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-neon-500 px-4 py-2.5 font-display text-[0.8rem] font-extrabold text-navy-950 transition hover:bg-neon-400"
+                      className="group mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-amber-500 px-4 py-2.5 font-display text-[0.8rem] font-extrabold text-navy-950 transition hover:bg-amber-400"
                     >
                       <DecodeText text={t.contact.whatsappCta} />
                       <ArrowUpRight
@@ -223,7 +223,7 @@ export default function ContactPage() {
                 className="group block rounded-[1.5rem] border border-line bg-card p-5 shadow-soft transition duration-300 hover:border-line-strong hover:shadow-card sm:p-6"
               >
                 <div className="flex items-start gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-tint text-ink-soft transition duration-300 group-hover:bg-neon-500 group-hover:text-navy-950">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-tint text-ink-soft transition duration-300 group-hover:bg-amber-500 group-hover:text-navy-950">
                     <MapPin className="size-5" strokeWidth={1.9} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">

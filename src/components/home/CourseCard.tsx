@@ -56,7 +56,7 @@ export function CourseCard({ course }: CourseCardProps) {
 
           <span className="mt-7 inline-flex items-center gap-2.5 font-display text-[0.86rem] font-extrabold text-ink-soft lg:mt-auto lg:pt-7">
             <DecodeText text={t.youtube.more} />
-            <span className="flex size-8 items-center justify-center rounded-full bg-neon-500 text-navy-950 transition duration-300 group-hover:bg-navy-950 group-hover:text-neon-400">
+            <span className="flex size-8 items-center justify-center rounded-full bg-amber-500 text-navy-950 transition duration-300 group-hover:bg-navy-950 group-hover:text-amber-400">
               <ArrowRight className="arrow-nudge size-4" strokeWidth={2.2} aria-hidden="true" />
             </span>
           </span>

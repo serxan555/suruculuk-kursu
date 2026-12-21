@@ -134,7 +134,7 @@ export default function ExamPage() {
                       <li key={step.text} className="flex gap-3.5">
                         <span className="relative flex size-9 shrink-0 items-center justify-center rounded-xl bg-tint text-ink-soft">
                           <Icon className="size-[17px]" strokeWidth={1.9} aria-hidden="true" />
-                          <span className="absolute -right-1.5 -top-1.5 flex size-4 items-center justify-center rounded-full bg-navy-950 font-display text-[0.55rem] font-extrabold text-neon-400">
+                          <span className="absolute -right-1.5 -top-1.5 flex size-4 items-center justify-center rounded-full bg-navy-950 font-display text-[0.55rem] font-extrabold text-amber-500">
                             {index + 1}
                           </span>
                         </span>
@@ -153,7 +153,7 @@ export default function ExamPage() {
               >
                 <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
                 <div className="relative z-10">
-                  <span className="flex size-10 items-center justify-center rounded-2xl bg-neon-500 text-navy-950">
+                  <span className="flex size-10 items-center justify-center rounded-2xl bg-amber-500 text-navy-950">
                     <Info className="size-[19px]" strokeWidth={2.1} aria-hidden="true" />
                   </span>
                   <h2 className="mt-4 font-display text-[1.1rem] font-extrabold tracking-[-0.02em] text-white">
@@ -162,7 +162,7 @@ export default function ExamPage() {
                   <p className="mt-2.5 text-[0.82rem] leading-6 text-navy-100/75">
                     {t.exam.disclaimer}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[0.64rem] font-extrabold uppercase tracking-[0.12em] text-neon-300">
+                  <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[0.64rem] font-extrabold uppercase tracking-[0.12em] text-amber-500">
                     <span className="size-1.5 rounded-full bg-neon-400" aria-hidden="true" />
                     {t.exam.notOfficial}
                   </span>

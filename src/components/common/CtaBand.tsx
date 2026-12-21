@@ -39,12 +39,12 @@ export function CtaBand({
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -bottom-24 right-16 size-64 rounded-full bg-neon-500/20 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 right-16 size-64 rounded-full bg-amber-500/20 blur-3xl"
             aria-hidden="true"
           />
 
           <div className="relative z-10 max-w-[760px]">
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-neon-400/25 bg-neon-400/10 px-3.5 py-2 text-[0.7rem] font-extrabold uppercase tracking-[0.15em] text-neon-300">
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-3.5 py-2 text-[0.7rem] font-extrabold uppercase tracking-[0.15em] text-amber-500">
               <CalendarCheck className="size-3.5" aria-hidden="true" />
               {t.cta.badge}
             </p>

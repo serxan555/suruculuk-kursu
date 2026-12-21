@@ -167,7 +167,7 @@ export function ExamResults({ result, finishReason, onRestart }: ExamResultsProp
       >
         <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-neon-500/15 blur-3xl"
+          className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-amber-500/15 blur-3xl"
           aria-hidden="true"
         />
 

@@ -25,15 +25,15 @@ export function ExamStartCard({
   return (
     <div className="relative overflow-hidden rounded-[2rem] border border-line bg-card p-6 shadow-card sm:p-8 lg:p-10">
       <div
-        className="pointer-events-none absolute -right-16 -top-16 size-52 rounded-full bg-neon-soft-strong/70 blur-2xl"
+        className="pointer-events-none absolute -right-16 -top-16 size-52 rounded-full bg-amber-soft-strong/70 blur-2xl"
         aria-hidden="true"
       />
       <div className="relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="flex size-12 items-center justify-center rounded-2xl bg-navy-950 text-neon-400">
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-navy-950 text-amber-500">
             <ClipboardList className="size-6" strokeWidth={1.9} aria-hidden="true" />
           </span>
-          <span className="eyebrow-chip border border-neon-600/15 bg-neon-soft text-accent-ink">
+          <span className="eyebrow-chip border border-amber-600/15 bg-amber-soft text-accent-ink">
             <span className="size-1.5 rounded-full bg-neon-600" aria-hidden="true" />
             {t.examStart.chip}
           </span>

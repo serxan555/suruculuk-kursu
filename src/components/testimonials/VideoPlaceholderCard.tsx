@@ -3,12 +3,12 @@ import { useI18n } from '../../i18n';
 
 interface VideoPlaceholderCardProps {
   number: string;
-  tone: 'navy' | 'green' | 'sky';
+  tone: 'navy' | 'amber' | 'sky';
 }
 
 const toneClasses: Record<VideoPlaceholderCardProps['tone'], string> = {
   navy: 'from-navy-950 via-navy-900 to-navy-800',
-  green: 'from-navy-950 via-navy-900 to-[#17453f]',
+  amber: 'from-navy-950 via-navy-900 to-[#4a2c14]',
   sky: 'from-navy-950 via-navy-900 to-[#17466d]',
 };
 

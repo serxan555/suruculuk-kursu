@@ -46,7 +46,7 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
             className={cn(
               'inline-flex h-9 min-w-9 items-center justify-center rounded-full px-2.5 font-display text-[0.68rem] font-extrabold uppercase tracking-[0.08em] transition-colors duration-200',
               active
-                ? 'bg-neon-500 text-navy-950'
+                ? 'bg-amber-500 text-navy-950'
                 : 'text-white/70 hover:bg-white/10 hover:text-white',
             )}
           >

@@ -58,7 +58,7 @@ export function TestimonialCarousel({ tone = 'light' }: TestimonialCarouselProps
             isDark ? 'text-white/75' : 'text-muted',
           )}
         >
-          <span className="flex items-center gap-0.5 text-neon-500" aria-hidden="true">
+          <span className="flex items-center gap-0.5 text-amber-500" aria-hidden="true">
             {Array.from({ length: 5 }).map((_, index) => (
               <Star
                 key={index}
@@ -93,7 +93,7 @@ export function TestimonialCarousel({ tone = 'light' }: TestimonialCarouselProps
           className={cn(
             'inline-flex size-11 items-center justify-center rounded-full border transition duration-300',
             isDark
-              ? 'border-white/20 text-white hover:border-neon-400 hover:bg-neon-500 hover:text-navy-950'
+              ? 'border-white/20 text-white hover:border-amber-400 hover:bg-amber-500 hover:text-navy-950'
               : 'border-line-strong bg-card text-ink hover:border-ink hover:bg-ink hover:text-on-ink',
           )}
         >
@@ -138,7 +138,7 @@ export function TestimonialCarousel({ tone = 'light' }: TestimonialCarouselProps
           className={cn(
             'inline-flex size-11 items-center justify-center rounded-full border transition duration-300',
             isDark
-              ? 'border-white/20 text-white hover:border-neon-400 hover:bg-neon-500 hover:text-navy-950'
+              ? 'border-white/20 text-white hover:border-amber-400 hover:bg-amber-500 hover:text-navy-950'
               : 'border-line-strong bg-card text-ink hover:border-ink hover:bg-ink hover:text-on-ink',
           )}
         >

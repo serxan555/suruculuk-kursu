@@ -38,7 +38,7 @@ export function SectionTitle({
           <p
             className={cn(
               'mb-4 inline-flex items-center gap-2.5 text-[0.72rem] font-extrabold uppercase tracking-[0.16em]',
-              isDark ? 'text-neon-300' : 'text-accent-ink',
+              isDark ? 'text-amber-500' : 'text-accent-ink',
             )}
           >
             <span

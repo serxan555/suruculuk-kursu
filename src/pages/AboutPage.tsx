@@ -41,7 +41,7 @@ export default function AboutPage() {
           <div className="grid items-center gap-14 lg:grid-cols-[0.96fr_1.04fr] lg:gap-16 xl:gap-20">
             <div className="relative mx-auto w-full max-w-[560px] lg:mx-0">
               <div
-                className="pointer-events-none absolute -right-5 -top-5 size-36 rounded-full border-[18px] border-neon-500/25"
+                className="pointer-events-none absolute -right-5 -top-5 size-36 rounded-full border-[18px] border-amber-500/25"
                 aria-hidden="true"
               />
               <div className="relative overflow-hidden rounded-[2rem] bg-tint-strong shadow-card">
@@ -66,7 +66,7 @@ export default function AboutPage() {
                 />
               </div>
               <div
-                className="pointer-events-none absolute -bottom-5 -left-3 -z-10 h-40 w-40 rounded-full bg-neon-soft-strong blur-2xl"
+                className="pointer-events-none absolute -bottom-5 -left-3 -z-10 h-40 w-40 rounded-full bg-amber-soft-strong blur-2xl"
                 aria-hidden="true"
               />
             </div>
@@ -143,10 +143,10 @@ export default function AboutPage() {
                 01
               </span>
               <div className="relative z-10">
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-neon-500 text-navy-950">
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-amber-500 text-navy-950">
                   <Target className="size-6" strokeWidth={2} aria-hidden="true" />
                 </span>
-                <p className="mt-7 text-[0.69rem] font-extrabold uppercase tracking-[0.17em] text-neon-300">
+                <p className="mt-7 text-[0.69rem] font-extrabold uppercase tracking-[0.17em] text-amber-500">
                   {a.mission.missionLabel}
                 </p>
                 <h3 className="mt-3 font-display text-[1.85rem] font-extrabold leading-[1.15] tracking-[-0.035em] text-white sm:text-[2.15rem]">
@@ -194,7 +194,7 @@ export default function AboutPage() {
                       key={step}
                       className="flex items-center gap-2.5 rounded-xl bg-surface px-3.5 py-3 text-[0.84rem] font-bold text-ink-soft"
                     >
-                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-navy-950 font-display text-[0.66rem] font-extrabold text-neon-400">
+                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-navy-950 font-display text-[0.66rem] font-extrabold text-amber-500">
                         {index + 1}
                       </span>
                       {step}
@@ -242,7 +242,7 @@ export default function AboutPage() {
                     <span className="font-display text-[0.78rem] font-extrabold tabular-nums tracking-[0.08em] text-subtle">
                       {reason.number}
                     </span>
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-tint text-ink-soft transition duration-300 group-hover:bg-neon-500 group-hover:text-navy-950">
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-tint text-ink-soft transition duration-300 group-hover:bg-amber-500 group-hover:text-navy-950">
                       <Icon className="size-[23px]" strokeWidth={1.9} aria-hidden="true" />
                     </span>
                     <div>
@@ -364,7 +364,7 @@ export default function AboutPage() {
                 title={
                   <>
                     {a.environment.titleBefore}
-                    <span className="text-neon-400">{a.environment.titleAccent}</span>
+                    <span className="text-amber-500">{a.environment.titleAccent}</span>
                     {a.environment.titleAfter}
                   </>
                 }

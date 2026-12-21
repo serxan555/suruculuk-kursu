@@ -28,7 +28,7 @@ function isItemActive(currentPath: string, item: NavItem): boolean {
 /**
  * Masaüstü header naviqasiyası.
  * Hover/focus zamanı video referansındakı kimi:
- *   - neon haşiyəli “pill” hover olunan bölməyə sürüşür;
+ *   - narıncı haşiyəli “pill” hover olunan bölməyə sürüşür;
  *   - mətn decode animasiyası ilə açılır;
  *   - yumşaq dalğa (ripple) və işıq effekti yaranır.
  */
@@ -114,7 +114,7 @@ export function DesktopNav() {
         <span
           data-testid="nav-pill"
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-0 rounded-full border border-neon-400/45 bg-neon-400/[0.1] opacity-0 shadow-[0_0_26px_-8px_rgba(99,230,0,0.7),inset_0_0_18px_rgba(99,230,0,0.07)] transition-[transform,width,height,opacity] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="pointer-events-none absolute left-0 top-0 z-0 rounded-full border border-amber-400/45 bg-amber-400/[0.1] opacity-0 shadow-[0_0_26px_-8px_rgba(233,154,69,0.7),inset_0_0_18px_rgba(233,154,69,0.07)] transition-[transform,width,height,opacity] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{
             width: pill?.width ?? 0,
             height: pill?.height ?? 0,
@@ -125,7 +125,7 @@ export function DesktopNav() {
           {hoveredIndex !== null && (
             <span
               key={`${hoveredIndex}-${currentPath}`}
-              className="nav-ripple pointer-events-none absolute inset-0 rounded-full border border-neon-400/60"
+              className="nav-ripple pointer-events-none absolute inset-0 rounded-full border border-amber-400/60"
             />
           )}
         </span>
@@ -149,7 +149,7 @@ export function DesktopNav() {
                 hovered
                   ? 'text-white'
                   : active
-                    ? 'text-neon-400'
+                    ? 'text-amber-500'
                     : 'text-white/80 hover:text-white',
               )}
             >

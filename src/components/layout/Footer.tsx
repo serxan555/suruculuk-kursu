@@ -23,11 +23,11 @@ export function Footer() {
   return (
     <footer data-surface="dark" className="relative overflow-hidden bg-navy-950 text-white">
       <div
-        className="pointer-events-none absolute -right-32 -top-36 size-[480px] rounded-full bg-neon-500/[0.07] blur-3xl"
+        className="pointer-events-none absolute -right-32 -top-36 size-[480px] rounded-full bg-amber-500/[0.07] blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neon-400/55 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/55 to-transparent"
         aria-hidden="true"
       />
       <PageContainer className="relative z-10 pb-8 pt-16 lg:pb-9 lg:pt-20">
@@ -45,7 +45,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t.footer.whatsappAria}
-                className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-neon-400/50 hover:bg-neon-400/10 hover:text-neon-300"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-amber-400/50 hover:bg-amber-400/10 hover:text-amber-300"
               >
                 <WhatsAppIcon className="size-5" />
               </a>
@@ -132,7 +132,7 @@ export function Footer() {
             </h2>
             <ul className="mt-5 space-y-4 text-[0.88rem] leading-6 text-navy-100/75">
               <li className="flex gap-3">
-                <Phone className="mt-0.5 size-4 shrink-0 text-neon-400" aria-hidden="true" />
+                <Phone className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden="true" />
                 <a
                   href={whatsappUrl}
                   target="_blank"
@@ -146,7 +146,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex gap-3">
-                <Mail className="mt-0.5 size-4 shrink-0 text-neon-400" aria-hidden="true" />
+                <Mail className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden="true" />
                 <a
                   href={`mailto:${contact.email}`}
                   className="link-underline break-all rounded-sm font-semibold hover:text-white"
@@ -155,7 +155,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-neon-400" aria-hidden="true" />
+                <MapPin className="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden="true" />
                 <a
                   href={contact.mapUrl}
                   target="_blank"
@@ -168,7 +168,7 @@ export function Footer() {
             </ul>
             <Link
               to={`${path.contact}#qeydiyyat`}
-              className="group mt-6 inline-flex items-center gap-2 rounded-sm text-[0.88rem] font-extrabold text-neon-300 transition hover:text-neon-200"
+              className="group mt-6 inline-flex items-center gap-2 rounded-sm text-[0.88rem] font-extrabold text-amber-500 transition hover:text-amber-300"
             >
               <DecodeText text={t.footer.sendRequest} />
               <Send className="size-4 transition group-hover:translate-x-0.5" aria-hidden="true" />

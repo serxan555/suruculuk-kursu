@@ -111,7 +111,7 @@ export function InstagramGallery() {
                     <span className="font-display text-[0.86rem] font-bold leading-tight tracking-[-0.015em] sm:text-[0.95rem]">
                       {item.caption}
                     </span>
-                    <InstagramIcon className="mb-0.5 hidden size-4 shrink-0 text-neon-300 sm:block" />
+                    <InstagramIcon className="mb-0.5 hidden size-4 shrink-0 text-amber-500 sm:block" />
                   </figcaption>
                 </figure>
               ))}

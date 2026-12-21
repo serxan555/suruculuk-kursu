@@ -103,7 +103,7 @@ export default function ProgramsPage() {
                 <details key={item.question} className="group py-5" open={index === 0}>
                   <summary className="flex list-none items-center justify-between gap-5 rounded-lg font-display text-[0.98rem] font-extrabold leading-snug tracking-[-0.02em] text-ink [&::-webkit-details-marker]:hidden sm:text-[1.05rem]">
                     {item.question}
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-tint text-ink-soft transition duration-300 group-open:rotate-180 group-open:bg-neon-500 group-open:text-navy-950">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-tint text-ink-soft transition duration-300 group-open:rotate-180 group-open:bg-amber-500 group-open:text-navy-950">
                       <ChevronDown className="size-4" strokeWidth={2.2} aria-hidden="true" />
                     </span>
                   </summary>

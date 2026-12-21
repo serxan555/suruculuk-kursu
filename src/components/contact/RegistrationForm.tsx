@@ -304,7 +304,7 @@ export function RegistrationForm({ initialCourse = '' }: RegistrationFormProps) 
                     className={cn(
                       'flex size-4 shrink-0 items-center justify-center rounded-full border transition',
                       selected
-                        ? 'border-neon-500 bg-neon-500 text-navy-950'
+                        ? 'border-amber-500 bg-amber-500 text-navy-950'
                         : 'border-line-strong bg-card text-transparent',
                     )}
                   >

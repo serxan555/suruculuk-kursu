@@ -39,7 +39,7 @@ export function ExamFinishDialog({
         tabIndex={-1}
         className="modal-enter w-full max-w-[460px] rounded-[2rem] bg-card p-6 shadow-lift outline-none sm:p-8"
       >
-        <span className="flex size-12 items-center justify-center rounded-2xl bg-neon-soft-strong text-neon-soft-ink">
+        <span className="flex size-12 items-center justify-center rounded-2xl bg-amber-soft-strong text-amber-soft-ink">
           <Timer className="size-6" strokeWidth={1.9} aria-hidden="true" />
         </span>
         <h2

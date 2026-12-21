@@ -15,7 +15,7 @@ export function PartnersSection() {
       aria-labelledby="partners-heading"
     >
       <div
-        className="pointer-events-none absolute -left-28 top-10 size-80 rounded-full bg-neon-500/[0.08] blur-3xl"
+        className="pointer-events-none absolute -left-28 top-10 size-80 rounded-full bg-amber-500/[0.08] blur-3xl"
         aria-hidden="true"
       />
       <div
@@ -53,7 +53,7 @@ export function PartnersSection() {
               >
                 <div className="relative flex h-[96px] items-center justify-center overflow-hidden rounded-[1.1rem] border border-line bg-gradient-to-br from-[#fbfdff] via-[#f5f8fc] to-[#ebf2fa] px-3 sm:h-[108px] sm:px-4">
                   <span
-                    className="pointer-events-none absolute -right-7 -top-9 size-24 rounded-full bg-neon-300/25 blur-2xl transition duration-500 group-hover:scale-125"
+                    className="pointer-events-none absolute -right-7 -top-9 size-24 rounded-full bg-amber-300/25 blur-2xl transition duration-500 group-hover:scale-125"
                     aria-hidden="true"
                   />
                   <img
@@ -80,7 +80,7 @@ export function PartnersSection() {
                       {partner.domain}
                     </p>
                     <span
-                      className="flex size-7 shrink-0 items-center justify-center rounded-full bg-tint text-ink-soft transition duration-300 group-hover:bg-neon-500 group-hover:text-navy-950 group-focus-visible:bg-neon-500 group-focus-visible:text-navy-950 sm:size-8"
+                      className="flex size-7 shrink-0 items-center justify-center rounded-full bg-tint text-ink-soft transition duration-300 group-hover:bg-amber-500 group-hover:text-navy-950 group-focus-visible:bg-amber-500 group-focus-visible:text-navy-950 sm:size-8"
                       aria-hidden="true"
                     >
                       <ArrowUpRight

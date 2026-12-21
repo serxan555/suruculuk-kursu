@@ -13,7 +13,7 @@ import { buildWhatsAppUrl, getWhatsAppMessages } from '../utils/whatsapp';
 const videoPlaceholders = [
   { number: '01', tone: 'navy' as const },
   { number: '02', tone: 'sky' as const },
-  { number: '03', tone: 'green' as const },
+  { number: '03', tone: 'amber' as const },
 ];
 
 export default function TestimonialsPage() {

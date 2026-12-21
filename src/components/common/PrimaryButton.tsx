@@ -40,7 +40,7 @@ export function PrimaryButton({
   ...ariaProps
 }: PrimaryButtonProps) {
   const classes = cn(
-    'group inline-flex items-center justify-center gap-2.5 rounded-full bg-neon-500 text-center font-display font-extrabold leading-none text-navy-950 shadow-[0_16px_34px_-18px_rgba(99,230,0,0.75)] transition duration-300 hover:bg-neon-400 hover:shadow-glow active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
+    'group inline-flex items-center justify-center gap-2.5 rounded-full bg-amber-500 text-center font-display font-extrabold leading-none text-navy-950 shadow-[0_16px_34px_-18px_rgba(233,154,69,0.75)] transition duration-300 hover:bg-amber-400 hover:shadow-glow active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
     size === 'lg' ? 'min-h-[56px] px-7 py-4 text-[1rem]' : 'min-h-[50px] px-6 py-3.5 text-[0.92rem]',
     fullWidth && 'w-full',
     className,

@@ -61,7 +61,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       <span
         aria-hidden="true"
         className={cn(
-          'pointer-events-none absolute left-1 top-1 size-9 rounded-full bg-neon-500 shadow-[0_0_18px_-4px_rgba(99,230,0,0.7)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          'pointer-events-none absolute left-1 top-1 size-9 rounded-full bg-amber-500 shadow-[0_0_18px_-4px_rgba(233,154,69,0.7)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
           mode === 'dark' ? 'translate-x-9' : 'translate-x-0',
         )}
       />

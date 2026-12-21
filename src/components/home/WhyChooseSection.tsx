@@ -24,7 +24,7 @@ export function WhyChooseSection() {
         <div className="grid items-center gap-14 lg:grid-cols-[0.94fr_1.06fr] lg:gap-16 xl:gap-20">
           <div className="relative mx-auto w-full max-w-[520px] lg:mx-0">
             <div
-              className="pointer-events-none absolute -left-6 -top-6 size-36 rounded-full border-[18px] border-neon-500/25"
+              className="pointer-events-none absolute -left-6 -top-6 size-36 rounded-full border-[18px] border-amber-500/25"
               aria-hidden="true"
             />
             <div className="relative overflow-hidden rounded-[2rem] bg-tint-strong shadow-card">
@@ -43,7 +43,7 @@ export function WhyChooseSection() {
                 {t.whyChoose.illustrative}
               </span>
               <div className="absolute bottom-6 left-6 right-6 flex items-center gap-3 text-white">
-                <span className="flex size-10 items-center justify-center rounded-full bg-neon-500 text-navy-950">
+                <span className="flex size-10 items-center justify-center rounded-full bg-amber-500 text-navy-950">
                   <Target className="size-5" aria-hidden="true" />
                 </span>
                 <div>
@@ -55,7 +55,7 @@ export function WhyChooseSection() {
 
             <div className="absolute -bottom-7 right-3 hidden w-[250px] rounded-2xl border border-line bg-card p-5 shadow-lift sm:block lg:-right-7 xl:w-[274px]">
               <div className="flex items-start gap-3.5">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-neon-500 text-navy-950">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500 text-navy-950">
                   <Target className="size-5" aria-hidden="true" />
                 </span>
                 <div>

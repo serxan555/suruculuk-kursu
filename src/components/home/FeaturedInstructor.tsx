@@ -34,7 +34,7 @@ export function FeaturedInstructor() {
           >
             <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
             <div
-              className="pointer-events-none absolute -bottom-24 -left-16 size-72 rounded-full bg-neon-500/15 blur-3xl"
+              className="pointer-events-none absolute -bottom-24 -left-16 size-72 rounded-full bg-amber-500/15 blur-3xl"
               aria-hidden="true"
             />
 
@@ -51,13 +51,13 @@ export function FeaturedInstructor() {
             <div className="relative z-10 flex flex-1 items-center justify-center py-8">
               <div className="relative flex size-48 items-center justify-center rounded-full border border-dashed border-white/25 sm:size-56">
                 <div
-                  className="absolute -right-2 top-4 flex size-11 items-center justify-center rounded-full bg-neon-500 text-navy-950 shadow-glow"
+                  className="absolute -right-2 top-4 flex size-11 items-center justify-center rounded-full bg-amber-500 text-navy-950 shadow-glow"
                   aria-hidden="true"
                 >
                   <BadgeCheck className="size-5" />
                 </div>
                 <div className="flex size-32 items-center justify-center rounded-full border border-white/10 bg-white/[0.065] sm:size-36">
-                  <GraduationCap className="size-14 text-neon-400 sm:size-16" strokeWidth={1.35} aria-hidden="true" />
+                  <GraduationCap className="size-14 text-amber-500 sm:size-16" strokeWidth={1.35} aria-hidden="true" />
                 </div>
               </div>
             </div>

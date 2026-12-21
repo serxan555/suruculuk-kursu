@@ -25,7 +25,7 @@ export default function HomePage() {
 
       <section className="relative overflow-hidden bg-card pb-20 pt-16 sm:pt-20 lg:pb-28 lg:pt-24" aria-labelledby="courses-heading">
         <div
-          className="pointer-events-none absolute -right-24 top-12 size-72 rounded-full bg-neon-soft-strong/60 blur-3xl"
+          className="pointer-events-none absolute -right-24 top-12 size-72 rounded-full bg-amber-soft-strong/60 blur-3xl"
           aria-hidden="true"
         />
         <PageContainer className="relative z-10">
@@ -38,7 +38,7 @@ export default function HomePage() {
                 <span className="relative inline-block">
                   {t.home.coursesTitleAccent}
                   <span
-                    className="absolute -bottom-1.5 left-0 h-[5px] w-[54%] rounded-full bg-neon-500 sm:h-[6px]"
+                    className="absolute -bottom-1.5 left-0 h-[5px] w-[54%] rounded-full bg-amber-500 sm:h-[6px]"
                     aria-hidden="true"
                   />
                 </span>
@@ -81,7 +81,7 @@ export default function HomePage() {
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-36 right-0 size-80 rounded-full bg-neon-500/10 blur-3xl"
+          className="pointer-events-none absolute -bottom-36 right-0 size-80 rounded-full bg-amber-500/10 blur-3xl"
           aria-hidden="true"
         />
         <PageContainer className="relative z-10">
@@ -93,7 +93,7 @@ export default function HomePage() {
             title={
               <>
                 {t.home.testimonialsTitleBefore}
-                <span className="text-neon-400">{t.home.testimonialsTitleAccent}</span>
+                <span className="text-amber-500">{t.home.testimonialsTitleAccent}</span>
               </>
             }
             description={t.home.testimonialsDescription}

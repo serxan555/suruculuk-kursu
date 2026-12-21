@@ -23,7 +23,7 @@ export function ProgramSection({ program, reversed = false }: ProgramSectionProp
         <div className={cn('relative', reversed && 'lg:order-2')}>
           <div
             className={cn(
-              'pointer-events-none absolute size-36 rounded-full border-[18px] border-neon-500/25',
+              'pointer-events-none absolute size-36 rounded-full border-[18px] border-amber-500/25',
               reversed ? '-right-3 -top-5' : '-left-3 -top-5',
             )}
             aria-hidden="true"
@@ -52,7 +52,7 @@ export function ProgramSection({ program, reversed = false }: ProgramSectionProp
 
         <div className={cn(reversed && 'lg:order-1')}>
           <p className="flex items-center gap-2.5 text-[0.69rem] font-extrabold uppercase tracking-[0.16em] text-accent-ink">
-            <span className="h-px w-7 bg-neon-500" aria-hidden="true" />
+            <span className="h-px w-7 bg-amber-500" aria-hidden="true" />
             {t.programSection.stagePrefix} {program.number}
           </p>
           <h2

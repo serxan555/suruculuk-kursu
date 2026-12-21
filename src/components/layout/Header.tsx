@@ -93,7 +93,7 @@ export function Header() {
         >
           <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
           <div
-            className="pointer-events-none absolute -right-20 top-24 size-72 rounded-full bg-neon-500/10 blur-3xl"
+            className="pointer-events-none absolute -right-20 top-24 size-72 rounded-full bg-amber-500/10 blur-3xl"
             aria-hidden="true"
           />
 
@@ -137,7 +137,7 @@ export function Header() {
                         className={({ isActive }) =>
                           cn(
                             'flex items-center justify-between gap-4 py-4 font-display text-[1.38rem] font-bold tracking-[-0.025em] transition-colors',
-                            isActive ? 'text-neon-400' : 'text-white hover:text-neon-300',
+                            isActive ? 'text-amber-500' : 'text-white hover:text-amber-300',
                           )
                         }
                       >
@@ -147,7 +147,7 @@ export function Header() {
                               <span
                                 className={cn(
                                   'text-[0.65rem] font-extrabold tracking-[0.14em]',
-                                  isActive ? 'text-neon-400/80' : 'text-white/65',
+                                  isActive ? 'text-amber-500' : 'text-white/65',
                                 )}
                               >
                                 0{index + 1}

@@ -73,7 +73,7 @@ export function InstructorProfileDialog({
                   <div className="relative flex size-44 items-center justify-center rounded-full border border-dashed border-white/25 sm:size-52">
                     <div className="flex size-32 items-center justify-center rounded-full border border-white/10 bg-white/[0.065] sm:size-36">
                       <GraduationCap
-                        className="size-14 text-neon-400 sm:size-16"
+                        className="size-14 text-amber-500 sm:size-16"
                         strokeWidth={1.35}
                         aria-hidden="true"
                       />
@@ -99,7 +99,7 @@ export function InstructorProfileDialog({
 
           <div className="p-6 sm:p-8 lg:p-10 xl:p-12">
             {instructor.isPlaceholder && (
-              <span className="eyebrow-chip border border-neon-600/15 bg-neon-soft text-accent-ink">
+              <span className="eyebrow-chip border border-amber-600/15 bg-amber-soft text-accent-ink">
                 <span className="size-1.5 rounded-full bg-neon-600" aria-hidden="true" />
                  {t.instructors.sampleProfile}
               </span>

@@ -34,7 +34,7 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
                 </Link>
               ) : (
                 <span
-                  className={cn(isLast ? 'text-neon-300' : 'text-white/65')}
+                  className={cn(isLast ? 'text-amber-500' : 'text-white/65')}
                   aria-current={isLast ? 'page' : undefined}
                 >
                   {item.label}

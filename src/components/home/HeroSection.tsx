@@ -52,7 +52,7 @@ export function HeroSection() {
             className="mt-5 font-display text-[clamp(2.35rem,5.5vw,5rem)] font-extrabold leading-[0.99] tracking-[-0.048em] sm:mt-6"
           >
             <span className="block text-white">{t.hero.titleLine1}</span>
-            <span className="mt-1 block text-neon-500">
+            <span className="mt-1 block text-amber-500">
               {t.hero.titleAccent}<span className="text-white">.</span>
             </span>
           </h1>

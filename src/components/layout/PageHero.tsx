@@ -36,7 +36,7 @@ export function PageHero({
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-neon-500/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-amber-500/10 blur-3xl"
         aria-hidden="true"
       />
 
@@ -47,7 +47,7 @@ export function PageHero({
 
         <div className="mt-7 grid items-end gap-10 sm:mt-9 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14">
           <div className="max-w-[920px]">
-            <p className="inline-flex items-center gap-2.5 text-[0.72rem] font-extrabold uppercase tracking-[0.17em] text-neon-300">
+            <p className="inline-flex items-center gap-2.5 text-[0.72rem] font-extrabold uppercase tracking-[0.17em] text-amber-500">
               <span className="h-2 w-2 rounded-full bg-neon-400" aria-hidden="true" />
               {eyebrow}
               <span className="text-white/65">/</span>
@@ -70,7 +70,7 @@ export function PageHero({
                 <span className="size-2 rounded-full bg-neon-400" />
               </div>
               <Icon
-                className="absolute left-1/2 top-1/2 size-24 -translate-x-1/2 -translate-y-1/2 text-neon-400"
+                className="absolute left-1/2 top-1/2 size-24 -translate-x-1/2 -translate-y-1/2 text-amber-500"
                 strokeWidth={1.25}
               />
               <div className="flex items-end justify-between">
@@ -86,7 +86,7 @@ export function PageHero({
         </div>
       </PageContainer>
 
-      <div className="h-1 w-full bg-gradient-to-r from-neon-500 via-neon-400/70 to-transparent" aria-hidden="true" />
+      <div className="h-1 w-full bg-gradient-to-r from-amber-500 via-amber-400/70 to-transparent" aria-hidden="true" />
     </section>
   );
 }
