@@ -165,7 +165,12 @@ export function DecodeText({ text, active }: DecodeTextProps) {
     isActive && output !== text && characterWidths.length === characters.length;
 
   return (
-    <span ref={rootRef} className="relative inline-grid max-w-full items-center whitespace-nowrap">
+    // Animasiya qatı heç vaxt klik hədəfi olmamalıdır: hərflər dəyişərkən mousedown/mouseup
+    // hədəfi sabit qalmalıdır ki, istifadəçi animasiya bitməmiş düyməyə klik edə bilsin.
+    <span
+      ref={rootRef}
+      className="pointer-events-none relative inline-grid max-w-full items-center whitespace-nowrap select-none"
+    >
       <span ref={placeholderRef} className="invisible col-start-1 row-start-1" aria-hidden="true">
         {text}
       </span>

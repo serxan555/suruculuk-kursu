@@ -715,6 +715,15 @@ for (const viewport of viewports) {
   await page.waitForTimeout(110);
   const primaryMidText = await readDecodedText(primaryButton);
   const primaryBoxDuring = await primaryButton.boundingBox();
+  const primaryHitDuring = await primaryButton.evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return {
+      insideButton: Boolean(hit && element.contains(hit)),
+      onAnimatedText: Boolean(hit?.closest('[data-decode-output]')),
+      target: hit?.tagName ?? null,
+    };
+  });
   await page.waitForTimeout(650);
   const primaryFinalText = await readDecodedText(primaryButton);
   check(
@@ -728,6 +737,11 @@ for (const viewport of viewports) {
       Math.abs(primaryBoxBefore.width - primaryBoxDuring.width) < 1 &&
       Math.abs(primaryBoxBefore.height - primaryBoxDuring.height) < 1,
     `${primaryBoxBefore?.width}x${primaryBoxBefore?.height} → ${primaryBoxDuring?.width}x${primaryBoxDuring?.height}`,
+  );
+  check(
+    'Decode zamanı animasiya olunan mətn klik hədəfini tutmur',
+    primaryHitDuring.insideButton && !primaryHitDuring.onAnimatedText,
+    JSON.stringify(primaryHitDuring),
   );
 
   const secondaryButton = page.getByRole('link', { name: 'Proqramla tanış ol', exact: true });
@@ -778,6 +792,84 @@ for (const viewport of viewports) {
 
   check('Hover interaksiyasında konsol xətası yoxdur', errors.length === 0, errors.slice(0, 2).join(' || '));
   await motionContext.close();
+}
+
+// ---------------------------------------------------------------------------
+// 4b-2) Decode animasiyası bitməmiş düymə/link klikləri
+// ---------------------------------------------------------------------------
+{
+  const context = await browser.newContext({
+    ...commonContextOptions,
+    reducedMotion: 'no-preference',
+    viewport: { width: 1440, height: 1000 },
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(15000);
+  const errors = [];
+  await attachErrorListeners(page, errors);
+
+  await loadRoute(page, '/telimciler');
+  const instructorButton = page
+    .getByRole('button', { name: 'Ətraflı profilə bax', exact: true })
+    .first();
+  await instructorButton.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(450);
+  const instructorBox = await instructorButton.boundingBox();
+  if (instructorBox) {
+    await page.mouse.move(instructorBox.x + instructorBox.width / 2, instructorBox.y + instructorBox.height / 2);
+    await page.waitForTimeout(90);
+    const midText = await instructorButton
+      .locator('[data-decode-output]')
+      .evaluate((element) => element.textContent ?? '');
+    await page.mouse.down();
+    await page.waitForTimeout(30);
+    await page.mouse.up();
+    const dialog = page.getByRole('dialog');
+    const opened = await dialog
+      .waitFor({ state: 'visible', timeout: 1500 })
+      .then(() => true)
+      .catch(() => false);
+    check(
+      'Decode animasiyası bitməmiş düyməyə klik action-u yerinə yetirir',
+      opened && midText !== 'Ətraflı profilə bax',
+      `açıldı=${opened}, mid="${midText}"`,
+    );
+    if (opened) {
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(200);
+    }
+  } else {
+    check('Decode animasiyası bitməmiş düyməyə klik action-u yerinə yetirir', false, 'Düymə ölçüsü tapılmadı');
+  }
+
+  await loadRoute(page, '/');
+  await page.mouse.move(720, 480);
+  const heroLink = page.getByRole('link', { name: 'Dərsə yazıl', exact: true }).first();
+  const heroBox = await heroLink.boundingBox();
+  if (heroBox) {
+    await page.mouse.move(heroBox.x + heroBox.width / 2, heroBox.y + heroBox.height / 2);
+    await page.waitForTimeout(90);
+    const midText = await heroLink
+      .locator('[data-decode-output]')
+      .evaluate((element) => element.textContent ?? '');
+    await page.mouse.down();
+    await page.waitForTimeout(30);
+    await page.mouse.up();
+    const navigated = await page
+      .waitForURL((url) => url.pathname.endsWith('/elaqe') && url.hash === '#qeydiyyat', { timeout: 2000 })
+      .then(() => true)
+      .catch(() => false);
+    check(
+      'Decode animasiyası bitməmiş linkə klik naviqasiyanı yerinə yetirir',
+      navigated && midText !== 'Dərsə yazıl',
+      `getdi=${navigated}, mid="${midText}"`,
+    );
+  } else {
+    check('Decode animasiyası bitməmiş linkə klik naviqasiyanı yerinə yetirir', false, 'Link ölçüsü tapılmadı');
+  }
+
+  check('Animasiya zamanı kliklərdə konsol xətası yoxdur', errors.length === 0, errors.slice(0, 2).join(' || '));
+  await context.close();
 }
 
 // ---------------------------------------------------------------------------
