@@ -40,7 +40,7 @@ export function HeroSection() {
         aria-hidden="true"
       />
 
-      <PageContainer className="relative z-10 pb-8 pt-10 sm:pt-14 lg:pb-28 lg:pt-40">
+      <PageContainer className="relative z-10 pb-8 pt-10 sm:pt-14 lg:pb-28 lg:pt-[104px]">
         <div className="max-w-[730px]">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.055] px-3.5 py-2 text-[0.66rem] font-extrabold uppercase tracking-[0.17em] text-white/80 backdrop-blur-sm sm:text-[0.7rem]">
             <span className="relative flex size-2" aria-hidden="true">
