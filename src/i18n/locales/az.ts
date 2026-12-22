@@ -87,10 +87,12 @@ export const az = {
     imageAlt: 'Ağ Ford Fusion yanıb-sönən farlarla Bakı mənzərəsi fonunda yolda hərəkət edir',
     titleLine1: 'Sükan arxasında',
     titleAccent: 'özünə güvən',
-    description: 'Peşəkar təlimçilərlə nəzəri və praktiki sürücülük dərsləri.',
+    description:
+      'Qaydaları əzbər deyil, anlayaraq öyrənin; real yolda güvənlə qərar verin. Sizi ilk dərsdən imtahana aparan aydın təlim yolu — peşəkar təlimçilərlə.',
+    reassurance: 'Qeydiyyat bir neçə dəqiqə çəkir — məlumatlarınız serverdə saxlanmır.',
     cta: 'Dərsə yazıl',
     secondary: 'Proqramla tanış ol',
-    points: ['Nəzəri + praktiki təlim', 'Fərdi yanaşma', 'Çevik dərs qrafiki'],
+    points: ['Sizin tempinizə uyğun tədris', 'Nəzəriyyə + real sürüş', 'Çevik dərs qrafiki'],
   },
   benefits: {
     sectionAria: 'SS.555-in üstünlükləri',

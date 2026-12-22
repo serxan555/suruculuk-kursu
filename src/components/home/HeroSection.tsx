@@ -1,4 +1,4 @@
-import { CalendarDays, CircleCheck, Play } from 'lucide-react';
+import { CalendarDays, CircleCheck, Play, ShieldCheck } from 'lucide-react';
 import { PageContainer } from '../common/PageContainer';
 import { PrimaryButton } from '../common/PrimaryButton';
 import { SecondaryButton } from '../common/SecondaryButton';
@@ -85,7 +85,12 @@ export function HeroSection() {
             </SecondaryButton>
           </div>
 
-          <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2.5 text-[0.8rem] font-semibold text-white/70 sm:text-[0.84rem]">
+          <p className="mt-4 flex items-start gap-2 text-[0.78rem] font-semibold leading-5 text-white/70 sm:items-center">
+            <ShieldCheck className="mt-px size-4 shrink-0 text-neon-400 sm:mt-0" strokeWidth={2.1} aria-hidden="true" />
+            <span>{t.hero.reassurance}</span>
+          </p>
+
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2.5 text-[0.8rem] font-semibold text-white/70 sm:text-[0.84rem]">
             {t.hero.points.map((point) => (
               <li key={point} className="inline-flex items-center gap-1.5">
                 <CircleCheck className="size-4 text-neon-400" strokeWidth={2} aria-hidden="true" />
