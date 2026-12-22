@@ -403,23 +403,99 @@ html[data-theme="dark"] {
   background-size: 100% 1.5px;
 }
 
-.image-mask-left {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.12) 5%,
-    rgba(0, 0, 0, 0.55) 8.5%,
-    rgba(0, 0, 0, 0.92) 11.5%,
-    black 13.5%
+/* Hero fotoqrafiyası: kənarları fonla yumşaq birləşir, avtomobilin ön hissəsi tam aydın qalır. */
+.hero-photo-ambient {
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+  pointer-events: none;
+  background-position: center 34%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(46px) saturate(0.86) brightness(1.08);
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+.hero-top-shade {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 270px;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(4, 29, 59, 0.72) 0%,
+    rgba(4, 29, 59, 0.52) 34%,
+    rgba(4, 29, 59, 0.18) 68%,
+    rgba(4, 29, 59, 0) 100%
   );
-  mask-image: linear-gradient(
+}
+
+.hero-photo-shade {
+  background-image: linear-gradient(
     to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.12) 5%,
-    rgba(0, 0, 0, 0.55) 8.5%,
-    rgba(0, 0, 0, 0.92) 11.5%,
-    black 13.5%
+    #041d3b 0%,
+    #041d3b 18%,
+    rgba(4, 29, 59, 0.96) 30%,
+    rgba(4, 29, 59, 0.82) 40%,
+    rgba(4, 29, 59, 0.52) 49%,
+    rgba(4, 29, 59, 0.18) 57%,
+    rgba(4, 29, 59, 0) 66%
   );
+}
+
+.hero-photo-mask {
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.12) 5%,
+      rgba(0, 0, 0, 0.55) 8.5%,
+      rgba(0, 0, 0, 0.92) 11.5%,
+      black 13.5%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.1) 5.4%,
+      rgba(0, 0, 0, 0.45) 13.5%,
+      rgba(0, 0, 0, 0.85) 21.6%,
+      black 30%
+    ),
+    linear-gradient(
+      to top,
+      transparent 0%,
+      rgba(0, 0, 0, 0.35) 3.5%,
+      rgba(0, 0, 0, 0.85) 7.2%,
+      black 10%
+    );
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.12) 5%,
+      rgba(0, 0, 0, 0.55) 8.5%,
+      rgba(0, 0, 0, 0.92) 11.5%,
+      black 13.5%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.1) 5.4%,
+      rgba(0, 0, 0, 0.45) 13.5%,
+      rgba(0, 0, 0, 0.85) 21.6%,
+      black 30%
+    ),
+    linear-gradient(
+      to top,
+      transparent 0%,
+      rgba(0, 0, 0, 0.35) 3.5%,
+      rgba(0, 0, 0, 0.85) 7.2%,
+      black 10%
+    );
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 .image-mask-top {

@@ -7,12 +7,19 @@ import { assetPath } from '../../utils/assetPath';
 
 export function HeroSection() {
   const { t, path } = useI18n();
+  const heroImage = assetPath('/images/hero-car.webp');
   return (
     <section
       data-surface="dark"
-      className="hero-backdrop relative isolate overflow-hidden text-white lg:min-h-[660px] xl:min-h-[700px]"
+      className="hero-backdrop relative isolate overflow-hidden text-white lg:-mt-20 lg:min-h-[660px] xl:min-h-[700px]"
       aria-labelledby="hero-heading"
     >
+      <div
+        className="hero-photo-ambient hidden lg:block"
+        style={{ backgroundImage: `url(${heroImage})` }}
+        aria-hidden="true"
+      />
+      <div className="hero-top-shade hidden lg:block" aria-hidden="true" />
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
         className="pointer-events-none absolute -left-32 top-1/3 hidden size-96 rounded-full bg-navy-500/20 blur-3xl lg:block"
@@ -20,24 +27,20 @@ export function HeroSection() {
       />
 
       <img
-        src={assetPath('/images/hero-car.webp')}
+        src={heroImage}
         width="872"
         height="455"
         alt={t.hero.imageAlt}
         fetchPriority="high"
         decoding="async"
-        className="hero-media-enter image-mask-left pointer-events-none absolute bottom-0 -right-16 z-[2] hidden h-auto w-[63%] max-w-[1120px] select-none lg:block xl:-right-24"
+        className="hero-media-enter hero-photo-mask pointer-events-none absolute -right-24 bottom-8 z-[2] hidden h-auto w-[61%] max-w-[1120px] select-none lg:block"
       />
       <div
-        className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-navy-950 via-navy-950/80 via-38% to-navy-950/0 lg:block"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] hidden h-20 bg-gradient-to-t from-navy-950 via-navy-950/50 to-transparent lg:block"
+        className="hero-photo-shade pointer-events-none absolute inset-0 z-[1] hidden lg:block"
         aria-hidden="true"
       />
 
-      <PageContainer className="relative z-10 pb-8 pt-10 sm:pt-14 lg:pb-40 lg:pt-20 xl:pb-44 xl:pt-24">
+      <PageContainer className="relative z-10 pb-8 pt-10 sm:pt-14 lg:pb-28 lg:pt-40">
         <div className="max-w-[730px]">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.055] px-3.5 py-2 text-[0.66rem] font-extrabold uppercase tracking-[0.17em] text-white/80 backdrop-blur-sm sm:text-[0.7rem]">
             <span className="relative flex size-2" aria-hidden="true">

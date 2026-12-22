@@ -4,7 +4,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { getMainNav } from '../../config/navigation';
 import { useModal } from '../../hooks/useModal';
 import { useScrolled } from '../../hooks/useScrolled';
-import { useI18n } from '../../i18n';
+import { getPageKey, useI18n } from '../../i18n';
 import { cn } from '../../utils/cn';
 import { DecodeText } from '../common/DecodeText';
 import { Logo } from '../common/Logo';
@@ -20,6 +20,7 @@ export function Header() {
   const location = useLocation();
   const { t, path, locale } = useI18n();
   const mainNav = getMainNav(locale);
+  const isHome = getPageKey(location.pathname) === 'home';
 
   useEffect(() => {
     setMenuOpen(false);
@@ -35,7 +36,9 @@ export function Header() {
           'sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300',
           scrolled
             ? 'border-white/10 bg-navy-950/95 shadow-[0_16px_38px_-24px_rgba(0,0,0,0.8)] backdrop-blur-xl'
-            : 'border-transparent bg-navy-950',
+            : isHome
+              ? 'border-transparent bg-navy-950 lg:bg-transparent'
+              : 'border-transparent bg-navy-950',
         )}
       >
         <PageContainer className="flex h-[72px] items-center justify-between gap-2 sm:gap-3 lg:h-[80px] xl:gap-1.5">
