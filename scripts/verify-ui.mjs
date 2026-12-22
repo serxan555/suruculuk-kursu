@@ -387,7 +387,7 @@ check('Daxili linklər/səhifədaxili anchor-lar qırıq deyil', brokenLinks.siz
 
 // ---------------------------------------------------------------------------
 // 2) Fərqli ekran ölçüləri: overflow, hero, naviqasiya
-//    Telefon/planşet brauzerləri 1280px masaüstü düzəni göstərir; 1024px isə dar masaüstü pəncərəsidir.
+//    Telefon/planşet brauzerləri 1128px masaüstü düzəni göstərir; 1024px isə dar masaüstü pəncərəsidir.
 // ---------------------------------------------------------------------------
 const viewports = [
   { name: 'laptop', width: 1024, height: 768, dir: 'laptop' },
@@ -540,8 +540,8 @@ for (const viewport of viewports) {
     };
   });
   check(
-    'Telefon: 1280px masaüstü viewport tətbiq olunur',
-    info.innerWidth === 1280 && info.viewport === 'width=1280',
+    'Telefon: 1128px masaüstü viewport tətbiq olunur',
+    info.innerWidth === 1128 && info.viewport === 'width=1128',
     `${info.innerWidth}, ${info.viewport}`,
   );
   check(
@@ -560,8 +560,8 @@ for (const viewport of viewports) {
   );
   check(
     'Telefon: məzmun sol və sağ kənara yaxındır',
-    info.contentLeft <= 16.5 && 1280 - info.contentRight <= 16.5,
-    `sol=${info.contentLeft}px, sağ=${1280 - info.contentRight}px`,
+    info.contentLeft <= 16.5 && 1128 - info.contentRight <= 16.5,
+    `sol=${info.contentLeft}px, sağ=${1128 - info.contentRight}px`,
   );
   check(
     'Telefon: üfüqi sürüşmə yoxdur',

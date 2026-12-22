@@ -2,8 +2,8 @@
 <html lang="az">
   <head>
     <meta charset="UTF-8" />
-    <!-- Mobil brauzerlər də masaüstü kompozisiyanı göstərsin: 1280px düzən ekrana sığdırılır. -->
-    <meta name="viewport" content="width=1280" />
+    <!-- Mobil brauzerlər də masaüstü kompozisiyanı göstərsin: 1128px düzən ekrana sığdırılır. -->
+    <meta name="viewport" content="width=1128" />
     <meta name="theme-color" content="#041D3B" />
     <meta name="color-scheme" content="light dark" />
     <style>
@@ -34,8 +34,8 @@
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', mode === 'dark' ? '#0b1322' : '#041d3b');
         try {
-          // Telefonlarda (planşetlərdən fərqli olaraq) yan boşluqları minimuma endir.
-          if (Math.min(window.screen.width, window.screen.height) < 768) {
+          // Telefon və planşetlərdə 1128px düzəni daha geniş göstərmək üçün yan boşluqları minimuma endir.
+          if (Math.min(window.screen.width, window.screen.height) <= 1024) {
             document.documentElement.dataset.compactGutters = 'true';
           }
         } catch (e) {

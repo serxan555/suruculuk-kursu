@@ -38,7 +38,7 @@ export function Header() {
             : 'border-transparent bg-navy-950',
         )}
       >
-        <PageContainer className="flex h-[72px] items-center justify-between gap-2 sm:gap-3 lg:h-[80px]">
+        <PageContainer className="flex h-[72px] items-center justify-between gap-2 sm:gap-3 lg:h-[80px] xl:gap-1.5">
           <Link
             to={path.home}
             className="rounded-2xl"
@@ -48,7 +48,7 @@ export function Header() {
 
           <DesktopNav />
 
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-2">
             <div className="hidden sm:block">
               <LanguageSwitcher />
             </div>
@@ -60,7 +60,7 @@ export function Header() {
                 to={`${path.contact}#qeydiyyat`}
                 icon={<PencilLine className="size-4 shrink-0" strokeWidth={2.3} aria-hidden="true" />}
                 iconAfter={false}
-                className="min-h-[44px] px-4 py-3 text-[0.78rem] whitespace-nowrap xl:px-6 xl:text-[0.86rem]"
+                className="min-h-[44px] px-2.5 py-3 text-[0.78rem] whitespace-nowrap min-[1280px]:px-6 min-[1280px]:text-[0.86rem]"
               >
                 {t.nav.register}
               </PrimaryButton>

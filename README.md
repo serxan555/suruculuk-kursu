@@ -16,7 +16,7 @@ Digər ekran görüntüləri: [Kurs haqqında](docs/screenshots/about-desktop.pn
 - İki dil: Azərbaycanca (`az`, əsas) və Rusca (`ru`) — header və mobil menyuda `AZ / RU` keçidi, hər səhifə üçün qarşılıqlı `hreflang`, iki dilli statik metadata və sitemap
 - Referans dizayna söykənən tünd gön / ağ / neon yaşıl dizayn sistemi
 - Ağ Ford Fusion, yanıb-sönən farlar və Bakı mənzərəsi olan hero (referans görüntüdən təmizlənmiş foto hissə)
-- Sticky header və aktiv səhifə indikatoru; telefon və planşetlərdə 1280px masaüstü düzən ekrana sığdırılır, telefonlarda yan boşluqlar 16px-ə qədər kiçilir; dar masaüstü pəncərələrində isə hamburger menyu işləyir
+- Sticky header və aktiv səhifə indikatoru; telefon və planşetlərdə 1128px masaüstü düzən ekrana sığdırılır, həmin cihazlarda yan boşluqlar 16px-ə qədər kiçilir; dar masaüstü pəncərələrində isə hamburger menyu işləyir
 - Rəsmi SS.555 loqosu: şəffaf vektor (SVG) emblem header və footer-də — ağ plitə, padding və border-radius yoxdur; yazısız emblem isə brauzer tabında, Apple/Android ikonlarında və manifestdə
 - Header naviqasiyasında video referansı əsasında hover/focus effekti: hover olunan bölməyə sürüşən neon “pill”, mətnin decode animasiyası və yumşaq ripple dalğası; eyni decode effekti bütün mətnli düymələrdə (PrimaryButton, SecondaryButton, mobil menyu, dil dəyişdirici, kart CTA-ları və imtahan filtrləri) klaviatura fokusu ilə də işləyir
 - DemoGastro-dakı kimi gündüz / gecə rejimi: header-də və mobil menyuda iki ikonlu açar, seçim `localStorage`-da saxlanılır, ilk açılışda sistem mövzusuna uyğunlaşır, dəyişiklik View Transitions API ilə klik nöqtəsindən dairəvi açılır (1500 ms); `prefers-reduced-motion` aktiv olduqda ani keçid edir
@@ -250,7 +250,7 @@ Yoxlama əhatəsi:
 
 - bütün route-lar üzrə meta, H1, aktiv naviqasiya, linklər, düymələr, şəkillər;
 - 1440, 1024, 768, 390 və 320 px ölçülərində horizontal overflow, əsas məzmun və görünən elementlər;
-- telefon emulyasiyasında 1280px masaüstü viewport, görünən masaüstü naviqasiya, 16px yan boşluqlar və üfüqi sürüşmənin olmaması;
+- telefon emulyasiyasında 1128px masaüstü viewport, görünən masaüstü naviqasiya, 16px yan boşluqlar və üfüqi sürüşmənin olmaması;
 - dar masaüstü pəncərəsində (800px) mobil menyunun açılması, linklə naviqasiya, Escape ilə bağlanma, fokus;
 - header naviqasiyasında hover effekti: neon pill-in hərəkəti, decode animasiyası, ripple, klaviatura fokusu və maus çıxdıqdan sonra aktiv bölməyə qayıtma;
 - əsas/köməkçi və xüsusi düymələrdə hover/focus decode effekti: animasiya zamanı ölçünün dəyişməməsi, maus çıxanda mətnin ilkin formasına qayıtması və `prefers-reduced-motion` dəstəyi;

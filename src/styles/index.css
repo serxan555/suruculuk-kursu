@@ -4,6 +4,8 @@
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Plus Jakarta Sans Variable", "Manrope Variable", ui-sans-serif, system-ui,
     sans-serif;
+  /* Masaüstü sıx düzən telefonun 1128px viewport-unda da tam işləsin. */
+  --breakpoint-xl: 70.5rem;
 
   --color-navy-50: #f0f5fb;
   --color-navy-100: #dce9f6;
@@ -429,7 +431,7 @@ html[data-theme="dark"] {
   background: conic-gradient(var(--color-amber-500) var(--score-angle, 0deg), rgba(255, 255, 255, 0.12) 0deg);
 }
 
-/* Mobil telefonda masaüstü görünüş: 1280px düzən ekrana sığdırılır, yalnız yan boşluqlar kiçilir. */
+/* Mobil telefonda masaüstü görünüş: 1128px düzən ekrana sığdırılır, yalnız yan boşluqlar kiçilir. */
 html[data-compact-gutters="true"] .page-container {
   padding-inline: 1rem;
 }

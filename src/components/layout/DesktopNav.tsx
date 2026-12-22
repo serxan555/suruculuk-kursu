@@ -109,7 +109,7 @@ export function DesktopNav() {
     >
       <div
         ref={innerRef}
-        className="relative flex items-center gap-x-0.5 rounded-full border border-white/10 bg-white/[0.035] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] xl:gap-x-1"
+        className="relative flex items-center gap-x-0 rounded-full border border-white/10 bg-white/[0.035] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] min-[1280px]:gap-x-1"
       >
         <span
           data-testid="nav-pill"
@@ -145,7 +145,7 @@ export function DesktopNav() {
               onMouseEnter={() => setHoveredIndex(index)}
               onFocus={() => setHoveredIndex(index)}
               className={cn(
-                'relative z-10 inline-flex items-center justify-center rounded-full px-2.5 py-2 text-[0.78rem] leading-none font-bold whitespace-nowrap transition-colors duration-200 xl:px-3 xl:text-[0.86rem]',
+                'relative z-10 inline-flex items-center justify-center rounded-full px-2 py-2 text-[0.78rem] leading-none font-bold whitespace-nowrap transition-colors duration-200 min-[1280px]:px-3 min-[1280px]:text-[0.86rem]',
                 hovered
                   ? 'text-white'
                   : active

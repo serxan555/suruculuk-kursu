@@ -30,7 +30,7 @@ export function Logo({
   return (
     <span
       className={cn(
-        'site-logo inline-flex shrink-0 items-center gap-2.5 sm:gap-3.5',
+        'site-logo inline-flex shrink-0 items-center gap-2.5 xl:gap-2.5 sm:gap-3.5',
         variant === 'footer' && 'site-logo--footer',
         className,
       )}
