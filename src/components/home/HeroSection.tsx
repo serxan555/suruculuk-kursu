@@ -11,7 +11,7 @@ export function HeroSection() {
   return (
     <section
       data-surface="dark"
-      className="hero-backdrop relative isolate overflow-hidden text-white lg:-mt-20 lg:min-h-[660px] xl:min-h-[700px]"
+      className="hero-backdrop relative isolate overflow-hidden text-white lg:-mt-20 lg:min-h-[600px]"
       aria-labelledby="hero-heading"
     >
       <div
@@ -33,14 +33,14 @@ export function HeroSection() {
         alt={t.hero.imageAlt}
         fetchPriority="high"
         decoding="async"
-        className="hero-media-enter hero-photo-mask pointer-events-none absolute -right-24 bottom-8 z-[2] hidden h-auto w-[61%] max-w-[1120px] select-none lg:block"
+        className="hero-media-enter hero-photo-mask pointer-events-none absolute -right-[116px] bottom-8 z-[2] hidden h-auto w-[70%] max-w-[1120px] select-none lg:block"
       />
       <div
         className="hero-photo-shade pointer-events-none absolute inset-0 z-[1] hidden lg:block"
         aria-hidden="true"
       />
 
-      <PageContainer className="relative z-10 pb-8 pt-10 sm:pt-14 lg:pb-28 lg:pt-[104px]">
+      <PageContainer className="relative z-10 pb-8 pt-10 sm:pt-14 lg:pb-16 lg:pt-[104px]">
         <div className="max-w-[730px]">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.055] px-3.5 py-2 text-[0.66rem] font-extrabold uppercase tracking-[0.17em] text-white/80 backdrop-blur-sm sm:text-[0.7rem]">
             <span className="relative flex size-2" aria-hidden="true">
